@@ -1,5 +1,5 @@
 ---
-title: How Smart Is Too Smart
+title: How Smart Is Too Smart?
 date: 2026-11-28
 draft: false
 rating: 3
