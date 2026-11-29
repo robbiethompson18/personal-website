@@ -2,7 +2,7 @@
 title: Rewilded SF
 date: 2026-11-21
 draft: false
-rating: 2
+rating: 5
 ---
 
 Epistemic Status: Fictional
