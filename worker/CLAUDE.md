@@ -69,7 +69,7 @@ the page with `textContent`, so they can't carry markup or a link, which makes t
 link spammers. Account comments are markdown, stored as typed and rendered server-side by
 markdown-it (`md` in `api.js`) with `html: false`, so raw HTML in the source comes out escaped.
 markdown-it's default `validateLink` drops `javascript:`, `vbscript:`, `file:` and most `data:`
-links; images (tracking pixels), headings and tables are off; every link gets
+links; images (tracking pixels) and tables are off; every link gets
 `rel="nofollow ugc noopener" target="_blank"`. That rendered `html` is the only `innerHTML` on the
 page. Keep it that way: never render anonymous text as markdown, never turn `html` on, never put
 user text into `innerHTML` any other way.

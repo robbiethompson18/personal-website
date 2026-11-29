@@ -139,11 +139,9 @@ async function count(request, url, env) {
 // The one place user text becomes HTML. html: false escapes any raw HTML in the source,
 // which is the whole safety model, and markdown-it's default validateLink drops
 // javascript:, vbscript:, file: and most data: links. No images (tracking pixels), and no
-// headings or tables, which a comment doesn't need.
+// tables, which a comment doesn't need. Headings are on; blog.css shrinks them to comment size.
 const md = new MarkdownIt({ html: false, linkify: true, typographer: false }).disable([
   "image",
-  "heading",
-  "lheading",
   "table",
 ]);
 md.renderer.rules.link_open = (tokens, i, options, env, self) => {

@@ -890,6 +890,21 @@ table:has(> thead th:empty) td:first-child {
   margin: 0 0 0.6rem;
 }
 
+/* Headings are allowed, but a "#" in a comment shouldn't outshout the post's own headings:
+   every level is bold text a little above body size. */
+.comment-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0.8rem 0 0.4rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.comment-markdown > :first-child {
+  margin-top: 0;
+}
+
 .comment-markdown > :last-child {
   margin-bottom: 0;
 }
