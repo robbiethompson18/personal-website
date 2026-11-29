@@ -578,51 +578,11 @@ table:has(> thead th:empty) td:first-child {
   margin-top: 0;
 }
 
-.comment-list {
-  list-style: none;
-  margin: 0 0 2rem;
-}
-
-.comment {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.comment-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin: 0 0 0.3rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.comment-name {
-  color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.comment-author {
-  padding: 0.05rem 0.4rem;
-  border: 1px solid var(--link);
-  border-radius: 999px;
-  color: var(--link);
-  font-size: 0.72rem;
-}
-
-/* pre-wrap keeps the commenter's line breaks; anywhere breaks a long unbroken string
-   instead of letting it widen the page. */
-.comment-body {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.comment-delete {
-  margin-left: auto;
+/* Text-only buttons: account links, Reply / Edit / Delete, Cancel, the sort toggle */
+.comment-link,
+.comment-toggle,
+.comment-vote button {
+  padding: 0;
   background: none;
   border: 0;
   color: var(--muted);
@@ -630,18 +590,74 @@ table:has(> thead th:empty) td:first-child {
   cursor: pointer;
 }
 
-.comment-delete:hover {
-  color: var(--like);
+.comment-link:hover,
+.comment-toggle:hover,
+.comment-vote button:not(:disabled):hover {
+  color: var(--text);
 }
 
+.comment-link:focus-visible,
+.comment-toggle:focus-visible,
+.comment-vote button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+/* --- account bar: "Log in · Sign up", or "Commenting as X · Log out · Set password" --- */
+.comment-account {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.comment-account-links {
+  display: flex;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.comment-account-links strong {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.comment-account-links .comment-link {
+  color: var(--link);
+}
+
+.comment-panel {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--popup-bg);
+  border: 1px solid var(--popup-border);
+  border-radius: 6px;
+}
+
+.comment-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* --- forms: the comment box, reply / edit boxes, and the one-line account forms --- */
 .comment-form {
   display: grid;
   gap: 0.6rem;
-  justify-items: start;
+}
+
+.comment-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .comment-form input,
-.comment-form textarea {
+.comment-form textarea,
+.comment-mini input {
   width: 100%;
   padding: 0.55rem 0.7rem;
   background: var(--popup-bg);
@@ -656,18 +672,36 @@ table:has(> thead th:empty) td:first-child {
   max-width: 18rem;
 }
 
+/* Inside the panel the fields sit on the darker page colour, so they read as fields */
+.comment-mini input {
+  flex: 1 1 10rem;
+  width: auto;
+  min-width: 0;
+  background: var(--bg);
+}
+
 .comment-form textarea {
   resize: vertical;
 }
 
 .comment-form input:focus-visible,
 .comment-form textarea:focus-visible,
-.comment-form button:focus-visible {
+.comment-form button:focus-visible,
+.comment-mini input:focus-visible,
+.comment-mini button:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 1px;
 }
 
-.comment-form button {
+.comment-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.comment-form button[type="submit"],
+.comment-mini button[type="submit"] {
   padding: 0.45rem 1.1rem;
   background: none;
   border: 1px solid var(--popup-border);
@@ -677,11 +711,13 @@ table:has(> thead th:empty) td:first-child {
   cursor: pointer;
 }
 
-.comment-form button:hover {
+.comment-form button[type="submit"]:hover,
+.comment-mini button[type="submit"]:hover {
   border-color: var(--muted);
 }
 
-.comment-form button:disabled {
+.comment-form button:disabled,
+.comment-mini button:disabled {
   opacity: 0.5;
   cursor: default;
 }
@@ -693,6 +729,222 @@ table:has(> thead th:empty) td:first-child {
 
 .comment-status:empty {
   display: none;
+}
+
+.comment-mini .comment-status {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+}
+
+/* --- sort toggle --- */
+.comment-sort {
+  display: flex;
+  gap: 0.75rem;
+  margin: 2rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* display: flex above would otherwise beat the hidden attribute (fewer than 2 comments). */
+.comment-sort[hidden] {
+  display: none;
+}
+
+.comment-sort .comment-link[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* --- the thread --- */
+.comment-list,
+.comment-children {
+  list-style: none;
+  margin: 0;
+}
+
+.comment-list {
+  margin: 0.5rem 0 0;
+}
+
+/* Hidden while empty, so a post with no comments doesn't end in a stray gap */
+.comment-list:empty {
+  display: none;
+}
+
+.comment {
+  margin: 0; /* not the post's list-item spacing */
+}
+
+/* Top-level threads are split by a rule; replies only by space */
+.comment-list > .comment {
+  padding: 1rem 0;
+}
+
+.comment-list > .comment + .comment {
+  border-top: 1px solid var(--rule);
+}
+
+.comment-children > .comment {
+  padding-top: 0.9rem;
+}
+
+/* A reply level: a thin line down the left, the replies indented past it */
+.comment-children {
+  margin-top: 0.4rem;
+  margin-left: 0.3rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--rule);
+}
+
+/* Past INDENT_CAP (comments.js) replies stop indenting so a deep thread fits a phone */
+.comment-children-flat {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.comment-name {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.comment-deleted > .comment-meta .comment-name {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.comment-tag {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--popup-border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.comment-author {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.comment-toggle {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+/* ▲ score ▼, compact and muted; the arrow you voted with lights up */
+.comment-vote {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.comment-vote button {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.comment-vote button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.comment-vote button[aria-pressed="true"] {
+  color: var(--link);
+}
+
+.comment-score {
+  color: var(--text);
+}
+
+/* pre-wrap keeps the commenter's line breaks; anywhere breaks a long unbroken string
+   instead of letting it widen the page. */
+.comment-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* An account's comment is Markdown the Worker rendered (comments.js commentBody): its own
+   paragraphs, so no pre-wrap, and the post's prose styles shrunk to comment size. */
+.comment-markdown {
+  white-space: normal;
+}
+
+.comment-markdown p,
+.comment-markdown ul,
+.comment-markdown ol,
+.comment-markdown blockquote,
+.comment-markdown pre {
+  margin: 0 0 0.6rem;
+}
+
+.comment-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.comment-markdown ul,
+.comment-markdown ol {
+  padding-left: 1.3rem;
+}
+
+/* Nested inside the thread's own lists, so the browser would pick circles */
+.comment-markdown ul {
+  list-style: disc;
+}
+
+.comment-markdown li {
+  margin-bottom: 0.2rem;
+}
+
+.comment-markdown blockquote {
+  padding-left: 0.8rem;
+}
+
+.comment-markdown pre {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9em;
+}
+
+.comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.comment-actions .comment-status {
+  color: var(--like);
+}
+
+/* Reply and edit boxes open under the comment they belong to */
+.comment > .comment-form {
+  margin-top: 0.6rem;
+}
+
+/* Phones: a shallower indent per level */
+@media (max-width: 600px) {
+  .comment-children {
+    margin-left: 0.1rem;
+    padding-left: 0.65rem;
+  }
+
+  .comment-children-flat {
+    margin-left: 0;
+    padding-left: 0;
+  }
 }
 
 .draft-banner {

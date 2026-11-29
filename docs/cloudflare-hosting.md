@@ -2,7 +2,8 @@
 
 Since Nov 15, 2026 the site is served by a Cloudflare Worker named `personal-website`, not GitHub
 Pages. The domain's DNS is a Cloudflare zone too (the registrar is still Hostinger; only its
-nameservers point at Cloudflare). Everything is on the free plan.
+nameservers point at Cloudflare). The account is on Workers Paid ($5 a month), which includes 10
+million Worker requests a month and Email Sending; everything else (DNS, the zone) is free tier.
 
 ## How a request is served
 
@@ -12,8 +13,9 @@ nameservers point at Cloudflare). Everything is on the free plan.
 - Static files are answered by Cloudflare's asset store without running any code. Those requests are
   free and unmetered.
 - Only the paths in `assets.run_worker_first` (`/*.mp4`, `/api/*`) run `worker/index.js`. See
-  `worker/CLAUDE.md` for what they do. These count against the free plan's 100,000 Worker requests a
-  day.
+  `worker/CLAUDE.md` for what they do. These count against Workers Paid's 10 million included
+  requests a month. Paid also lifts the per-request CPU limit from the free plan's 10 ms, which a
+  password hash (PBKDF2, 100,000 iterations, on signup and login) would blow through.
 - `robbiewmthompson.com` is attached to the Worker as a custom domain (the `routes` entry in
   `wrangler.jsonc`). Cloudflare owns that DNS record and the certificate.
 - `www.robbiewmthompson.com` never reaches the Worker. A zone redirect rule ("www to apex", under
@@ -43,8 +45,8 @@ Database migrations are not part of a deploy. Apply them first:
 
 ## Email
 
-The Worker emails Robbie about each new comment (`worker/CLAUDE.md`). Three things outside the repo
-make that work, all on the free plan:
+The Worker emails Robbie about each new comment and emails commenters their login links
+(`worker/CLAUDE.md`). Three things outside the repo make that work:
 
 - **The domain is onboarded for Email Sending** (dashboard: Compute → Email Service → Email Sending;
   it was done on Nov 16, 2026 with
@@ -52,9 +54,10 @@ make that work, all on the free plan:
   DNS records: three MX and an SPF TXT on `cf-bounce.robbiewmthompson.com` (bounce handling), a DKIM
   TXT on `cf-bounce._domainkey`, and `_dmarc` with `p=reject`. Removing the domain there deletes
   them.
-- **The recipient is a verified destination address** on the account (Email Service → Email Routing
-  → Destination addresses). The free plan can only send to verified addresses, which is all this
-  needs; sending to anyone else needs Workers Paid.
+- **Workers Paid.** On the free plan a Worker can only send to the account's verified destination
+  addresses (Email Service → Email Routing → Destination addresses), which covered the comment
+  notifications to Robbie but not login links, which go to any address a commenter types. Paid sends
+  to any address.
 - **`wrangler.jsonc` has the `send_email` binding `EMAIL`** and the recipient in
   `vars.NOTIFY_EMAIL`.
 

@@ -119,3 +119,25 @@ HTML, so it only knows two shapes: a bare `<img …>` and `<figure><img …>` wi
 tags and no attributes on the figure. A figure with a class, an img wrapped in a link, or a nested
 `<div>` inside the row gets no `--ar` and silently lays out wrong. Switch to a real HTML parser (or
 a markdown-it container) if photo rows grow more markup.
+
+Nov 29, 2026: comments v2 client. (1) The input caps and the username pattern live twice, in
+`comments.js` (`MAX_NAME`, `MAX_BODY`, `USERNAME`, the 30/200/254 maxlengths) and in
+`worker/api.js`; nothing checks they agree. The email maxlength 254 is a guess, not a cap api.js
+enforces. (2) `comments.js` redraws the whole thread on every change (post, edit, delete, sort,
+fold, login) instead of patching the DOM. Drafts survive through the `drafts` map, but focus and
+scroll position inside an open form don't. Fine at blog-comment volumes; revisit if a post ever gets
+hundreds of comments. (3) Past `INDENT_CAP` (6) replies stop indenting and get no thread line, so a
+depth-8 reply looks like a sibling of its depth-7 parent.
+
+Nov 29, 2026: comments v2 server (`worker/api.js`). (1) The `AUTH_LIMIT` rate limit is per
+Cloudflare location and approximate, and there's no per-account lockout, so a distributed password
+guesser is only slowed down. (2) Every `GET /api/comments` re-renders every account comment's
+markdown. Fine at blog volumes; cache `html` in a column if a post gets busy. (3) `comments.author`
+now duplicates `users.admin` for new rows. It's kept because legacy author-key comments (no
+`user_id`) need it, and those stay uneditable, even by Robbie, because they belong to no account.
+(4) `mailLink` is exported only so `worker.test.js` can unit-test its cleanup on a failed send,
+because wrangler dev's local send_email never fails. (5) A pending signup email doesn't stop a login
+link to that address from making a second, separate account (the address has no verified owner yet),
+so someone who signs up with an email and then uses "email me a login link" before confirming ends
+up with two accounts. (Signup-email verification and ending other sessions on a password change,
+noted here earlier today, are fixed.)

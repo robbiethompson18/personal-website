@@ -293,19 +293,18 @@ function withLikeRow(html) {
   return tail === -1 ? html + LIKE_ROW : html.slice(0, tail) + LIKE_ROW + html.slice(tail);
 }
 
-// Comments on every post (not standalone pages), below Notes and Sources. The section is
-// empty and hidden here; comments.js fills it from the Worker and unhides it. No count is
-// shown. The maxlengths match the caps worker/api.js enforces.
+// Comments on every post (not standalone pages), below Notes and Sources. Only empty,
+// hidden containers here: comments.js builds the account bar, the forms (whose maxlengths
+// match the caps worker/api.js enforces) and the reply tree from the Worker, then unhides
+// the section. The forms depend on whether the reader is logged in, which only the Worker
+// knows, so they can't be rendered at build time. No count is shown.
 const COMMENTS = `
       <section class="comments" id="comments" hidden>
         <h2>Comments</h2>
+        <div class="comment-account"></div>
+        <div class="comment-compose"></div>
+        <div class="comment-sort" hidden></div>
         <ol class="comment-list"></ol>
-        <form class="comment-form">
-          <input name="name" maxlength="40" placeholder="Name" aria-label="Name" autocomplete="nickname" />
-          <textarea name="body" maxlength="5000" rows="4" placeholder="Leave a comment" aria-label="Comment" required></textarea>
-          <button type="submit">Post</button>
-          <p class="comment-status" role="status"></p>
-        </form>
       </section>`;
 
 // `standalone` is a page from pages/<slug>/, served at /<slug>/: the same template

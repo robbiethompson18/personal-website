@@ -21,8 +21,13 @@
       "migrations_dir": "worker/migrations",
     },
   ],
-  // Emails Robbie about each new comment (notify in worker/api.js). On the free plan a
-  // Worker can only mail the account's verified addresses. Setup: docs/cloudflare-hosting.md.
+  // Emails Robbie about each new comment and sends login links (worker/api.js). Login links
+  // go to any address, which needs Workers Paid. Setup: docs/cloudflare-hosting.md.
   "send_email": [{ "name": "EMAIL" }],
+  // Per-IP limit on the login and signup endpoints (limited in worker/api.js). namespace_id
+  // is any number unique to this account; period can only be 10 or 60 seconds.
+  "ratelimits": [
+    { "name": "AUTH_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+  ],
   "vars": { "NOTIFY_EMAIL": "robbiethompson2018@gmail.com" },
 }
