@@ -2,7 +2,7 @@
 title: Smiling Through Inconsequence
 date: 2026-06-14
 draft: false
-rating: 5
+rating: 4
 ---
 
 Before writing this essay, I had been unable to shake the following troubling thoughts:
