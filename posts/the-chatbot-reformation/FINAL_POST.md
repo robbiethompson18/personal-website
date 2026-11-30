@@ -1,5 +1,5 @@
 ---
-title: Where Is the Truth Avalanche?
+title: The Chatbot Reformation
 date: 2026-11-29
 draft: false
 rating: 4
@@ -73,6 +73,6 @@ It's 2026. Nothing has changed. Some updates I make:
 
 One weak explanation: sycophancy. See Claude being impartial despite me pressuring them
 [1](https://claude.ai/share/cdf482fd-0a0c-4d6d-a561-5d960e318ed4),
-[2](https://claude.ai/share/b4c487f9-3b94-4b6e-8ad0-eeb019664e38). Possibly<!-- @claude hedge -->
-this is still a crux because obstinate people use sycophantic chatbots, or because the world hasn't
-updated on chatbots not being sycophantic anymore.
+[2](https://claude.ai/share/b4c487f9-3b94-4b6e-8ad0-eeb019664e38). Possibly this is still a crux
+because obstinate people use sycophantic chatbots, or because the world hasn't updated on chatbots
+not being sycophantic anymore.
