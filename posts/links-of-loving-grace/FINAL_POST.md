@@ -2,6 +2,7 @@
 title: Links of Loving Grace
 date: 2026-11-30
 draft: false
+redirect_from: claudelinks-nov-2026
 ---
 
 I love Scott Alexander's [linkposts](https://www.astralcodexten.com/p/links-for-november-2026). But
