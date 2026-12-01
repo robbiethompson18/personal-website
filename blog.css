@@ -498,9 +498,19 @@ table:has(> thead th:empty) td:first-child {
   color: var(--muted);
 }
 
+/* Flex, not text-align: as inline content the count sits on the button's baseline, which an
+   inline-flex box takes from its first child and doesn't line up with the count's text. */
 .like-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   margin: 3rem 0 0;
-  text-align: center;
+}
+
+/* Pull the count in to the same 0.4rem gap "Like" keeps from the heart (the pill's right
+   padding is hit area, not a visible edge) */
+.like-row .like-count {
+  margin-left: -0.4rem;
 }
 
 .like-row .like {
