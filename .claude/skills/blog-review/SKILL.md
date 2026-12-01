@@ -3,8 +3,9 @@ name: blog-review
 description:
   Editorial pass over one of Robbie's blog posts — typos, em dashes, hedges, "I think/believe",
   chart rules, uncited numbers, awkward phrasing, superfluous sections, missing KaTeX. Fixes typos,
-  casing and footnote placement itself; leaves everything else as inline `<!-- @claude … -->`
-  comments in the post, never editing the prose. Use on /blog-review or "review this post".
+  casing, footnote placement and missing KaTeX itself; leaves everything else as inline `<!--
+  @claude … -->` comments in the post, never editing the prose. Use on /blog-review or "review this
+  post".
 ---
 
 # Blog review
@@ -61,6 +62,8 @@ inline comments. No summary verdict.
 3. Any @claudereview comment: those are specifically left for the reviewer to handle.
 4. A footnote before closing punctuation, eg (BAD:) `...end of sentence[^EPGY].` instead of (GOOD:)
    `..end of sentence.[^EPGY]`
+5. **Missing KaTeX** — math, variables and formulae written as plain text that should be `$…$` (or
+   `$$…$$`), eg `r = .15` → `$r = .15$`, `1 to x` → `1 to $x$`. KaTeX works inside link text.
 
 ## Report Only, No Fixing
 
@@ -79,4 +82,3 @@ inline comments. No summary verdict.
 7. **Awkward phrasing** — comment after the sentence, name why in a few words. Don't rewrite.
 8. **Superfluous sections** — paragraphs/sections cuttable without losing the argument; one line
    why.
-9. **Missing KaTeX** — math/formulae/units written as plain text that should be `$…$` (or `$$…$$`).
