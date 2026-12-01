@@ -2,7 +2,7 @@
 title: The Chatbot Reformation
 date: 2026-11-29
 draft: false
-rating: 4
+rating: 3
 ---
 
 _Suspend disbelief for a moment. Imagine the year is 2020._
