@@ -18,13 +18,15 @@ import MarkdownIt from "markdown-it";
 import footnote from "markdown-it-footnote";
 import katex from "@vscode/markdown-it-katex";
 import cite from "./cite.js";
+import claudeFence from "./claude-fence.js";
 
 // The same parser build.js renders with, so "which block is this reference in" and
 // "where does this definition end" are answered the way the page will be.
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true })
   .use(footnote)
   .use(katex.default ?? katex)
-  .use(cite);
+  .use(cite)
+  .use(claudeFence);
 
 const isBlank = (line) => line.trim() === "";
 const footnoteRefs = (inline) =>
