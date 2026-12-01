@@ -1,34 +1,24 @@
 ---
 title: Links of Loving Grace
-date: 2026-11-29
-draft: true
+date: 2026-11-30 
+draft: false
 ---
 
-I love Scott Alexander [linkposts](https://www.astralcodexten.com/p/links-for-november-2026). But
+I love Scott Alexander's [linkposts](https://www.astralcodexten.com/p/links-for-november-2026). But
 these days I discover way more things on tangents with Claude than I do from reading the news. Here
 are some of them.
 
-<!-- @robbie done (was "@c make the links look like \"[link](claudelink).\""): converted both share URLs to [link](url). -->
-
 1. Has anyone ever bred factory-farmed animals to suffer less? No, not at scale. But people have
-   definitely thought about it. The reasons Claude gave for why this doesn't exist are pretty bad.
+   definitely thought about it. The reasons Claude gave for why this doesn't exist are unconvincing.
    Someone should try harder, or tell me about the people who already have.
    [link](https://claude.ai/share/9b936e43-92a7-4fa9-b2f1-ecfc08f273d7).
 
-2. After the Civil War the Supreme Court ruled that private creditors could pay back their debts in
-   greenbacks, even though these traded far below their nominal value in gold. People then started
+2. After the Civil War the Supreme Court ruled that private debtors could pay back their debts in
+   greenbacks, even though these traded below their nominal value in gold. People then started
    writing into contracts that debts were in _gold coin_ not _dollars_. In a one-year period, FDR
    forced all private holders of gold to sell it to the government, made the coin loophole illegal,
    and then devalued the dollar 40%. I knew the Nixon gold standard saga[^nixon] but not this one.
    [link](https://claude.ai/share/328df2bd-a07f-4e69-8e16-6a7c558cd02f).
-
-   <!-- @robbie done (was "?dollars?"): filled as _dollars_. -->
-
-   <!-- @robbie done (was "@ c anything wrong here?"): two errors. (1) The government did NOT repay its gold debt in paper: the Public Credit Act of 1869 pledged to pay bonds in coin, and bond interest was paid in gold throughout; greenbacks were forced on PRIVATE creditors (Legal Tender Cases, Knox v. Lee 1871, overturning Hepburn v. Griswold 1870), while Bronson v. Rodes (1869) held explicit gold-coin contracts had to be paid in gold, which is why gold clauses spread. (2) FDR's devaluation was ~41%, not 50%: $20.67/oz to $35/oz (Gold Reserve Act, Jan 1934). The timeline holds: EO 6102 Apr 1933, gold clauses voided by joint resolution Jun 1933, devaluation Jan 1934, so ~10 months. -->
-
-   <!-- @robbie done (was "@c idk if I fully understand (1). The SC ruled that 'debt' generally in dollars could be paid in greenbacks, but US bonds pre-emptively had coin clause?"): yes, mostly. The Legal Tender Act of 1862 itself made greenbacks good for "all debts, public and private" EXCEPT import duties and interest on federal bonds, which stayed payable in coin by statute (customs duties were collected in gold to fund that interest). Bond principal was the ambiguous part: the bonds said "dollars", greenbackers ran on paying it in paper (the 1868 "Ohio Idea"), and Congress settled it with the Public Credit Act of 1869, which pledged coin. Then the Legal Tender Cases (1871) said ordinary private dollar debts could be paid in greenbacks, and Bronson v. Rodes (1869) said a contract that explicitly named gold coin had to be paid in gold. So the government kept its gold promises; only private creditors with plain-dollar contracts got paid in paper. -->
-
-   <!-- @robbie done (was "@c ok is current writing reasonable / correct?"): mostly yes, one real error. (1) Direction flipped: creditors are owed, debtors pay. Should be "private debtors could pay back their debts in greenbacks" (or "creditors had to accept greenbacks"). (2) "far below" is right for the war (greenbacks bottomed at ~35 cents on the gold dollar in July 1864) but by the 1870-71 rulings they were at ~85-90 cents; still true for contracts signed pre-war, which was the point of the cases. (3) Nitpicks you can ignore: the June 1933 joint resolution made gold clauses unenforceable rather than illegal; EO 6102 exempted small amounts (up to $100 of coin) so not quite "all"; Apr 1933 to Jan 1934 is ~9 months so "one-year" is fine; 40% is right ($20.67 to $35/oz = 41% less gold per dollar). -->
 
 [^nixon]: In the spirit of this post, here is Claude's explanation:
 
@@ -40,17 +30,81 @@ are some of them.
 
 3. In the 1870s a British Assyriologist deciphered a Babylonian tablet telling a story of the Great
    Flood of Genesis. No one updated on whether or not the Biblical story was true. Religious people
-   said: 'look, historical evidence that the bible is true.' Non-believers said 'look, your myth is
+   said: 'look, historical evidence that the Bible is true.' Non-believers said 'look, your myth is
    just inherited'. [link](https://claude.ai/share/06bf4049-e083-4a9e-b606-c40333003640).
 
 4. Another way the FDA has wronged us: we can only buy nice Korean sunscreen on the gray market.
    [link](https://claude.ai/share/c3d7a695-1cca-4729-8a2a-a305680a5a03).
 
-## Maybe
+5. EAs hype up Arkhipov and Petrov as individual humans who more-or-less singlehandedly helped us
+   avoid nuclear catastrophe. But they are weird examples: these people joined the military, and
+   then didn't press the big red button when the time came. Which is, uh, not what 80k Hours advised
+   me to do with my career. Can I get some role models who set out to save the world and succeeded?
+   [Yes](https://claude.ai/share/e410d641-b5bd-4fd5-a4ea-897deee240c80). Best example: Maurice
+   Hilleman, who invented 40 vaccines, include 8 of 14 on the US childhood immuization schedule at
+   the time of his death.
 
-x. Be careful how you breed your chickens.
-[link](https://claude.ai/share/17fae2cb-c6cc-41f7-8d86-d87dee2126e2).
+6. I lost this bet: Yosemite's trails are not old game trails that gradually grew in usage. They
+   were created by private companies as toll trails in the 19th century.
+   [link](https://claude.ai/share/7dd1717d-354b-4470-b2ea-79c6bd14ce32).
 
-## Probably not
+7. Mark Benioff, founder of Salesforce, was in fact legendary at sales. He staged a fake protest in
+   front of his biggest competitor's office, hired a fake news crew, and got his competitor to call
+   the cops on the whole scene. He also hired every cab from the airport to a sales conference in
+   Cannes. [link](https://claude.ai/share/8e0e7893-cac4-4b3a-8284-b34ea8960e94).
 
-Nuclear detonations and salt lakes meh https://claude.ai/chat/cf0bd87e-d0f1-4434-a766-124964970f87
+8. No lab-chow pellets work as well as human cafeteria food at making rats fat. We aren't 100%
+   certain why. Probably<!-- @claude hedge r: idc --> it's because human food tastes good!
+   [link](https://claude.ai/share/4ce1d1f8-8868-4b88-b2d9-5109abe1d958).
+
+9. Lumber nerd-snipe:
+   - The pale tree rings are 'earlywood', large cells with thin walls made in spring (and vice versa
+     for the dark sections).
+   - The Monterey cypress is native only to two groves on the Monterey Peninsula, but is grown
+     globally for timber
+   - Hardwoods have pores, softwoods do not
+
+<div class="photo-row">
+<figure><img src="monterey-cypress-ggp.jpg" alt="A large gnarled Monterey cypress on a grassy mound in Golden Gate Park"><figcaption>Monterey cypress in Golden Gate Park. Photo: Rhododendrites, CC BY-SA 4.0.</figcaption></figure>
+<figure><img src="wood-pores.jpg" alt="Electron micrographs of oak end grain full of large pores, above pine end grain with none"><figcaption>Oak (top) has pores, pine (bottom) does not. SEM images: Mckdandy, CC BY 2.5.</figcaption></figure>
+</div>
+
+10. We've eliminated malaria in loads of places where we still have mosquitoes. The parasite has no
+    reservoir in the mosquitos themselves, only in humans.
+    [link](https://claude.ai/share/103a628b-5568-42a1-b67e-ac5c51714df4).
+
+11. Cattle and humans dominate the land-animal biomass leaderboard, 150x any wild animal species.
+    [link](https://claude.ai/share/fc95b4e6-c842-4435-ad6f-442b87e4c28a).
+
+12. Why does NASCAR have so many ads? Several historical accidents. Among them: RJ Reynolds put ads
+    directly onto cars to circumvent a 1971 ban on TV cigarette ads.
+    [link](https://claude.ai/share/8f8b9495-28e8-453b-954f-29329afdf536).
+
+13. Egyptians received skin oil (animal lard, castor, sesame, moringa) alongside food as wages. This
+    made me much more excited to buy and try lots of lotions.
+    [link](https://claude.ai/share/ec3e7bb0-402d-4e5e-8836-138d88c9522f).
+
+14. Why do guitars look like that? How does a passive wooden body make a vibrating string louder?
+    Claude will explain better than me:
+    [link](https://claude.ai/share/6cf2e5b0-6b84-4714-90d0-bc9f70543e75).
+
+15. There is a place in France called Perrier, and the spring water there is just as carbonated as
+    the Perrier you drink out of a bottle.
+    [link](https://claude.ai/share/9f4d9d5e-d9cc-4931-9ae9-be2de005de2c).
+
+16. You can see the Farallons from Twin Peaks.
+    [link](https://claude.ai/share/1aba09e1-5767-44d6-bcef-7d8bd59cfc0e).
+
+17. We don't know when Hammurabi reigned. We backtest various potential dates against how well they
+    match with Babylonian astronomical records.
+    [link](https://claude.ai/share/e410d641-b5bd-4fd5-a4ea-897deee240c8).
+
+18. There used to be a Mission Creek. It now runs in sewers only.
+    [link](https://claude.ai/share/46beceaf-e70f-4618-a245-50f6fb890ff8).
+
+19. Mahogany is native to Hispaniola, and became popular only after the French banned exporting
+    walnut timber. Britain. [link](https://claude.ai/share/c35f2c04-1ac2-47fe-88aa-289133f48589).
+
+20. Only three people have ever made the Forbes 100 as early tech company employees: Eric Schmidt,
+    Steve Ballmer, and Jeff Skoll.
+    [link](https://claude.ai/share/7e77a0d5-f516-4d88-87d7-7816b0e89832).
