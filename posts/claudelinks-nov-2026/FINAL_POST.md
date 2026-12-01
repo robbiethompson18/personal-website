@@ -1,6 +1,6 @@
 ---
 title: Links of Loving Grace
-date: 2026-11-30 
+date: 2026-11-30
 draft: false
 ---
 
@@ -40,9 +40,9 @@ are some of them.
    avoid nuclear catastrophe. But they are weird examples: these people joined the military, and
    then didn't press the big red button when the time came. Which is, uh, not what 80k Hours advised
    me to do with my career. Can I get some role models who set out to save the world and succeeded?
-   [Yes](https://claude.ai/share/e410d641-b5bd-4fd5-a4ea-897deee240c80). Best example: Maurice
-   Hilleman, who invented 40 vaccines, include 8 of 14 on the US childhood immuization schedule at
-   the time of his death.
+   [Yes](https://claude.ai/share/fe79ccc0-c3bd-468e-ac40-b1333cd72fd1). Best example: Maurice
+   Hilleman, who invented 40 vaccines, including 8 of 14 on the US childhood immunization schedule
+   at the time of his death.
 
 6. I lost this bet: Yosemite's trails are not old game trails that gradually grew in usage. They
    were created by private companies as toll trails in the 19th century.
@@ -103,7 +103,7 @@ are some of them.
     [link](https://claude.ai/share/46beceaf-e70f-4618-a245-50f6fb890ff8).
 
 19. Mahogany is native to Hispaniola, and became popular only after the French banned exporting
-    walnut timber. Britain. [link](https://claude.ai/share/c35f2c04-1ac2-47fe-88aa-289133f48589).
+    walnut timber to Britain. [link](https://claude.ai/share/c35f2c04-1ac2-47fe-88aa-289133f48589).
 
 20. Only three people have ever made the Forbes 100 as early tech company employees: Eric Schmidt,
     Steve Ballmer, and Jeff Skoll.
