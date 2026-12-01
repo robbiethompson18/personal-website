@@ -1,42 +1,45 @@
 """Predictor x outcome correlation heatmap (Altair, dark theme).
 
-Replaces the old hand-made white-background matplotlib PNG. Cells are absolute
-correlations |r|. Rows are sorted by each predictor's mean |r| across the
-outcomes it has data for. Color ramps BG -> carbon-red, clamped at 0.6 (so the
-one huge cell, race->spouse .90, saturates instead of blowing out the scale) —
-same convention as the original legend that topped out at 0.6.
+Cells show |r|. ROWS keeps the signs for reference (positive = more of the
+predictor goes with more of the outcome; politics signed toward Republican),
+but the chart, color and both sorts use only the absolute value. Color ramps BG -> carbon-red,
+clamped at 0.6 so race -> spouse saturates instead of blowing out the scale.
 
-Numbers are approximate effect sizes pulled from meta-analyses; see FINAL_POST.md
-footnote [^1] for the per-predictor sources. A few cells were corrected after a
-sourcing pass (marked ADJ below): the post-Sackett IQ->job-performance value, the
-politics->mortality cell (the county-level gap is not an individual r), the
-internally-inconsistent openness->job-performance cell, three income cells snapped
-to Ng et al. 2005, and the Big Five marriage-rate cells reordered so extraversion
-leads (Stern et al. 2024). Cells with no meta-analytic r are None -> rendered "—".
+Rows are ranked by mean |r| over Spouse Similarity and Education, the only two
+columns every row has, so blanks can't move a row up or down.
+
+Rules (Robbie, 2026-11-30): one outcome definition and one statistic per
+column, observed r where possible, and no extrapolation: a cell no study
+measured directly is None -> "—". Per-column definitions and per-cell sources
+are in the post's "Appendix: Methodology".
+
+"Big Five (all)" and MBTI are multiple R's (unsigned), except Spouse Similarity,
+where both are the mean of the per-scale spouse correlations.
 """
 import altair as alt
 
-from theme import BG, FG, MUTED, GRID, fonts, save
+from theme import BG, FG, MUTED, GRID, HUE, fonts, save
 
 # Outcomes = columns, in display order.
-OUTCOMES = ["Spouse Similarity", "Education", "Job Type", "Job Performance",
-            "Income", "Divorce", "Mortality", "Marriage Rate"]
+OUTCOMES = ["Spouse Similarity", "Education", "Job Performance", "Income",
+            "Divorce", "Mortality", "Marriage Rate"]
 
-# predictor -> |r| per outcome (None = no meta-analytic estimate). ADJ = changed
-# from the original chart during the sourcing pass.
+# predictor -> signed r per outcome (None = no study measured it). Race and
+# Zodiac are etas and the combined rows are multiple R's, so they're unsigned.
+# Politics is signed toward Republican. Sources per cell: the post's appendix.
 ROWS = {
-    "IQ":               [.42, .56, .45, .31, .23, .10, .12, .07],  # ADJ jobperf .40->.31 (Sackett 2022)
-    "Race":             [.90, .22, .17, .13, .24, .12, .12, .22],
-    "Parental SES":     [.30, .28, .30, None, .34, .15, .20, .15],
-    "Politics":         [.58, .20, .30, .08, .20, .10, .08, .22],  # ADJ mortality .25->.08 (ecological); spouse .60->.58 (Alford party r, matches [^1])
-    "Big Five (all)":   [.13, .22, .35, .28, .20, .27, .12, .15],
-    "Conscientiousness":[.16, .25, .13, .20, .12, .13, .09, .06],  # ADJ marriage .08->.06
-    "Openness":         [.21, .14, .48, .13, .01, .05, .00, None], # ADJ jobperf .06->.13 (Zell 2022)
-    "Agreeableness":    [.11, .07, .19, .10, .10, .18, .04, .05],  # ADJ income .07->.10, marriage .10->.05
-    "Extraversion":     [.08, .00, .41, .10, .10, .05, .03, .12],  # ADJ income .04->.10, marriage .05->.12
-    "MBTI":             [.05, .15, .15, .05, .07, None, None, None],
-    "Neuroticism":      [.11, .03, .00, .12, .12, .17, .05, .06],  # ADJ income .10->.12, marriage .05->.06
-    "Zodiac":           [.00, .00, .00, .00, .00, .00, .02, .00],
+    "IQ":               [.44,  .49,  .24,  .22, -.05, -.06,  .10],
+    "Race":             [.75,  .28,  .09,  .17,  .13,  .02,  .18],
+    "Parental SES":     [.40,  .41, None,  .15, -.05, -.02,  .02],
+    "Politics":         [.60, -.10, None,  .00,  .00, -.01,  .12],
+    "Big Five (all)":   [.13,  .18,  .17,  .21, None, None, None],
+    "Conscientiousness":[.16,  .13,  .16,  .07, -.13, -.09, None],
+    "Openness":         [.21,  .12,  .04,  .04, None, None, None],
+    "Agreeableness":    [.11,  .08,  .08, -.10, -.18, -.04, None],
+    "Extraversion":     [.08,  .13,  .08,  .10, None, -.07, None],
+    "Neuroticism":      [.11, -.16, -.07, -.12,  .17,  .05, None],
+    "MBTI":             [.07,  .23, None, None, None, None, None],
+    "Zodiac":           [.00,  .01,  .00,  .01,  .00,  .00, None],
 }
 
 
@@ -45,19 +48,38 @@ def _mean(vals):
     return sum(seen) / len(seen) if seen else 0.0
 
 
-# Both sorted strongest-first by mean |r|: rows highest on top, columns highest
-# on the left.
-order = sorted(ROWS, key=lambda k: -_mean(ROWS[k]))
-col_mean = {o: _mean([ROWS[p][i] for p in ROWS]) for i, o in enumerate(OUTCOMES)}
+def _abs(v):
+    return None if v is None else abs(v)
+
+
+# Columns: strongest-first by mean |r|.
+col_mean = {o: _mean([_abs(ROWS[p][i]) for p in ROWS]) for i, o in enumerate(OUTCOMES)}
 col_order = sorted(OUTCOMES, key=lambda c: -col_mean[c])
+
+# Rows: strongest-first by mean |r| over the columns every row has.
+RANK_COLS = ["Spouse Similarity", "Education"]
+
+
+def _row_score(pred):
+    return _mean([abs(ROWS[pred][OUTCOMES.index(o)]) for o in RANK_COLS])
+
+
+order = sorted(ROWS, key=lambda k: -_row_score(k))
+
+
+def _fmt(r):
+    if r is None:
+        return "—"
+    return f"{abs(r):.2f}".lstrip("0")
+
 
 data = []
 for pred in order:
     for out, r in zip(OUTCOMES, ROWS[pred]):
         data.append({
             "pred": pred, "out": out,
-            "r": r,
-            "txt": "—" if r is None else f"{r:.2f}".lstrip("0"),
+            "absr": _abs(r),
+            "txt": _fmt(r),
             "nodata": r is None,
         })
 
@@ -65,22 +87,23 @@ width, height = 520, 470
 f = fonts(width)
 
 base = alt.Chart(alt.Data(values=data)).encode(
-    x=alt.X("out:N", sort=col_order, title="Life Outcome  (sorted by avg |r|)",
+    x=alt.X("out:N", sort=col_order, title="Life Outcome  (Strongest First)",
             axis=alt.Axis(labelAngle=-30, labelLimit=200, orient="bottom")),
-    y=alt.Y("pred:N", sort=order, title="Predictor  (sorted by avg |r|)",
+    y=alt.Y("pred:N", sort=order, title="Predictor  (Avg of Spouse + Education)",
             axis=alt.Axis(labelLimit=200)),
 )
 
 # Valued cells: red ramp. No-data cells: flat muted fill.
 cells = base.transform_filter("datum.nodata == false").mark_rect(stroke=BG, strokeWidth=1.5).encode(
-    color=alt.Color("r:Q",
-                    scale=alt.Scale(domain=[0, 0.6], range=[BG, "#c1432e"], clamp=True),
+    color=alt.Color("absr:Q",
+                    scale=alt.Scale(domain=[0, 0.6], range=[BG, HUE["carbon"]], clamp=True),
                     legend=alt.Legend(title="|r|", gradientLength=180)))
 blanks = base.transform_filter("datum.nodata == true").mark_rect(
     fill=GRID, stroke=BG, strokeWidth=1.5)
 labels = base.mark_text(fontSize=f["label"], fontWeight="bold").encode(
     text="txt:N",
-    color=alt.condition("datum.nodata", alt.value(MUTED), alt.value("#f2f3f5")))
+    # Near-white on the dark theme; the light theme needs dark text on its pale cells.
+    color=alt.condition("datum.nodata", alt.value(MUTED), alt.value("#f2f3f5" if BG != "#ffffff" else FG)))
 
 chart = (cells + blanks + labels).properties(
     width=width, height=height,
