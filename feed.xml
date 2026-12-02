@@ -75,7 +75,8 @@ crashing my Mac.</li>
 <li>Everything always goes to remote control so I can access from my phone.</li>
 <li>Claude has a little status bar so I can see what he’s up to.</li>
 </ul>
-<p><img src="https://robbiewmthompson.com/blog/vibe-projects/claude-status-banners.jpg" alt="Five Claude Code sessions in iTerm, each with a colored state banner above its prompt: SUB, BLOCKED, FINAL RESULTS, a stack of NON-BLOCKING QUESTIONs, INTERMEDIATE RESULTS"></p>
+<img src="https://robbiewmthompson.com/blog/vibe-projects/claude-status-banners.jpg" alt="Five Claude Code sessions in iTerm, each with a colored state banner above its prompt: SUB, BLOCKED, FINAL RESULTS, a stack of NON-BLOCKING QUESTIONs, INTERMEDIATE RESULTS" style="display: block; width: 70%; margin: 1.5rem auto">
+<!-- @robbie done (was "@c 30% smaller here too plz!"): 70% width, centred, same as the keyboard photo -->
 <p>Repo: <a href="https://github.com/robbiethompson18/dotfiles" target="_blank" rel="noopener">dotfiles</a> (<code>bin/oom-guard</code>, <code>bin/cc-state</code>,
 <code>claude/</code>)</p>
 ]]></content:encoded>

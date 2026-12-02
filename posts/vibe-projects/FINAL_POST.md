@@ -96,7 +96,9 @@ Some ways using Claude Code is smoother for me:
 - Everything always goes to remote control so I can access from my phone.
 - Claude has a little status bar so I can see what he's up to.
 
-![Five Claude Code sessions in iTerm, each with a colored state banner above its prompt: SUB, BLOCKED, FINAL RESULTS, a stack of NON-BLOCKING QUESTIONs, INTERMEDIATE RESULTS](claude-status-banners.jpg)
+<img src="claude-status-banners.jpg" alt="Five Claude Code sessions in iTerm, each with a colored state banner above its prompt: SUB, BLOCKED, FINAL RESULTS, a stack of NON-BLOCKING QUESTIONs, INTERMEDIATE RESULTS" style="display: block; width: 70%; margin: 1.5rem auto">
+
+<!-- @robbie done (was "@c 30% smaller here too plz!"): 70% width, centred, same as the keyboard photo -->
 
 Repo: [dotfiles](https://github.com/robbiethompson18/dotfiles) (`bin/oom-guard`, `bin/cc-state`,
 `claude/`)
