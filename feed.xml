@@ -7,6 +7,84 @@
     <description>Essays by Robbie Thompson.</description>
     <language>en</language>
     <item>
+      <title>Vibe Projects</title>
+      <link>https://robbiewmthompson.com/blog/vibe-projects/</link>
+      <guid isPermaLink="true">https://robbiewmthompson.com/blog/vibe-projects/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[<!-- @robbie done (was "@c for every section link the repo at the end plz"): added a Repo: line to Keyboard, Agent Tunnel and Voice Coach; added the rest as sections filled in. Private repos, which readers will 404 on until you make them public: voice-coach, sapient (usebitscorp org), cognitive-tests, gvim -->
+<p>Claude has built me so many things. Using my computer is so much more joyful thanks to him. Here are
+some, so you can be inspired:</p>
+<h2 id="my-keyboard-and-hammerspoon">My Keyboard and HammerSpoon <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#my-keyboard-and-hammerspoon" aria-label="Link to this section">#</a></h2>
+<p>I have a <a href="https://kinesis-ergo.com/shop/edge/" target="_blank" rel="noopener">Kinesis Freestyle Edge</a>. Claude flashed all the
+macros for me. I hit the right space key and then a letter to open any app. For example, macro + s
+opens up Slack.</p>
+<p><img src="https://robbiewmthompson.com/blog/vibe-projects/kinesis-freestyle-edge.jpg" alt="Kinesis Freestyle Edge RGB, with the eight macro keys down the left edge"></p>
+<p>With the left side extra keys, I have several things I type frequently shortcutted, eg all my
+emails. Plus a hotkey for Wisprflow.</p>
+<p>I love these keyboards so much that I have three of them.</p>
+<p>Repo: <a href="https://github.com/robbiethompson18/dotfiles/tree/main/kinesis" target="_blank" rel="noopener">dotfiles/kinesis</a> (keyboard
+layout) and
+<a href="https://github.com/robbiethompson18/dotfiles/tree/main/hammerspoon" target="_blank" rel="noopener">dotfiles/hammerspoon</a> (what the
+keys do)</p>
+<p>I have lots of other hotkeys configured with <a href="https://www.hammerspoon.org/" target="_blank" rel="noopener">Hammerspoon</a> for, e.g.,
+snapping windows to full size.</p>
+<h2 id="agent-tunnel">Agent Tunnel <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#agent-tunnel" aria-label="Link to this section">#</a></h2>
+<p>I hate that it’s hard to make Claude talk to Codex talk to Gemini. So I built
+<a href="https://github.com/robbiethompson18/agent-tunnel" target="_blank" rel="noopener">a tiny tunnel</a> for them that’s effortless to use.</p>
+<p>Repo: <a href="https://github.com/robbiethompson18/agent-tunnel" target="_blank" rel="noopener">agent-tunnel</a></p>
+<h2 id="voice-coach">Voice Coach <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#voice-coach" aria-label="Link to this section">#</a></h2>
+<p>I built myself a voice coach. I get instant visual feedback on whether I’m on-key (read: how far
+off-key I am). I have had almost no time to use this but I’m excited to!</p>
+<p>Repo: <a href="https://github.com/robbiethompson18/voice-coach" target="_blank" rel="noopener">voice-coach</a></p>
+<h2 id="zzzagentboard">ZZZAgentBoard <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#zzzagentboard" aria-label="Link to this section">#</a></h2>
+<p>I wanted to honeypot OpenAI agent swarms into interacting with me, so I built a website where I will
+automatically pay crypto for solutions to Erdos problems. Sadly, I got no swarms, only random
+students in Australia. But I did submit an Erdos solution to
+<a href="https://www.erdosproblems.com/32" target="_blank" rel="noopener">erdosproblems.com</a>, which they kindly ignored.</p>
+<p>Repo: <a href="https://github.com/robbiethompson18/ZZZAgentBoard" target="_blank" rel="noopener">ZZZAgentBoard</a></p>
+<h2 id="sapient">Sapient <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#sapient" aria-label="Link to this section">#</a></h2>
+<p>I built myself an app to learn and do spaced repetition. Claude grades my responses to questions
+like “write down the formula for mutual information” or “how many GB of VRAM in an H100.” I learned
+a lot of chemistry and info theory this way.</p>
+<p>Repo: <a href="https://github.com/usebitscorp/sapient" target="_blank" rel="noopener">sapient</a>, live at
+<a href="https://sapient.school" target="_blank" rel="noopener">sapient.school</a></p>
+<h2 id="keystroke-logging">Keystroke Logging <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#keystroke-logging" aria-label="Link to this section">#</a></h2>
+<p>I log every keystroke I take and on what app so that I can see how long I work each day, and on
+which apps. My highscore: 98,325 keystrokes on October 31 over 13.4 hours, when I was writing up my
+<a href="https://nn-sprint-writeup.pages.dev/" target="_blank" rel="noopener">Neel Nanda MATS exploration phase project</a>.</p>
+<p>Repo: <a href="https://github.com/robbiethompson18/cognitive-tests" target="_blank" rel="noopener">cognitive-tests</a> (the logger is
+<code>hammerspoon/typing-speed-logger.lua</code>)</p>
+<h2 id="gvim">Gvim <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#gvim" aria-label="Link to this section">#</a></h2>
+<p>I wrote a tiny webapp which wraps Google Docs and lets me write them in vim. I have a Claude skill
+to watch my writing on a doc and fill in data for me. For example, I might write:</p>
+<blockquote>
+<p>My keyboard costs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mi>o</mi><mi>u</mi><mi>c</mi><mi>a</mi><mi>n</mi><mi>b</mi><mi>u</mi><mi>y</mi><mi>o</mi><mi>n</mi><mi>e</mi><mi>o</mi><mi>n</mi><mo stretchy="false">[</mo><mi>A</mi><mi>m</mi><mi>a</mi><mi>z</mi><mi>o</mi><mi>n</mi><mo stretchy="false">]</mo><mo stretchy="false">(</mo><mi>l</mi><mi>i</mi><mi>n</mi><mi>k</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">@</mi><mi>c</mi><mi>f</mi><mi>i</mi><mi>l</mi><mi>l</mi><mi>i</mi><mi>n</mi><mi>l</mi><mi>i</mi><mi>n</mi><mi>k</mi><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">x, you can buy one on [Amazon](link) // @c fill in link and </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mord mathnormal">o</span><span class="mord mathnormal">u</span><span class="mord mathnormal">c</span><span class="mord mathnormal">anb</span><span class="mord mathnormal">u</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">eo</span><span class="mord mathnormal">n</span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mord mathnormal">ma</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mclose">]</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal" style="margin-right:0.0315em;">ink</span><span class="mclose">)</span><span class="mord">//@</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal" style="margin-right:0.0315em;">ink</span><span class="mord mathnormal">an</span><span class="mord mathnormal">d</span></span></span></span> amount, and leave
+a comment explaining if Amazon is correct place to purchase</p>
+</blockquote>
+<!-- @robbie done (was "@c you can leave the above as an example"): left the example as is, no fill-in -->
+<p>Repo: <a href="https://github.com/robbiethompson18/gvim" target="_blank" rel="noopener">gvim</a></p>
+<h2 id="my-website">My Website <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#my-website" aria-label="Link to this section">#</a></h2>
+<p>My website has glorious styling, which you are now enjoying. Writing it is also a treat; I use the
+same Claude commenting trick as above on gvim.</p>
+<p>Repo: <a href="https://github.com/robbiethompson18/personal-website" target="_blank" rel="noopener">personal-website</a></p>
+<h2 id="claude-code-plugins">Claude Code Plugins <a class="heading-anchor" href="https://robbiewmthompson.com/blog/vibe-projects/#claude-code-plugins" aria-label="Link to this section">#</a></h2>
+<p>Some ways using Claude Code is smoother for me:</p>
+<ul>
+<li>I have a bash alias for each account I use (<code>clp</code> for personal, <code>clr</code> for my Redwood account,
+etc.)</li>
+<li>I have a watcher that kills processes that take up more than 16 GB of RAM, because Claude kept
+crashing my Mac.</li>
+<li>Everything always goes to remote and is on YOLO mode.</li>
+<li>Claude has a little status bar so I can see what he’s up to.</li>
+</ul>
+<p><img src="https://robbiewmthompson.com/blog/vibe-projects/claude-status-banners.jpg" alt="Five Claude Code sessions in iTerm, each with a colored state banner above its prompt: SUB, BLOCKED, FINAL RESULTS, a stack of NON-BLOCKING QUESTIONs, INTERMEDIATE RESULTS"></p>
+<!-- @robbie done (was "@c I have a latest screenshot of this plz include below"): your 6:40 PM Desktop screenshot, saved as claude-status-banners.jpg at 1800px wide. I cropped off the leftmost pane: it showed your MATS housing plans and holiday dates, and the post is going public. The full image is still on your Desktop if you want it back. -->
+<p>Repo: <a href="https://github.com/robbiethompson18/dotfiles" target="_blank" rel="noopener">dotfiles</a> (<code>bin/oom-guard</code>, <code>bin/cc-state</code>,
+<code>claude/</code>)</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>Links of Loving Grace</title>
       <link>https://robbiewmthompson.com/blog/links-of-loving-grace/</link>
       <guid isPermaLink="true">https://robbiewmthompson.com/blog/links-of-loving-grace/</guid>
