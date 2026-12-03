@@ -28,9 +28,8 @@ worried about AIs that are sycophantic and convince people to commit suicide, or
 companies, or AIs that spread misinformation on the internet. I don't want to minimize these issues.
 But if that's all I was worried about, I'd still be working a normal startup job. I want a word that
 says "I'm here because I think we all might die, and I don't want that to happen."[^doomer] Maybe
-changing our nomenclature because people who aren't worried about extinction use
-it<!-- @claude awkward: "use it" — unclear that "it" is "AI Safety" --> is showing too much
-willingness to get on the euphemism treadmill.
+changing our nomenclature because people who aren't worried about extinction use it is showing too
+much willingness to get on the euphemism treadmill.
 
 [^doomer]: Writing that sentence, I appreciate more why the term 'doomer' stuck.
 
@@ -53,7 +52,7 @@ that almost anyone who uses the label will be an ally, no matter their underlyin
 One could lengthen the label to "techno-optimist pauser," which would describe the in-group circle I
 want to draw almost exactly. It's all the people who love progress and technology, but are afraid of
 AI. It also abbreviates to TOP, which is a double-entendre satisfying to many members of the
-community and might<!-- @claude hedge --> keep Marc Andreessen up at night.
+community and might keep Marc Andreessen up at night.
 
 ---
 
@@ -72,5 +71,5 @@ Also, associating with one human is bad. Also, Yudkowsky himself would hate this
 
 ---
 
-I'm pretty<!-- @claude filler --> sad that I couldn't come up with a better idea than TOP in this
-post. I will be using it anyway, until one of you comments something better.
+I'm sad that I couldn't come up with a better idea than TOP in this post. I will be using it anyway,
+until one of you comments something better.
