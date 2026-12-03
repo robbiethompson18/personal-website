@@ -172,6 +172,22 @@ test("a like is recorded once per visitor per day", async () => {
   );
 });
 
+test("a post's like count is shown only once it's over 5", async () => {
+  const path = "/blog/ai-defection/";
+  const likeCount = async () =>
+    (await (await fetch(`${base}/api/likes?path=${path}`)).json()).count;
+  // 5 likes from 5 different browsers (the visitor hash includes the User-Agent)
+  for (let i = 0; i < 5; i++)
+    await post("/api/like", { path }, { "User-Agent": `${BROWSER} like-count/${i}` });
+  assert.equal(await likeCount(), null);
+  await post("/api/like", { path }, { "User-Agent": `${BROWSER} like-count/5` });
+  assert.equal(await likeCount(), 6);
+
+  assert.equal((await fetch(`${base}/api/likes`)).status, 400, "no path");
+  assert.equal((await fetch(`${base}/api/likes?path=/dateme/`)).status, 400, "not a post");
+  assert.equal((await post(`/api/likes?path=${path}`, {})).status, 405, "POST");
+});
+
 test("bad requests are rejected and write nothing", async () => {
   const ok = { path: "/projects/", referrer: "" }; // valid, so each case fails for its own reason only
   const cases = [

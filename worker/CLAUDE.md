@@ -13,7 +13,8 @@ reach `index.js`. Everything in this folder is kept out of the public upload by 
 
 `/hit.js` (repo root, loaded by every page) is the only caller. It sends only when
 `location.hostname` is `robbiewmthompson.com`, so local dev never counts. No cookies, and counts are
-private to Robbie: never display them on the site.
+private to Robbie: never display them on the site. The one exception is a post's likes once there
+are more than 5 (`GET /api/likes`, below).
 
 - `POST /api/hit` with `{"path": "/dateme/", "referrer": "t.co"}` counts a page view. `referrer` is
   the hostname of `document.referrer`, `""` for none.
@@ -21,12 +22,17 @@ private to Robbie: never display them on the site.
   bare heart beside the title and a labelled one centred at the end of the text above Notes and
   Sources (`likeButton` and `withLikeRow` in `build.js`, `.like` in `blog.css`). Clicking either
   fills both. Like only, no unlike; the browser remembers it in localStorage under `liked:<path>`.
+- `GET /api/likes?path=/blog/<slug>/` answers `{"count": n}` once the post has more than 5 likes
+  (`SHOW_LIKES_OVER`), `{"count": null}` until then, so small counts never leave the database.
+  hit.js leaves the count beside each heart blank until this answers, then shows the real count, or
+  a gag one (`fakeCount`) for `null`, a failed request, or off the live site. 400 for a path that
+  isn't a post, 405 for a method other than GET.
 
-Both answer 204. Rejections: 403 for a request that isn't same-origin (`Origin`, `Sec-Fetch-Site`)
-or has a bot User-Agent, 413 for a body over 512 bytes, 400 for bad JSON, a referrer that isn't a
-hostname, or a `path` the asset store doesn't serve as a 200 HTML page, 405 for a method other than
-POST, 404 for any other `/api/` path. A page path must look like `/`, `/a/`, `/a/b/` (letters,
-digits, `-`, `_`), so a slug with a dot in it would go uncounted.
+The two POSTs answer 204. Rejections: 403 for a request that isn't same-origin (`Origin`,
+`Sec-Fetch-Site`) or has a bot User-Agent, 413 for a body over 512 bytes, 400 for bad JSON, a
+referrer that isn't a hostname, or a `path` the asset store doesn't serve as a 200 HTML page, 405
+for a method other than POST, 404 for any other `/api/` path. A page path must look like `/`, `/a/`,
+`/a/b/` (letters, digits, `-`, `_`), so a slug with a dot in it would go uncounted.
 
 ## Comments
 

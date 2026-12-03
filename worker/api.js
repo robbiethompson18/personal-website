@@ -4,6 +4,7 @@
 // no raw IPs, no user agents. The schema is in migrations/.
 //
 //   POST /api/hit, /api/like     page views and likes (hit.js)
+//   GET  /api/likes?path=        a post's like count, once it's over SHOW_LIKES_OVER (hit.js)
 //   GET  /api/comments?path=     the viewer ({me}) and a post's comments, oldest first
 //   POST /api/comment            add a comment or reply; emails Robbie
 //   POST /api/comment/edit       edit your own
@@ -50,6 +51,8 @@ const LINK_MINUTES = 30;
 // and signup quietly send nothing, so nobody can mailbomb an inbox: at most this many
 // emails per LINK_MINUTES.
 const MAX_OPEN_LINKS = 3;
+// A post's like count stays private (and hit.js shows a gag number) until it passes this.
+const SHOW_LIKES_OVER = 5;
 
 export async function api(request, env, ctx) {
   const url = new URL(request.url);
@@ -57,6 +60,8 @@ export async function api(request, env, ctx) {
     case "/api/hit":
     case "/api/like":
       return count(request, url, env);
+    case "/api/likes":
+      return likeCount(request, url, env);
     case "/api/comments":
       return listComments(request, url, env);
     case "/api/comment":
@@ -126,6 +131,21 @@ async function count(request, url, env) {
     ]);
   }
   return status(204);
+}
+
+// {count: n} once a post has more than SHOW_LIKES_OVER likes, {count: null} until then, so
+// the small numbers never leave the database. A row is one visitor's like on one day, and a
+// visitor's hash changes daily, so someone who clears localStorage and likes again a day later
+// counts twice. Rare enough not to matter.
+async function likeCount(request, url, env) {
+  if (request.method !== "GET")
+    return new Response(null, { status: 405, headers: { Allow: "GET" } });
+  const path = url.searchParams.get("path") || "";
+  if (!POST_PATH.test(path)) return status(400);
+  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM likes WHERE path = ?")
+    .bind(path)
+    .first();
+  return json({ count: n > SHOW_LIKES_OVER ? n : null });
 }
 
 // --- comments ---

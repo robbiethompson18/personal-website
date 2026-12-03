@@ -1,6 +1,6 @@
 // First-party page-view counter and like button. The site's Worker does the counting
-// (worker/api.js). No cookies; nothing is read back, so no real counts are ever shown
-// (the like count beside each heart is a gag, see fakeCount).
+// (worker/api.js). No cookies. The only count ever read back is a post's likes, and only
+// once it's over 5; below that the number beside each heart is a gag (see fakeCount).
 (() => {
   // Only the real site counts: local dev and the .dev/ build don't.
   const live = location.hostname === "robbiewmthompson.com";
@@ -23,12 +23,22 @@
   // stay filled and this browser can't like twice.
   const likes = document.querySelectorAll(".like");
 
-  // A gag like count beside each heart, rolled fresh on every page load and unrelated
-  // to the real likes (which are never read back). Half the time a plausible four-digit
-  // number, half the time something silly. Liking adds one to the four-digit number and
-  // leaves the silly ones alone.
-  const SILLY = [
+  // A gag like count beside each heart, rolled fresh on every page load, for posts whose
+  // real count the Worker won't share yet. A third of the time an obvious joke in words, a
+  // third a plausible four-digit number, a third an absurd number. Liking adds one to a
+  // number (fake or real) and leaves the words and silly ones alone.
+  const WORDS = [
+    "big number",
+    "HUGE number",
+    "a number",
     "sooo many",
+    "lots",
+    "heaps",
+    "a bajillion",
+    "too many to count",
+    "number go up",
+  ];
+  const SILLY = [
     "BB(6)",
     "3↑↑↑3",
     "TREE(3)",
@@ -47,12 +57,14 @@
   ];
   const pick = (n) => Math.floor(Math.random() * n);
   function fakeCount() {
-    if (Math.random() < 0.5) return 1000 + pick(9000);
+    const roll = Math.random();
+    if (roll < 1 / 3) return WORDS[pick(WORDS.length)];
+    if (roll < 2 / 3) return 1000 + pick(9000);
     // a third of the silly ones are random scientific notation, e.g. 4e57
     if (Math.random() < 1 / 3) return `${1 + pick(9)}e${5 + pick(96)}`;
     return SILLY[pick(SILLY.length)];
   }
-  let count = fakeCount();
+  let count = "";
   const counts = [...likes].map((like) => {
     const span = document.createElement("span");
     span.className = "like-count";
@@ -60,7 +72,20 @@
     return span;
   });
   const showCount = () => counts.forEach((span) => (span.textContent = count));
-  showCount();
+  // The count stays blank until the Worker answers, so a fake number never flips to the
+  // real one in front of the reader. Off the live site, or if the request fails, it's fake.
+  if (likes.length) {
+    const real = live
+      ? fetch(`/api/likes?path=${encodeURIComponent(path)}`)
+          .then((res) => (res.ok ? res.json() : {}))
+          .then((body) => body.count)
+          .catch(() => null)
+      : Promise.resolve(null);
+    real.then((n) => {
+      count = typeof n === "number" ? n : fakeCount();
+      showCount();
+    });
+  }
   const key = `liked:${path}`;
   let liked = false;
   try {
