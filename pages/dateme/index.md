@@ -83,7 +83,8 @@ _Religion_: I’m atheist; this isn’t important to me
 **Contact info:** (650) 474 9283.
 [robbiethompson2018@gmail.com](mailto:robbiethompson2018@gmail.com). I have no socials. Bonus points
 if you reach out with a date me doc of your own!
-[Some pics I use on the apps](https://drive.google.com/drive/folders/1geDuB0jjfGtrvQkfV77PB9QqnUipBGKW)
+
+Some pics I use on the apps:
 
 <div class="photo-row" style="--h: 240px">
 <img src="pic-1.jpg" alt="">
