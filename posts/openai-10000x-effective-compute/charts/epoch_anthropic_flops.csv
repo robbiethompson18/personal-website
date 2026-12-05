@@ -1,0 +1,4 @@
+epoch_model,publication_date,year,epoch_training_flop,confidence
+Claude 2,2023-07-11,2023.5417,3.866e+24,Speculative
+Claude 3.5 Sonnet,2024-06-20,2024.4583,2.7e+25,Speculative
+Claude 3.7 Sonnet,2025-02-24,2025.1250,3.35e+25,Likely
