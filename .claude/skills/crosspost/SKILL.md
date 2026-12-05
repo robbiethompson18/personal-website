@@ -21,8 +21,8 @@ screenshot before assuming.
 
 ## Prereqs (usually already true)
 
-- **The post must be live** on `https://robbiewmthompson.com/blog/<slug>/` — the importer fetches
-  from the live site / RSS feed, not local files.
+- **The post must be live** on `https://rwmt.me/blog/<slug>/` — the importer fetches from the live
+  site / RSS feed, not local files.
 - **Light charts exist and are deployed.** Charts are dark on-site; cross-post surfaces are white.
   Generate light variants (`cd posts/<slug> && CHART_THEME=light python3 charts/<script>.py` →
   `charts/light/*.png`), copy into `blog/<slug>/charts/light/`, and ship so they're live (HTTP 200).
@@ -32,17 +32,17 @@ screenshot before assuming.
 ## The flow (Substack)
 
 1. **Import.** Substack → Settings → Import → **Import posts** → paste the single post URL
-   (`https://robbiewmthompson.com/blog/<slug>/`) → Get started. The importer discovers the **whole
-   RSS feed** ("N posts found") — that's fine: it **skips posts it already imported**, so only the
-   missing ones get created (one run can cover several new posts). Leave both toggles OFF —
-   especially **"Update existing posts"**, which would overwrite already-cleaned Substack posts with
-   raw feed HTML. Click **Import** → a "Confirm Ownership" modal carries the ToS checkbox ("Yes,
-   this is my publication and I accept" — Robbie must approve this) → **Next**. Each created post is
-   **published, backdated, web-only** — **no email**. Check the Published + Drafts lists after and
-   delete any stray you didn't ask for. **Gotcha (Sep 14, 2026):** once ownership has been confirmed
-   once, the modal never reappears and clicking Import publishes immediately — so every feed post
-   not yet on Substack goes live at once. With 10 missing posts that meant 7 strays public for a few
-   minutes. Before importing, diff the feed against `/api/v1/post_management/published` (needs
+   (`https://rwmt.me/blog/<slug>/`) → Get started. The importer discovers the **whole RSS feed** ("N
+   posts found") — that's fine: it **skips posts it already imported**, so only the missing ones get
+   created (one run can cover several new posts). Leave both toggles OFF — especially **"Update
+   existing posts"**, which would overwrite already-cleaned Substack posts with raw feed HTML. Click
+   **Import** → a "Confirm Ownership" modal carries the ToS checkbox ("Yes, this is my publication
+   and I accept" — Robbie must approve this) → **Next**. Each created post is **published,
+   backdated, web-only** — **no email**. Check the Published + Drafts lists after and delete any
+   stray you didn't ask for. **Gotcha (Sep 14, 2026):** once ownership has been confirmed once, the
+   modal never reappears and clicking Import publishes immediately — so every feed post not yet on
+   Substack goes live at once. With 10 missing posts that meant 7 strays public for a few minutes.
+   Before importing, diff the feed against `/api/v1/post_management/published` (needs
    `order_by=post_date&order_direction=desc`) and expect to unpublish the extras right away
    (dashboard "…" → Unpublish; no known API unpublish endpoint). Posts whose Substack slug differs
    from the blog slug (e.g. `bobs-diet`) get re-imported as duplicates. Leaving strays as drafts is
@@ -70,7 +70,7 @@ save. The `assetError`s are in document order, matching the charts top-to-bottom
 ```js
 const ed = document.querySelector("[contenteditable=true]").editor,
   schema = ed.schema;
-const base = "https://robbiewmthompson.com/blog/<slug>/charts/light/";
+const base = "https://rwmt.me/blog/<slug>/charts/light/";
 let guard = 0;
 while (guard++ < 40) {
   const st = ed.state;
@@ -94,14 +94,15 @@ this hotlink-then-Substack-rehosts trick is the way.
 
 The site adds a hover anchor `<a href="#slug">#</a>` to every heading; it imports as a trailing "
 #". **The feed absolutizes hrefs**, so on recent imports the anchor href is
-`https://robbiewmthompson.com/blog/<slug>/#…`, not `#…` — normalize with `rel()` before matching
-(this applies to `#fn` / `#fnref` / `#src-` links in the other scripts too). Remove all of them
-(only matches text that is exactly `#` with an anchor link, so citations and footnotes are
-untouched):
+`https://rwmt.me/blog/<slug>/#…` (`https://robbiewmthompson.com/…` for imports before 2026-12-05),
+not `#…` — normalize with `rel()` before matching (this applies to `#fn` / `#fnref` / `#src-` links
+in the other scripts too). Remove all of them (only matches text that is exactly `#` with an anchor
+link, so citations and footnotes are untouched):
 
 ```js
 const ed = document.querySelector("[contenteditable=true]").editor;
-const rel = (h) => (h || "").replace(/^https?:\/\/robbiewmthompson\.com\/blog\/[^#]*#/, "#");
+const rel = (h) =>
+  (h || "").replace(/^https?:\/\/(rwmt\.me|robbiewmthompson\.com)\/blog\/[^#]*#/, "#");
 const st = ed.state,
   doc = st.doc,
   ranges = [];
@@ -155,7 +156,8 @@ All edits use original-doc positions applied bottom-up in one transaction:
 ```js
 const ed = document.querySelector("[contenteditable=true]").editor,
   schema = ed.schema;
-const rel = (h) => (h || "").replace(/^https?:\/\/robbiewmthompson\.com\/blog\/[^#]*#/, "#");
+const rel = (h) =>
+  (h || "").replace(/^https?:\/\/(rwmt\.me|robbiewmthompson\.com)\/blog\/[^#]*#/, "#");
 const st = ed.state,
   doc = st.doc;
 let hrStart = null,
@@ -232,19 +234,18 @@ Then verify: count `footnoteAnchor` == count `footnote` == the post's footnote c
 
 Don't include the Sources section on Substack. Delete it (the hr, the "Sources" heading, the intro
 paragraph, and the ordered list — everything up to the first `footnote` block) and replace with an
-hr plus a pointer paragraph: `Full source list on robbiewmthompson.com/blog/<slug>/#sources` (the
-URL, anchor included, is the visible link text; href
-`https://robbiewmthompson.com/blog/<slug>/#sources`).
+hr plus a pointer paragraph: `Full source list on rwmt.me/blog/<slug>/#sources` (the URL, anchor
+included, is the visible link text; href `https://rwmt.me/blog/<slug>/#sources`).
 
 Keep the in-body citation links, but make sure they're absolute. Recent feed builds emit absolute
-`https://robbiewmthompson.com/blog/<slug>/#src-…` hrefs already; older imports have relative
-`#src-…` links, which are dead on Substack. Repoint every relative one (they appear in body text AND
-inside footnote blocks) by re-adding the link mark with the absolute href:
+`https://rwmt.me/blog/<slug>/#src-…` hrefs already; older imports have relative `#src-…` links,
+which are dead on Substack. Repoint every relative one (they appear in body text AND inside footnote
+blocks) by re-adding the link mark with the absolute href:
 
 ```js
 const ed = document.querySelector("[contenteditable=true]").editor,
   schema = ed.schema;
-const BASE = "https://robbiewmthompson.com/blog/<slug>/";
+const BASE = "https://rwmt.me/blog/<slug>/";
 const cites = [];
 ed.state.doc.descendants((n, pos) => {
   if (!n.isText) return;
@@ -274,9 +275,9 @@ node-by-node and don't delete/re-import (that loses the URL, likes, and comments
 replace the doc body by pasting the live post's pre-cleaned HTML through the editor's paste
 pipeline, then run the normal cleanup suite.
 
-1. **Ship first.** The repo edits must be live on `robbiewmthompson.com/blog/<slug>/` — the resync
-   fetches from there (GitHub Pages sends `Access-Control-Allow-Origin: *`, so in-page `fetch`
-   works). Skip posts whose frontmatter says `archive: true` or `draft: true`.
+1. **Ship first.** The repo edits must be live on `rwmt.me/blog/<slug>/` — the resync fetches from
+   there (GitHub Pages sends `Access-Control-Allow-Origin: *`, so in-page `fetch` works). Skip posts
+   whose frontmatter says `archive: true` or `draft: true`.
 2. **Open the existing post's editor** (post ids:
    `fetch('/api/v1/post_management/published?offset=0&limit=30', {credentials:'include'})`; editor
    is `/publish/post/<id>`). Don't unpublish — published-post edits autosave to a pending revision,
@@ -302,7 +303,7 @@ pipeline, then run the normal cleanup suite.
    });
    // absolutize image srcs; Substack rehosts them to its CDN on save
    article.querySelectorAll("img").forEach((img) => {
-     img.src = new URL(img.getAttribute("src"), "https://robbiewmthompson.com/blog/<slug>/").href;
+     img.src = new URL(img.getAttribute("src"), "https://rwmt.me/blog/<slug>/").href;
    });
    ed.commands.focus(); // selectAll is a no-op without focus
    ed.commands.selectAll();

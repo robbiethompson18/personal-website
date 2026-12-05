@@ -3,7 +3,7 @@
 // once it's over 5; below that the number beside each heart is a gag (see fakeCount).
 (() => {
   // Only the real site counts: local dev and the .dev/ build don't.
-  const live = location.hostname === "robbiewmthompson.com";
+  const live = location.hostname === "rwmt.me";
   const path = location.pathname;
 
   // sendBeacon is queued by the browser, so it still goes out if the page is closed or

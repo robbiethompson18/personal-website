@@ -82,7 +82,8 @@ the tables get big. (3) `calendar/index.html` loads `hit.js` as a blocking scrip
 waits on one small fetch. A deferred one never ran before the redirect (0 of 5 views counted in
 headless Chrome). (4) `index.html` and `calendar/index.html` are hand-written, so they load an
 unversioned `/hit.js` and lean on the host's revalidation rather than `versioned()`. (5) The
-hostname `robbiewmthompson.com` is hard-coded in `hit.js` as well as `site.js`. (6)
+hostname `rwmt.me` is hard-coded in `hit.js` as well as `site.js` (hit.js is a plain browser script,
+so it can't import site.js; the 2026-12-05 domain move had to change both). (6)
 `worker/worker.test.js` shells out to a globally installed `wrangler` and depends on real content
 (`/dateme/`, `/blog/a-touch-feral/` and its video); renaming those breaks the tests, not the site.
 

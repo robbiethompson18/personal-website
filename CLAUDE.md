@@ -113,9 +113,8 @@ set `draft: false` and fix the date.
 
 **Everything committed is public, and that's fine.** The repo is public and Cloudflare serves the
 repo root (minus `.assetsignore`), so drafts, `/blog/drafts/`, `POST_DRAFT.md` / `POST_RESEARCH.md`,
-and chart `.py` source are all reachable at robbiewmthompson.com (and on GitHub). This is
-intentional: "draft" means unlisted (out of index + feed), not secret. Don't flag it or try to fix
-it.
+and chart `.py` source are all reachable at rwmt.me (and on GitHub). This is intentional: "draft"
+means unlisted (out of index + feed), not secret. Don't flag it or try to fix it.
 
 **Why markdown?** It's the most portable form of the writing: editable in vim, easy to work on with
 Claude, clean in git diffs, and the _same_ file feeds the website, the RSS feed, a LessWrong
@@ -166,9 +165,9 @@ authoring or editing a chart.
   — portal URL, the one-per-day rule and how to check it, why the link must be pasted rather than
   typed, what success looks like
 - [Cloudflare hosting — read before changing how the site is deployed or served, touching DNS, or debugging a push that didn't go live](docs/cloudflare-hosting.md)
-  — how a request is served, deploy on push with no build step, the www redirect rule, the
-  email-sending setup behind comment notifications, Range and custom-domain gotchas, why GitHub
-  Pages was left on
+  — the rwmt.me domain and why robbiewmthompson.com, its route and the feed GUIDs stay, how a
+  request is served, deploy on push with no build step, the www redirect rule, the email-sending
+  setup behind comment notifications, Range and custom-domain gotchas, why GitHub Pages was left on
 - [Asides, verbatim prompts, includes, Claude-written text — read before adding a collapsible box, pasting an eval prompt/transcript, splitting an excerpt out of a post, or marking text Claude wrote](docs/asides-prompts-includes.md)
   — the blank-line rule, why bare pasted text breaks, the `prompt` fence, prettier-ignore ranges,
   the include directive, cache-busting
