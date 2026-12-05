@@ -2,7 +2,7 @@
 title: Did OpenAI Scale Effective Compute 10,000x in 2026?
 date: 2026-12-04
 draft: false
-rating: 3
+rating: 2
 ---
 
 Brendan Halstead proposes that OpenAI is currently
