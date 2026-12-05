@@ -24,8 +24,7 @@ Here we extrapolate from Jakub Pachocki's recent blog post,
 1. Frontier lab compute and max training run size grows ~3x per year. (Based on
    [Epoch's previous reporting](https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth).)
    Assume that each model on Jakub's graph follows this law exactly, eg that it is
-   $3^{\text{years
-   elapsed}}\times$ bigger than the previous model. We thus have an estimate for
+   $3^{\text{years elapsed}}$ times bigger than the previous model. We thus have an estimate for
    'actual flops used to train this model.'
 2. Use scaling laws (from e.g.
    [the Chinchilla paper, Hoffmann et al. (2022)](https://arxiv.org/abs/2203.15556)) to estimate
@@ -101,13 +100,7 @@ Implications:
 
 - Anthropic and OpenAI might<!-- @claude hedge r:Idc --> not have been optimizing this exact loss
   metric for years, so possibly<!-- @claude hedge r: idc --> this massive recent speed-up is
-  catch-up.(@c does either blog post say they have been optimizing this exact perplexity on this
-  exact dataset for years?)
-
-  @robbie (re "does either blog post say"): OpenAI's does. Pachocki (2026) says its main held-out
-  sets have come from the internal codebase "since GPT-3.5", and that this is the number OpenAI
-  relies on most to gauge pretraining progress. Kaplan (2026) says Anthropic uses loss "to steer our
-  own research", but not for how long or on which data.
+  catch-up.
 
 - I'm a shape-rotation-elitist: the ability to do logic in your head is upstream of most important
   cognition. The models getting great at this should have huge implications for downstream
