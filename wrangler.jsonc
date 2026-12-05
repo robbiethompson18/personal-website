@@ -5,7 +5,12 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   // www is not here: a zone redirect rule sends it to the apex (docs/cloudflare-hosting.md).
-  "routes": [{ "pattern": "robbiewmthompson.com", "custom_domain": true }],
+  // rwmt.me is canonical. robbiewmthompson.com stays attached so it keeps its proxied DNS
+  // record and certificate; its zone redirect rule 301s every request before the Worker runs.
+  "routes": [
+    { "pattern": "rwmt.me", "custom_domain": true },
+    { "pattern": "robbiewmthompson.com", "custom_domain": true },
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

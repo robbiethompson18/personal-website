@@ -12,9 +12,9 @@ reach `index.js`. Everything in this folder is kept out of the public upload by 
 ## Analytics
 
 `/hit.js` (repo root, loaded by every page) is the only caller. It sends only when
-`location.hostname` is `robbiewmthompson.com`, so local dev never counts. No cookies, and counts are
-private to Robbie: never display them on the site. The one exception is a post's likes once there
-are more than 5 (`GET /api/likes`, below).
+`location.hostname` is `rwmt.me`, so local dev never counts. No cookies, and counts are private to
+Robbie: never display them on the site. The one exception is a post's likes once there are more than
+5 (`GET /api/likes`, below).
 
 - `POST /api/hit` with `{"path": "/dateme/", "referrer": "t.co"}` counts a page view. `referrer` is
   the hostname of `document.referrer`, `""` for none.
@@ -116,10 +116,10 @@ needed gets 401.
   the cookie, or 401.
 - `POST /api/auth/logout`: deletes the session, clears the cookie, 204.
 - `POST /api/auth/email` with `{email, path}`: emails a login link to that post from
-  `login@robbiewmthompson.com`, whether or not the address has an account, and always answers 204 so
-  it can't reveal who does. An address with 3 unused links (login or confirm) gets no more until one
-  is used or expires, so an inbox can't be flooded; a link whose email fails to send is deleted.
-  Addresses are trimmed and lowercased everywhere they are stored or compared.
+  `login@rwmt.me`, whether or not the address has an account, and always answers 204 so it can't
+  reveal who does. An address with 3 unused links (login or confirm) gets no more until one is used
+  or expires, so an inbox can't be flooded; a link whose email fails to send is deleted. Addresses
+  are trimmed and lowercased everywhere they are stored or compared.
 - `POST /api/auth/redeem` with `{token, username?}`: a confirm link sets that account's email and
   logs it in, 200 `{me}`, or 409 `{taken: "email"}` if a verified account got the address first. A
   login link to an address with an account logs in, 200 `{me}`. One without answers 409
@@ -133,10 +133,10 @@ needed gets 401.
 approximate, so it slows a password guesser rather than capping one exactly.
 
 **Email.** Each new comment not by an admin emails Robbie through the `EMAIL` binding (`notify` in
-`api.js`, sent after the response so the commenter doesn't wait), from
-`comments@robbiewmthompson.com` to `NOTIFY_EMAIL` in `wrangler.jsonc`. Login links go out the same
-way to whatever address was given. A failed send is logged with `console.error` and the request
-still succeeds. The account-side setup is in `/docs/cloudflare-hosting.md`.
+`api.js`, sent after the response so the commenter doesn't wait), from `comments@rwmt.me` to
+`NOTIFY_EMAIL` in `wrangler.jsonc`. Login links go out the same way to whatever address was given. A
+failed send is logged with `console.error` and the request still succeeds. The account-side setup is
+in `/docs/cloudflare-hosting.md`.
 
 Rejections are the same as analytics', plus 400 for an empty or over-long comment, a missing `body`,
 a missing or non-string `as`, a bad `parent`, `id`, `value`, username, password or email, or a path

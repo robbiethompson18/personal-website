@@ -145,8 +145,8 @@ test("repeat hits from one visitor are views, not new unique visitors", async ()
 
 test("referrers are bucketed by host: external, none, internal", async () => {
   // `wrangler dev` presents requests to the Worker under the host of the route in
-  // wrangler.jsonc, so the site's own hostname is the real one even locally.
-  for (const referrer of ["t.co", "t.co", "www.google.com", "", "robbiewmthompson.com"]) {
+  // wrangler.jsonc (the first one), so the site's own hostname is the real one even locally.
+  for (const referrer of ["t.co", "t.co", "www.google.com", "", "rwmt.me"]) {
     assert.equal((await post("/api/hit", { path: "/", referrer })).status, 204);
   }
   assert.deepEqual(db("SELECT referrer, count FROM views WHERE path = '/' ORDER BY referrer"), [
@@ -300,7 +300,7 @@ async function loginToken(email, path = "/blog/oct-11/") {
   const since = log.length;
   assert.equal((await post("/api/auth/email", { email, path })).status, 204);
   const text = await emailText(email, since);
-  assert.ok(text.includes(`robbiewmthompson.com${path}#login=`), text);
+  assert.ok(text.includes(`rwmt.me${path}#login=`), text);
   return /#login=([\w-]+)/.exec(text)[1];
 }
 
@@ -680,7 +680,7 @@ test("a login link that fails to send gives its slot back", async () => {
   const quiet = console.error;
   console.error = () => {}; // mailLink logs the failure
   try {
-    await mailLink(env, new URL("https://robbiewmthompson.com/"), link, "Log in", ["hi"]);
+    await mailLink(env, new URL("https://rwmt.me/"), link, "Log in", ["hi"]);
   } finally {
     console.error = quiet;
   }

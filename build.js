@@ -26,7 +26,7 @@ import katex from "@vscode/markdown-it-katex";
 import { imageSize } from "image-size";
 import cite from "./cite.js";
 import claudeFence from "./claude-fence.js";
-import { SITE, liveAssetUrl } from "./site.js";
+import { SITE, LEGACY_URL, liveAssetUrl } from "./site.js";
 
 // Set by `npm run dev`/`watch` so post pages link back to the drafts index
 // locally, where you actually want to land on the thing you're editing.
@@ -53,9 +53,12 @@ md.linkify.set({ fuzzyLink: false });
 // Links to other sites open in a new tab, so a reader checking a source doesn't lose
 // their place in the post. Same-site and in-page links (#fn1, #src-x) stay in the tab.
 const NEW_TAB = ' target="_blank" rel="noopener"';
+// Old posts link to the legacy domain absolutely; those are still this site.
+const SITE_HOSTS = new Set([SITE.url, LEGACY_URL].map((u) => new URL(u).hostname));
+const isSameSite = (href) => SITE_HOSTS.has(new URL(href).hostname.replace(/^www\./, ""));
 md.renderer.rules.link_open = (tokens, idx, options, env, slf) => {
   const href = tokens[idx].attrGet("href") ?? "";
-  if (/^https?:\/\//.test(href) && !href.startsWith(SITE.url)) {
+  if (/^https?:\/\//.test(href) && !isSameSite(href)) {
     tokens[idx].attrSet("target", "_blank");
     tokens[idx].attrSet("rel", "noopener");
   }
@@ -364,7 +367,7 @@ function indexPage(posts, { heading, path, showProjectTag = false }) {
   const body = `    <main class="index">
       <header class="index-header">
         <h1>${esc(heading)}</h1>
-        <p class="index-sub"><a class="sort-toggle" href="#">sort by date</a> · <a href="/">robbiewmthompson.com</a> · <a href="/feed.xml">RSS</a></p>
+        <p class="index-sub"><a class="sort-toggle" href="#">sort by date</a> · <a href="/">rwmt.me</a> · <a href="/feed.xml">RSS</a></p>
       </header>
       <ul class="post-list">
 ${items}
@@ -418,13 +421,16 @@ function feedHtml(p) {
     .replace(/\bhref="#/g, `href="${SITE.url}/blog/${p.slug}/#`);
 }
 
+// GUIDs stay on the legacy domain forever (site.js LEGACY_URL): readers dedupe on the GUID
+// text, so changing it would re-show the whole archive as new. isPermaLink="false" because
+// it is no longer the live URL; <link> is.
 function feed(posts) {
   const items = posts
     .map(
       (p) => `    <item>
       <title>${esc(p.meta.title)}</title>
       <link>${SITE.url}/blog/${p.slug}/</link>
-      <guid isPermaLink="true">${SITE.url}/blog/${p.slug}/</guid>
+      <guid isPermaLink="false">${LEGACY_URL}/blog/${p.slug}/</guid>
       <pubDate>${rfc822(p.meta.date)}</pubDate>
       <description></description>
       <content:encoded><![CDATA[${feedHtml(p).replace(/\]\]>/g, "]]]]><![CDATA[>")}]]></content:encoded>

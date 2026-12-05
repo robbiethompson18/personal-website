@@ -1,9 +1,41 @@
 # Cloudflare hosting
 
 Since Nov 15, 2026 the site is served by a Cloudflare Worker named `personal-website`, not GitHub
-Pages. The domain's DNS is a Cloudflare zone too (the registrar is still Hostinger; only its
-nameservers point at Cloudflare). The account is on Workers Paid ($5 a month), which includes 10
-million Worker requests a month and Email Sending; everything else (DNS, the zone) is free tier.
+Pages. The original domain `robbiewmthompson.com` is a Cloudflare zone too (the registrar is still
+Hostinger; only its nameservers point at Cloudflare). Since 2026-12-05 the site lives on `rwmt.me`
+(below). The account is on Workers Paid ($5 a month), which includes 10 million Worker requests a
+month and Email Sending; everything else (DNS, the zone) is free tier.
+
+## Domain: rwmt.me (since 2026-12-05)
+
+`rwmt.me` is the canonical domain since 2026-12-05. `robbiewmthompson.com`, the domain before that,
+301s every request to `https://rwmt.me/<same path>`.
+
+- **Registrar.** `rwmt.me` is registered at Cloudflare Registrar, so its zone is in the same
+  account. TODO(robbie): renewal date / auto-renew setting.
+- **The redirect.** A zone redirect rule on `robbiewmthompson.com` (Rules → Redirect Rules) sends
+  every request on the apex to `https://rwmt.me` with the same path and query, status 301. Redirect
+  rules run before the Worker, so the Worker never sees old-domain traffic. TODO(robbie): rule name,
+  exact expression, whether it also covers `www.` or chains through the existing "www to apex" rule.
+- **Keep `robbiewmthompson.com` attached to the Worker** (`routes` in `wrangler.jsonc`). The custom
+  domain is what keeps its proxied DNS record and certificate, and a redirect rule only runs on a
+  proxied hostname. Detaching it would break every old link.
+- **Keep paying for `robbiewmthompson.com` forever.** Nine posts and every share of the site before
+  2026-12-05 link to it; if it lapses, all of those break or go to whoever buys it.
+- **Feed GUIDs stay on the old domain.** `feed.xml` items use
+  `<guid isPermaLink="false">https://robbiewmthompson.com/blog/<slug>/</guid>` (`LEGACY_URL` in
+  `site.js`), byte-identical to the GUID text before the move, because readers dedupe on it; a new
+  GUID would re-show the whole archive as new. `<link>` is the `rwmt.me` URL.
+- **Same-site links.** `build.js` treats links to either domain (and `www.`) as same-site, so the
+  old posts' absolute `robbiewmthompson.com` links don't open in a new tab. They are left as they
+  are and redirect.
+- **Analytics** count only on `rwmt.me` (`hit.js`). Views on the old domain can't happen: it never
+  serves a page.
+- **Email Sending is onboarded for `rwmt.me`**, so the Worker sends from `login@rwmt.me` and
+  `comments@rwmt.me` (it uses the request's hostname). TODO(robbie): date, the DNS records it
+  created, whether `robbiewmthompson.com`'s Email Sending setup was kept or removed.
+- TODO(robbie): `www.rwmt.me` handling (DNS record + redirect rule?), "Always Use HTTPS" on the new
+  zone.
 
 ## How a request is served
 
@@ -16,8 +48,9 @@ million Worker requests a month and Email Sending; everything else (DNS, the zon
   `worker/CLAUDE.md` for what they do. These count against Workers Paid's 10 million included
   requests a month. Paid also lifts the per-request CPU limit from the free plan's 10 ms, which a
   password hash (PBKDF2, 100,000 iterations, on signup and login) would blow through.
-- `robbiewmthompson.com` is attached to the Worker as a custom domain (the `routes` entry in
-  `wrangler.jsonc`). Cloudflare owns that DNS record and the certificate.
+- `rwmt.me` and `robbiewmthompson.com` are attached to the Worker as custom domains (the `routes`
+  entries in `wrangler.jsonc`). Cloudflare owns those DNS records and certificates. The old domain's
+  redirect rule answers before the Worker (above).
 - `www.robbiewmthompson.com` never reaches the Worker. A zone redirect rule ("www to apex", under
   Rules → Redirect Rules) answers it with a 301 to the apex, keeping path and query. Its DNS record
   is a proxied `AAAA 100::` placeholder: a proxied record has to exist for the rule to run, and the

@@ -7,9 +7,14 @@ import { join } from "node:path";
 
 export const SITE = {
   title: "Robbie Thompson",
-  url: "https://robbiewmthompson.com",
+  url: "https://rwmt.me",
   description: "Essays by Robbie Thompson.",
 };
+
+// The site's domain until 2026-12-05. It now 301s to SITE.url (docs/cloudflare-hosting.md),
+// but old posts still link to it and every feed GUID was minted under it, so build.js
+// keeps it as same-site and pins GUIDs to it forever.
+export const LEGACY_URL = "https://robbiewmthompson.com";
 
 // Absolute live URL for a post-relative asset like "charts/foo.png". Charts
 // prefer the light-theme variant ("charts/light/foo.png") when it exists:
