@@ -53,7 +53,7 @@ SOLID, DASHED, DOTTED = [1, 0], [6, 4], [1.5, 3.5]
 HALO = {"stroke": BG, "strokeWidth": 5, "strokeJoin": "round"}
 
 TOKENS_PER_PARAM = 200
-LOSS_FLOOR = 0.45  # middle of the 0.3 to 0.6 METR (2026) assumes for OpenAI's set; Pachocki (2026) gives no floor
+LOSS_FLOOR = 0.65  # just below the 0.68 to 0.70 window Pachocki (2026) names as a capability level; he gives no floor
 COMPUTE_GROWTH_PER_YEAR = 3.0
 
 
