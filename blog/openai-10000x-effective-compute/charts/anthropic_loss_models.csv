@@ -1,0 +1,23 @@
+model,series,month,year,loss,epoch_model
+Claude 1,"released, lowest so far",2023-03,2023.197,0.3133,
+Claude 2,"released, lowest so far",2023-07,2023.523,0.3079,Claude 2
+Claude 3 Opus,"released, lowest so far",2024-02,2024.162,0.2949,
+3.5 Sonnet,"released, lowest so far",2024-06,2024.457,0.2787,Claude 3.5 Sonnet
+3.6 Sonnet,"released, lowest so far",2024-10,2024.775,0.2787,
+3.7 Sonnet,"released, lowest so far",2025-02,2025.134,0.2787,Claude 3.7 Sonnet
+Opus 4,"released, lowest so far",2025-05,2025.378,0.2693,
+Opus 4.1,"released, lowest so far",2025-07,2025.572,0.2693,
+Sonnet 4.5,other released,2025-09,2025.723,0.2697,
+Opus 4.5,"released, lowest so far",2025-11,2025.882,0.2639,
+Opus 4.6,"released, lowest so far",2026-01,2026.063,0.2639,
+Mythos Preview,"released, lowest so far",2026-04,2026.246,0.2503,
+Opus 4.7,other released,2026-04,2026.274,0.259,
+Opus 4.8,other released,2026-05,2026.378,0.2579,
+Fable 5,"released, lowest so far",2026-06,2026.413,0.2502,
+Opus 5,other released,2026-07,2026.539,0.2551,
+Fable 5.1,"released, lowest so far",2026-08,2026.597,0.2481,
+Internal model Aug 2026,internal,2026-08,2026.597,0.2381,
+Opus 5.5,"released, lowest so far",2026-09,2026.687,0.2429,
+Fable 5.2,"released, lowest so far",2026-09,2026.723,0.2367,
+Internal model Sep 2026,internal,2026-09,2026.731,0.2305,
+Internal model Nov 2026,internal,2026-11,2026.857,0.2246,
