@@ -53,7 +53,7 @@ SOLID, DASHED, DOTTED = [1, 0], [6, 4], [1.5, 3.5]
 HALO = {"stroke": BG, "strokeWidth": 5, "strokeJoin": "round"}
 
 TOKENS_PER_PARAM = 200
-LOSS_FLOOR = 0.69  # middle of the 0.68 to 0.70 Pachocki (2026) expects OpenAI to reach
+LOSS_FLOOR = 0.6  # chosen somewhat arbitrarily; Pachocki (2026) gives no floor, and 0.68-0.70 is a level he expects models to reach
 COMPUTE_GROWTH_PER_YEAR = 3.0
 
 
@@ -576,7 +576,7 @@ def chart_ncri_over_time():
     save(chart, "ncri-over-time-openai-anthropic", WIDTH)
 
 
-# ---- Method IV: NanoGPT speedrun -----------------------------------------------------
+# ---- Method III: NanoGPT speedrun -----------------------------------------------------
 
 SPEEDRUN_RECORDS = "nanogpt_speedrun_records.csv"
 

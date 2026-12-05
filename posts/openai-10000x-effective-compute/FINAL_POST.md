@@ -7,8 +7,7 @@ rating: 3
 
 Brendan Halstead proposes that OpenAI is currently
 [growing effective compute at a rate of 100x to 10,000x per year](https://x.com/bphalstead/status/2126180913671188694).
-This implies 30x to 3,000x of software compute multiplier
-annually.<!-- @claude fact: 100x ÷ 3x hardware is about 30x, not 300x -->
+This implies 30x to 3,000x of software compute multiplier annually.
 
 My bullshit detector screams at the top of its lungs. Imagine the annual rate of progress since
 OpenAI trained GPT-3 in 2020 was 10,000x: then it was trained on [3.1e23 flops](@brown), today it
@@ -35,21 +34,21 @@ Here we extrapolate from Jakub Pachocki's recent blog post,
 3. The ratio of (2) over (1) is 'algorithmic improvement since 2022,' which we can plot on a log
    scale over time.
 
-[^exp]:
-    We use the same exponents as the Chinchilla
-    paper.
+[^exp]: We use the same exponents as the Chinchilla paper.
 
-[^il]: Pachocki himself estimates irreducible loss as .68-.7, so we use .69.
+[^il]:
+    We use .6 as the floor. We chose this somewhat arbitrarily. Final multipliers are very sensitive
+    to our choice here. The shape of the graph is not.
 
-![Method I's algorithmic improvement since GPT-3.5 for each OpenAI model, at a loss floor of 0.69, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-algorithmic-improvement.png)
+![Method I's algorithmic improvement since GPT-3.5 for each OpenAI model, at a loss floor of 0.6, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-algorithmic-improvement.png)
 
-This looks pretty<!-- @claude filler r:idc --> silly. Obviously I made a lot of assumptions here, but it
-does update me towards pretraining progress speeding up a lot recently.
+This looks pretty<!-- @claude filler r:idc --> silly. Obviously I made a lot of assumptions here,
+but it does update me towards pretraining progress speeding up a lot recently.
 
 Let's make the same graph with
 [the new data that Anthropic just published](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier):
 
-![Method I's algorithmic improvement since Claude 2 for each Anthropic model, at an assumed loss floor of 0.212, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-anthropic-algorithmic-improvement.png)
+![Method I's algorithmic improvement since Claude 2 for each Anthropic model, at an assumed loss floor of 0.184, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-anthropic-algorithmic-improvement.png)
 
 ## Method II: NCRI and Scaling Laws
 
@@ -72,22 +71,22 @@ Keller Jordan has been running the
 [NanoGPT Speedrun](https://github.com/KellerJordan/modded-nanogpt) since June 2024. This benchmark
 is tremendously clean: with fixed compute, how fast can you achieve a fixed pretrain loss?
 
-![Method IV's algorithmic efficiency on the NanoGPT speedrun on a log scale, with the first record (45 minutes, May 2024) as 1x, reaching 68x in August 2026, 6.5x per year on average](charts/method-4-nanogpt-speedrun.png)
+![Method III's algorithmic efficiency on the NanoGPT speedrun on a log scale, with the first record (45 minutes, May 2024) as 1x, reaching 68x in August 2026, 6.5x per year on average](charts/method-4-nanogpt-speedrun.png)
 
-6x per year is a much more reasonable rate of progress. Either not much is leaking, or our estimates
-for the labs are too high.
+6.5x per year is a much more reasonable rate of progress. Either not much is leaking, or our
+estimates for the labs are too high.
 
-## Method V: Recreate Brendan's Analysis
+## Method IV: Recreate Brendan's Analysis
 
 Brendan uses a scaling laws with _no irreducible loss floor_ and gets 10,000x. No floor massively
 biases progress _down_, a reasonable floor would find a much higher rate of progress. I disbelieve
 his analysis as a result.
 
-The only simple datapoint we get from him: MAI-2 is ~10x more efficient than MAI-1 and was trained x
-months later, implying annual algorithmic progress of y. I don't read much into this either; it's
-one datapoint and MAI had lots of catch-up progress to harvest.
+The only simple datapoint we get from him: MAI-2 is ~10x more efficient than MAI-1 and was trained 3
+months later, implying annual algorithmic progress of 10,000x. I don't read much into this either;
+it's one datapoint and MAI had lots of catch-up progress to harvest.
 
-<!-- @c plz fill in x and y above. -->
+<!-- @robbie done: x and y. MAI Base 1 released June 2026; MAI Base 2 trained Aug-Sep 2026 (Microsoft AI, "Frontier Pre-training at Microsoft AI"), so ~3 months. 10x per 3 months = 10^4 = 10,000x/yr. Microsoft's own 6.3-12.7x gives 1,600x to 26,000x/yr. -->
 
 ## Synthesis:
 

@@ -7,6 +7,111 @@
     <description>Essays by Robbie Thompson.</description>
     <language>en</language>
     <item>
+      <title>Did OpenAI Scale Effective Compute 10,000x in 2026?</title>
+      <link>https://robbiewmthompson.com/blog/openai-10000x-effective-compute/</link>
+      <guid isPermaLink="true">https://robbiewmthompson.com/blog/openai-10000x-effective-compute/</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[<p>Brendan Halstead proposes that OpenAI is currently
+<a href="https://x.com/bphalstead/status/2126180913671188694" target="_blank" rel="noopener">growing effective compute at a rate of 100x to 10,000x per year</a>.
+This implies 30x to 3,000x of software compute multiplier annually.</p>
+<p>My bullshit detector screams at the top of its lungs. Imagine the annual rate of progress since
+OpenAI trained GPT-3 in 2020 was 10,000x: then it was trained on <a href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#src-brown" class="cite" id="citeref-brown">3.1e23 flops</a>, today it
+would take 1/3rd of a flop. If you instead use 100x, you find that today GPT-3 would take 3.1e11
+flops, or 300 H100-microseconds.</p>
+<p>Let’s hackily measure compute efficiency growth in several ways.</p>
+<h2 id="method-i-perplexity-reports-and-the-scaling-laws-paper">Method I: Perplexity Reports and the Scaling Laws Paper <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#method-i-perplexity-reports-and-the-scaling-laws-paper" aria-label="Link to this section">#</a></h2>
+<p>Here we extrapolate from Jakub Pachocki’s recent blog post,
+<a href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener">“Perplexity and Intelligence” (2026)</a>.</p>
+<ol>
+<li>Frontier lab compute and max training run size grows ~3x per year. (Based on
+<a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth" target="_blank" rel="noopener">Epoch’s previous reporting</a>.)
+Assume that each model on Jakub’s graph follows this law exactly, eg that it is
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mtext>years elapsed</mtext></msup><mo>×</mo></mrow><annotation encoding="application/x-tex">3^{\text{years
+elapsed}}\times</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9324em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">years elapsed</span></span></span></span></span></span></span></span></span></span><span class="mord">×</span></span></span></span> bigger than the previous model. We thus have an estimate for
+‘actual flops used to train this model.’</li>
+<li>Use scaling laws (from e.g.
+<a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">the Chinchilla paper, Hoffmann et al. (2022)</a>) to estimate
+model size and flops you would need to train a model with this perplexity, assuming a 2022 model
+recipe. We have to make our own assumptions about exponents⁠<sup class="footnote-ref"><a href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#fn1" id="fnref1">[1]</a></sup> and irreducible loss.⁠<sup class="footnote-ref"><a href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#fn2" id="fnref2">[2]</a></sup></li>
+<li>The ratio of (2) over (1) is ‘algorithmic improvement since 2022,’ which we can plot on a log
+scale over time.</li>
+</ol>
+<p><img src="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/charts/method-1-algorithmic-improvement.png" alt="Method I's algorithmic improvement since GPT-3.5 for each OpenAI model, at a loss floor of 0.6, with actual FLOPs from a 3x per year line and from Epoch"></p>
+<p>This looks pretty<!-- @claude filler r:idc --> silly. Obviously I made a lot of assumptions here,
+but it does update me towards pretraining progress speeding up a lot recently.</p>
+<p>Let’s make the same graph with
+<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">the new data that Anthropic just published</a>:</p>
+<p><img src="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/charts/method-1-anthropic-algorithmic-improvement.png" alt="Method I's algorithmic improvement since Claude 2 for each Anthropic model, at an assumed loss floor of 0.184, with actual FLOPs from a 3x per year line and from Epoch"></p>
+<h2 id="method-ii-ncri-and-scaling-laws">Method II: NCRI and Scaling Laws <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#method-ii-ncri-and-scaling-laws" aria-label="Link to this section">#</a></h2>
+<p>Possibly we don’t believe OpenAI or Anthropic’s perplexity reporting because they Goodharted this
+metric.</p>
+<p>The next best public proxy for pretrain quality that I know of is Neel Nanda’s
+<a href="https://github.com/neelnanda-io/nocot-bench" target="_blank" rel="noopener">No-CoT Reasoning Index (NCRI)</a>.</p>
+<p>We expect NCRI to improve linearly over time alongside <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mtext>compute</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log(\text{compute})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">compute</span></span><span class="mclose">)</span></span></span></span>. In reality, we see:</p>
+<p><img src="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/charts/ncri-over-time-openai-anthropic.png" alt="NCRI 15.2 against release date for every OpenAI and Anthropic model, with a line through each lab's best score so far and a least-squares trend through those scores"></p>
+<p>This looks more sane. The SF rumor mill party line is “OpenAI sucked at pretraining for the past few
+years, but in 2026 they figured it out. Anthropic has always been good at it.” This graph agrees.</p>
+<h2 id="method-iii-algorithmic-progress-on-nanogpt">Method III: Algorithmic Progress on NanoGPT <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#method-iii-algorithmic-progress-on-nanogpt" aria-label="Link to this section">#</a></h2>
+<p>Keller Jordan has been running the
+<a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener">NanoGPT Speedrun</a> since June 2024. This benchmark
+is tremendously clean: with fixed compute, how fast can you achieve a fixed pretrain loss?</p>
+<p><img src="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/charts/method-4-nanogpt-speedrun.png" alt="Method III's algorithmic efficiency on the NanoGPT speedrun on a log scale, with the first record (45 minutes, May 2024) as 1x, reaching 68x in August 2026, 6.5x per year on average"></p>
+<p>6.5x per year is a much more reasonable rate of progress. Either not much is leaking, or our
+estimates for the labs are too high.</p>
+<h2 id="method-iv-recreate-brendans-analysis">Method IV: Recreate Brendan’s Analysis <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#method-iv-recreate-brendans-analysis" aria-label="Link to this section">#</a></h2>
+<p>Brendan uses a scaling laws with <em>no irreducible loss floor</em> and gets 10,000x. No floor massively
+biases progress <em>down</em>, a reasonable floor would find a much higher rate of progress. I disbelieve
+his analysis as a result.</p>
+<p>The only simple datapoint we get from him: MAI-2 is ~10x more efficient than MAI-1 and was trained 3
+months later, implying annual algorithmic progress of 10,000x. I don’t read much into this either;
+it’s one datapoint and MAI had lots of catch-up progress to harvest.</p>
+<!-- @robbie done: x and y. MAI Base 1 released June 2026; MAI Base 2 trained Aug-Sep 2026 (Microsoft AI, "Frontier Pre-training at Microsoft AI"), so ~3 months. 10x per 3 months = 10^4 = 10,000x/yr. Microsoft's own 6.3-12.7x gives 1,600x to 26,000x/yr. -->
+<h2 id="synthesis">Synthesis: <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#synthesis" aria-label="Link to this section">#</a></h2>
+<p>The massive pretraining progress we see is on internal monorepos and NCRI. Neither of these should
+obey quite the same scaling laws as the webtext in the original Chinchilla paper. Both favor a
+pretrain that is differentially good at coding and making multi-step logical inferences.
+Colloquially, a shape-rotator would do great at both of these.</p>
+<p>Implications:</p>
+<ul>
+<li>
+<p>Anthropic and OpenAI might<!-- @claude hedge r:Idc --> not have been optimizing this exact loss
+metric for years, so possibly<!-- @claude hedge r: idc --> this massive recent speed-up is
+catch-up.(@c does either blog post say they have been optimizing this exact perplexity on this
+exact dataset for years?)</p>
+<p>@robbie (re “does either blog post say”): OpenAI’s does. Pachocki (2026) says its main held-out
+sets have come from the internal codebase “since GPT-3.5”, and that this is the number OpenAI
+relies on most to gauge pretraining progress. Kaplan (2026) says Anthropic uses loss “to steer our
+own research”, but not for how long or on which data.</p>
+</li>
+<li>
+<p>I’m a shape-rotation-elitist: the ability to do logic in your head is upstream of most important
+cognition. The models getting great at this should have huge implications for downstream
+abilities, e.g. solving the Riemann hypothesis.</p>
+</li>
+</ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<h2 class="footnotes-title" id="notes">Notes <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#notes" aria-label="Link to this section">#</a></h2>
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>We use the same exponents as the Chinchilla paper. <a href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>We use .6 as the floor. We chose this somewhat arbitrarily. Final multipliers are very sensitive
+to our choice here. The shape of the graph is not. <a href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+<hr class="sources-sep">
+<section class="sources">
+<h2 class="sources-title" id="sources">Sources <a class="heading-anchor" href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#sources" aria-label="Link to this section">#</a></h2>
+<p class="sources-note">Claude found these sources. Robbie did not necessarily review them.</p>
+<ol class="sources-list">
+<li id="src-brown" class="source-item">Brown et al. (2020), “Language Models are Few-Shot Learners,” Table D.1. Training GPT-3 175B took 3.14e23 flops. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">https://arxiv.org/abs/2005.14165</a> <a href="https://robbiewmthompson.com/blog/openai-10000x-effective-compute/#citeref-brown" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+</ol>
+</section>
+]]></content:encoded>
+    </item>
+    <item>
       <title>Two Musings</title>
       <link>https://robbiewmthompson.com/blog/two-musings/</link>
       <guid isPermaLink="true">https://robbiewmthompson.com/blog/two-musings/</guid>

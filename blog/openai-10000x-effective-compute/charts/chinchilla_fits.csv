@@ -1,0 +1,3 @@
+fit,label,E,A,B,alpha,beta,source
+hoffmann2022,"Hoffmann et al.'s (2022) published fit",1.69,406.4,410.7,0.34,0.28,"Hoffmann et al. (2022), arXiv:2203.15556, equation 10 as published"
+besiroglu2024,"Besiroglu et al.'s (2024) refit",1.8172,482.01,2085.43,0.3478,0.3658,"Besiroglu et al. (2024), arXiv:2404.10102, refit of Hoffmann et al.'s data"
