@@ -100,7 +100,7 @@ Implications:
 
 - Anthropic and OpenAI might<!-- @claude hedge r:Idc --> not have been optimizing this exact loss
   metric for years, so possibly<!-- @claude hedge r: idc --> this massive recent speed-up is
-  catch-up.
+  catch-up. OpenAI has been measuring loss on its internal code base for years, so this is unlikely.
 
 - I'm a shape-rotation-elitist: the ability to do logic in your head is upstream of most important
   cognition. The models getting great at this should have huge implications for downstream
