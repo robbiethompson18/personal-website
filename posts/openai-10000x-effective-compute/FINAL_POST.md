@@ -37,10 +37,12 @@ Here we extrapolate from Jakub Pachocki's recent blog post,
 [^exp]: We use the same exponents as the Chinchilla paper.
 
 [^il]:
-    We use .6 as the floor. We chose this somewhat arbitrarily. Final multipliers are very sensitive
-    to our choice here. The shape of the graph is not.
+    We use .45 as the floor, the middle of the 0.3 to 0.6 range
+    [METR (2026)](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
+    assumes for OpenAI's set. Final multipliers are very sensitive to our choice here. The shape of
+    the graph is not.
 
-![Method I's algorithmic improvement since GPT-3.5 for each OpenAI model, at a loss floor of 0.6, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-algorithmic-improvement.png)
+![Method I's algorithmic improvement since GPT-3.5 for each OpenAI model, at a loss floor of 0.45, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-algorithmic-improvement.png)
 
 This looks pretty<!-- @claude filler r:idc --> silly. Obviously I made a lot of assumptions here,
 but it does update me towards pretraining progress speeding up a lot recently.
@@ -48,7 +50,7 @@ but it does update me towards pretraining progress speeding up a lot recently.
 Let's make the same graph with
 [the new data that Anthropic just published](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier):
 
-![Method I's algorithmic improvement since Claude 2 for each Anthropic model, at an assumed loss floor of 0.184, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-anthropic-algorithmic-improvement.png)
+![Method I's algorithmic improvement since Claude 2 for each Anthropic model, at an assumed loss floor of 0.138, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-anthropic-algorithmic-improvement.png)
 
 ## Method II: NCRI and Scaling Laws
 
