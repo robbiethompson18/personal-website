@@ -1,12 +1,13 @@
 ---
 title: Did OpenAI Scale Effective Compute 10,000x in 2026?
 date: 2026-12-04
-draft: true
+draft: false
+rating: 3
 ---
 
 Brendan Halstead proposes that OpenAI is currently
 [growing effective compute at a rate of 100x to 10,000x per year](https://x.com/bphalstead/status/2126180913671188694).
-This implies 300x to 3,000x of software compute multiplier
+This implies 30x to 3,000x of software compute multiplier
 annually.<!-- @claude fact: 100x ÷ 3x hardware is about 30x, not 300x -->
 
 My bullshit detector screams at the top of its lungs. Imagine the annual rate of progress since
@@ -36,13 +37,13 @@ Here we extrapolate from Jakub Pachocki's recent blog post,
 
 [^exp]:
     We use the same exponents as the Chinchilla
-    paper?<!-- @claude awkward: still phrased as a question; the chart does use Hoffmann et al.'s exponents -->
+    paper.
 
 [^il]: Pachocki himself estimates irreducible loss as .68-.7, so we use .69.
 
 ![Method I's algorithmic improvement since GPT-3.5 for each OpenAI model, at a loss floor of 0.69, with actual FLOPs from a 3x per year line and from Epoch](charts/method-1-algorithmic-improvement.png)
 
-This looks pretty<!-- @claude filler --> silly. Obviously I made a lot of assumptions here, but it
+This looks pretty<!-- @claude filler r:idc --> silly. Obviously I made a lot of assumptions here, but it
 does update me towards pretraining progress speeding up a lot recently.
 
 Let's make the same graph with
@@ -73,21 +74,20 @@ is tremendously clean: with fixed compute, how fast can you achieve a fixed pret
 
 ![Method IV's algorithmic efficiency on the NanoGPT speedrun on a log scale, with the first record (45 minutes, May 2024) as 1x, reaching 68x in August 2026, 6.5x per year on average](charts/method-4-nanogpt-speedrun.png)
 
-6x per year is a much more reasonable rate of progress. Either not much is leaking, or
-our estimates for the labs are too high.
+6x per year is a much more reasonable rate of progress. Either not much is leaking, or our estimates
+for the labs are too high.
 
 ## Method V: Recreate Brendan's Analysis
 
-Brendan uses Chinchilla scaling laws with _no irreducible loss floor_ and gets
-10,000x.<!-- @claude fact: he doesn't use Chinchilla; it is a straight line in log-log through Microsoft's two models -->
-No floor massively biases progress _down_, a reasonable floor would find a much higher rate of
-progress. I discount his analysis as a
-result.<!-- @claude awkward: if no floor biases his number down, 10,000x is a lower bound, so "discount" doesn't follow -->
+Brendan uses a scaling laws with _no irreducible loss floor_ and gets 10,000x. No floor massively
+biases progress _down_, a reasonable floor would find a much higher rate of progress. I disbelieve
+his analysis as a result.
 
-The only simple datapoint we get from him: MAI-2 is ~30x more efficient than
-MAI-1<!-- @claude fact: Microsoft states 6.3x to 12.7x efficiency; the 24x to 48x also includes 3.8x more compute -->
-and was trained x months later, implying annual algorithmic progress of y. I don't read much into
-this either; it's one datapoint and MAI had lots of catch-up progress to harvest.
+The only simple datapoint we get from him: MAI-2 is ~10x more efficient than MAI-1 and was trained x
+months later, implying annual algorithmic progress of y. I don't read much into this either; it's
+one datapoint and MAI had lots of catch-up progress to harvest.
+
+<!-- @c plz fill in x and y above. -->
 
 ## Synthesis:
 
@@ -98,10 +98,10 @@ Colloquially, a shape-rotator would do great at both of these.
 
 Implications:
 
-- Anthropic and OpenAI might<!-- @claude hedge --> not have been optimizing this exact loss metric
-  for years, so possibly<!-- @claude hedge --> this massive recent speed-up is catch-up.(@c does
-  either blog post say they have been optimizing this exact perplexity on this exact dataset for
-  years?)
+- Anthropic and OpenAI might<!-- @claude hedge r:Idc --> not have been optimizing this exact loss
+  metric for years, so possibly<!-- @claude hedge r: idc --> this massive recent speed-up is
+  catch-up.(@c does either blog post say they have been optimizing this exact perplexity on this
+  exact dataset for years?)
 
   @robbie (re "does either blog post say"): OpenAI's does. Pachocki (2026) says its main held-out
   sets have come from the internal codebase "since GPT-3.5", and that this is the number OpenAI
@@ -109,20 +109,8 @@ Implications:
   own research", but not for how long or on which data.
 
 - I'm a shape-rotation-elitist: the ability to do logic in your head is upstream of most important
-  cognition. The models get great at this should have huge implications for downstream abilities,
-  e.g. solving the Riemann
-  hypothesis.<!-- @claude awkward: "The models get great at this should have" doesn't parse -->
-
-## Sources:<!-- @claude superfluous: six of the eight are never cited in the body, and four the body does cite (Hoffmann, Nanda, Jordan, Anthropic) are missing -->
-
-- [Halstead, the 10,000x thread (2026)](https://x.com/bphalstead/status/2126180913671188694)
-- [Pachocki, "Perplexity and Intelligence" (2026)](https://openai.com/index/perplexity-and-intelligence/)
-- [Microsoft AI, "Frontier Pre-training at Microsoft AI" (2026)](https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/)
-- [Suleyman, MAI Base 2 on OpenAI's set (2026)](https://x.com/mustafasuleyman/status/2124663594449318173)
-- [METR, "Interpreting a recent acceleration in pretraining loss" (2026)](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
-- [Epoch AI, GPT-6 Astra training compute (2026)](https://epoch.ai/models/gpt-6-astra)
-- [Epoch AI, all-models dataset with FLOP estimates (2026)](https://epoch.ai/data/all_ai_models.csv)
-- [Ho et al., "Algorithmic progress in language models" (2024)](https://arxiv.org/abs/2403.05812)
+  cognition. The models getting great at this should have huge implications for downstream
+  abilities, e.g. solving the Riemann hypothesis.
 
 {@brown}: Brown et al. (2020), "Language Models are Few-Shot Learners," Table D.1. Training GPT-3
 175B took 3.14e23 flops. <https://arxiv.org/abs/2005.14165>
