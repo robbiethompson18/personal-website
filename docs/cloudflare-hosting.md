@@ -12,11 +12,15 @@ month and Email Sending; everything else (DNS, the zone) is free tier.
 301s every request to `https://rwmt.me/<same path>`.
 
 - **Registrar.** `rwmt.me` is registered at Cloudflare Registrar, so its zone is in the same
-  account. TODO(robbie): renewal date / auto-renew setting.
+  account. Registered 2026-12-05 for $16.56 a year, auto-renew on (Domains → Registrations). The
+  zone's nameservers are Cloudflare's; the .me registry published them about a minute after
+  purchase, and the certificate validated a minute after that.
 - **The redirect.** A zone redirect rule on `robbiewmthompson.com` (Rules → Redirect Rules) sends
   every request on the apex to `https://rwmt.me` with the same path and query, status 301. Redirect
-  rules run before the Worker, so the Worker never sees old-domain traffic. TODO(robbie): rule name,
-  exact expression, whether it also covers `www.` or chains through the existing "www to apex" rule.
+  rules run before the Worker, so the Worker never sees old-domain traffic. The rule is named "old
+  domain to rwmt.me", matches `http.host in {"robbiewmthompson.com" "www.robbiewmthompson.com"}` and
+  targets `concat("https://rwmt.me", http.request.uri.path)` with the query string kept. It replaced
+  the old "www to apex" rule, so `www.` goes to `rwmt.me` in one hop.
 - **Keep `robbiewmthompson.com` attached to the Worker** (`routes` in `wrangler.jsonc`). The custom
   domain is what keeps its proxied DNS record and certificate, and a redirect rule only runs on a
   proxied hostname. Detaching it would break every old link.
@@ -32,10 +36,13 @@ month and Email Sending; everything else (DNS, the zone) is free tier.
 - **Analytics** count only on `rwmt.me` (`hit.js`). Views on the old domain can't happen: it never
   serves a page.
 - **Email Sending is onboarded for `rwmt.me`**, so the Worker sends from `login@rwmt.me` and
-  `comments@rwmt.me` (it uses the request's hostname). TODO(robbie): date, the DNS records it
-  created, whether `robbiewmthompson.com`'s Email Sending setup was kept or removed.
-- TODO(robbie): `www.rwmt.me` handling (DNS record + redirect rule?), "Always Use HTTPS" on the new
-  zone.
+  `comments@rwmt.me` (it uses the request's hostname). Onboarded 2026-12-05 with
+  `POST /zones/<rwmt.me zone>/email/sending/subdomains {"name": "rwmt.me"}`, which made the same six
+  records as on the old domain (`cf-bounce` MX x3 and SPF, `cf-bounce._domainkey`, `_dmarc`
+  `p=reject`). The old domain's Email Sending setup is still there, unused; it is harmless.
+- **`www.rwmt.me`** works like the old www did: a proxied `AAAA 100::` placeholder record and a zone
+  redirect rule ("www to apex") 301ing to `https://rwmt.me` with path and query. "Always Use HTTPS"
+  is on for the `rwmt.me` zone.
 
 ## How a request is served
 
@@ -51,11 +58,10 @@ month and Email Sending; everything else (DNS, the zone) is free tier.
 - `rwmt.me` and `robbiewmthompson.com` are attached to the Worker as custom domains (the `routes`
   entries in `wrangler.jsonc`). Cloudflare owns those DNS records and certificates. The old domain's
   redirect rule answers before the Worker (above).
-- `www.robbiewmthompson.com` never reaches the Worker. A zone redirect rule ("www to apex", under
-  Rules → Redirect Rules) answers it with a 301 to the apex, keeping path and query. Its DNS record
-  is a proxied `AAAA 100::` placeholder: a proxied record has to exist for the rule to run, and the
-  address is never contacted.
-- "Always Use HTTPS" is on for the zone, so `http://` redirects to `https://`.
+- `www.rwmt.me` and `www.robbiewmthompson.com` never reach the Worker: each zone's redirect rule
+  answers them (above). Their DNS records are proxied `AAAA 100::` placeholders: a proxied record
+  has to exist for a rule to run, and the address is never contacted.
+- "Always Use HTTPS" is on for both zones, so `http://` redirects to `https://`.
 - The `workers.dev` address is off (wrangler disables it when `routes` is set and `workers_dev`
   isn't).
 
