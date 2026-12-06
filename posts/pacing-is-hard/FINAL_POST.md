@@ -5,9 +5,9 @@ draft: false
 rating: 2
 ---
 
-Two more slightly unrelated thoughts.
+Two more tangentially related thoughts.
 
-## Pacing is Hard
+## Pacing Is Hard
 
 Everyone and their mother has a pacing proposal these days. My biggest update from thinking about
 pacing only a little bit is that doing so is hard.
@@ -39,16 +39,14 @@ would work domestically. But the CCP does not trust METR.
 
 Reverse deployment lags (see [Dwarkesh](@dwarkesh)) could be more rigorously enforced. You hash
 weights when you publicly release a model, do some ZK-SNARK magic to prove that you're still serving
-that same model in the future, and <!-- @claude filler --> don't let researchers use the model at
-all internally. You are still reliant on METR to check what your researchers are up to, and you
-still lose to the Mercor loophole, but the lines are a bit brighter.
+that same model in the future, and don't let researchers use the model at all internally. You are
+still reliant on METR to check what your researchers are up to, and you still lose to the Mercor
+loophole, but the lines are a bit brighter.
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">The best part about Dwarkesh&#39;s proposal is that we could vaguepost to lab employees about how good the new model is</p>&mdash; Adam Karvonen (@adam_karvonen) <a href="https://twitter.com/adam_karvonen/status/2128392540902879438" target="_blank">December 2, 2026</a></blockquote>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 Neither plan has rigor on the level of [AI 2040](@ai2040), disappointingly.
-
-<!-- @robbie done (was "r: add link plz" on the "link AI 2040" review comment): linked AI 2040: Plan A (AI Futures Project, July 2026) as a source; def at the end of the file. -->
 
 ## Contradictions from the Normies
 
@@ -60,31 +58,28 @@ ask for this themselves?
 
 People are so adversarial towards tech CEOs and other rich people. _Mark Zuckerberg **must** be
 trying to trick me, the only way I can defend my self-interest is to push for whatever he doesn't
-want._ This is possibly<!-- @claude hedge r:idc --> meta-rational. Maybe you do believe that Mark
-Zuckerberg is so smart that he could almost always trick you into doing things against your own
-self-interest. If you hold this worldview, admit it, even though it largely disqualifies you from
-particpating in the object-level debate.
+want._ This is possibly meta-rational. Maybe you do believe that Mark Zuckerberg is so smart that he
+could almost always trick you into doing things against your own self-interest. If you hold this
+worldview, admit it, even though it largely disqualifies you from participating in the object-level
+debate.
 
 Another one: these AI companies are wrecking the economy because they're going to take our jobs. And
 they're wrecking the economy because they're creating a big fat bubble. But also, if we pause, that
 will wreck the economy too, because the stock market will crash!
 
-If we pause AI development, the stock market will probably<!-- @claude hedge --> crash. But interest
-rates are so high right
-now;<!-- @claude uncited: no rate or source given, and the Fed argument rests on it r:idc--> I
-expect<!-- @claude I think r: idc--> the Fed to lower them very quickly, boosting asset prices
-again. Even if it doesn't recover: we can't let people turn a huge profit by taking massive societal
-risks, and then use said profit as a shield against reversing their actions. Pay for your moral
-hazard. Maybe we should be _happy_ to crash the valuations of everyone involved in AI!
+If we pause AI development, the stock market will probably crash. But interest rates are so high
+right now; I expect the Fed to lower them very quickly, boosting asset prices again. Even if it
+doesn't recover: we can't let people turn a huge profit by taking massive societal risks, and then
+use said profit as a shield against reversing their actions. Pay for your moral hazard. Maybe we
+should be _happy_ to crash the valuations of everyone involved in AI!
 
 And our jobs are going to be taken. The only question is when.
 
-@c can you link a tweet I reposted yesterday about simulations being more genuince?
-
-@robbie (re "can you link a tweet I reposted"): Couldn't find it. Your X handle isn't anywhere in
-this repo, dotfiles or ~/.claude/docs, Twitter's public syndication endpoint is rate-limiting me
-(429), and web search turns up nothing on "simulations more genuine". Paste the tweet URL or your
-handle here and I'll link it.
+<!-- <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Many people believe:<br><br>1) A future where most time is spent in games or simulations is inauthentic, akin to Nozick&#39;s experience machine<br><br>2) A future where humans spend large fractions of their time in jobs that machines could do at a tiny fraction of the cost --- but are not &hellip;</p>&mdash; Jason Abaluck (@Jabaluck) <a href="https://twitter.com/Jabaluck/status/2128982055308378423" target="_blank">December 4, 2026</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 {@dwarkesh}: Dwarkesh Patel (2026), "Anthropic & OpenAI should release their secret internal
 models." <https://www.dwarkesh.com/p/no-internal-external-gap>
+
+{@ai2040}: Larsen, Dean, Halstead, Lifland, Greenblatt and Kokotajlo (2026), "AI 2040: Plan A."
+<https://ai-2040.com>
