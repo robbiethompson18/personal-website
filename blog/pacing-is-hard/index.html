@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pacing Is Hard, People Contradict Themselves.</title>
+    <link rel="canonical" href="https://rwmt.me/blog/pacing-is-hard/" />
+    <meta property="og:title" content="Pacing Is Hard, People Contradict Themselves." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://rwmt.me/blog/pacing-is-hard/" />
+    <meta property="og:image" content="https://rwmt.me/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Robbie Thompson" href="/feed.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/blog.css?v=357943f1" />
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+  </head>
+  <body>
+    <main class="post">
+      <article>
+        <header class="post-header">
+          <p class="post-meta"><a href="/blog/">&larr; Blog</a></p>
+          <div class="title-row"><h1>Pacing Is Hard, People Contradict Themselves.</h1><button class="like" type="button" aria-label="Like this post" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="post-stars" title="2/5">★★☆☆☆</span></div>
+          <p class="post-dates"><span>Published <time datetime="2026-12-05">December 5, 2026</time></span><span>Last edited <time datetime="2026-12-05">December 5, 2026</time></span></p>
+        </header>
+        <p>Two more tangentially related thoughts.</p>
+<h2 id="pacing-is-hard">Pacing Is Hard <a class="heading-anchor" href="#pacing-is-hard" aria-label="Link to this section">#</a></h2>
+<p>Everyone and their mother has a pacing proposal these days. My biggest update from thinking about
+pacing only a little bit is that doing so is hard.</p>
+<h3 id="compute-caps">Compute Caps <a class="heading-anchor" href="#compute-caps" aria-label="Link to this section">#</a></h3>
+<p>The simplest pacing proposal is a cap on R&amp;D compute. Frontier labs would only be allowed to spend,
+say, 10% of their compute trying to ‘make algorithmic progress.’</p>
+<p>This is much easier said than done!</p>
+<ul>
+<li>Does creating new synthetic datasets count as R&amp;D?</li>
+<li>Does training a new model count? Hopefully it doesn’t: if US AI progress is driven by having
+massive models, that means China can’t catch up, because they don’t have the compute to train such
+big models. If, God forbid, they did get their hands on the weights of a massive model, they would
+have a harder time finetuning it and running inference on it to do more AI R&amp;D.</li>
+<li>But if you count training as ‘not R&amp;D,’ then definitions can be gamed: “I just spun up another RL
+run, we have 10,000 swarms of Claude trying to prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo mathvariant="normal">≠</mo><mi>N</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P \neq NP</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> and we’ll do GRPO on the result.”</li>
+</ul>
+<p>A more airtight version of compute caps: insist that everything outside your 10% capped compute is
+verified inference on a model whose weights you’ve hashed and committed to. Said inference must be
+served externally. Even this might not suffice: maybe Mercor uses your inference to build new RL
+environments. Some other client does pretraining research and sells you the results.</p>
+<p>I trust organizations like METR to force AI labs to follow the spirit of the law here. Compute caps
+would work domestically. But the CCP does not trust METR.</p>
+<h3 id="reverse-deployment-lags">Reverse Deployment Lags <a class="heading-anchor" href="#reverse-deployment-lags" aria-label="Link to this section">#</a></h3>
+<p>Reverse deployment lags (see <a href="#src-dwarkesh" class="cite" id="citeref-dwarkesh">Dwarkesh</a>) could be more rigorously enforced. You hash
+weights when you publicly release a model, do some ZK-SNARK magic to prove that you’re still serving
+that same model in the future, and don’t let researchers use the model at all internally. You are
+still reliant on METR to check what your researchers are up to, and you still lose to the Mercor
+loophole, but the lines are a bit brighter.</p>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">The best part about Dwarkesh&#39;s proposal is that we could vaguepost to lab employees about how good the new model is</p>&mdash; Adam Karvonen (@adam_karvonen) <a href="https://twitter.com/adam_karvonen/status/2128392540902879438" target="_blank">December 2, 2026</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<p>Neither plan has rigor on the level of <a href="#src-ai2040" class="cite" id="citeref-ai2040">AI 2040</a>, disappointingly.</p>
+<h2 id="contradictions-from-the-normies">Contradictions from the Normies <a class="heading-anchor" href="#contradictions-from-the-normies" aria-label="Link to this section">#</a></h2>
+<p>Normies keep yammering about how AI lab hacking incidents are all ‘marketing stunts,’ that any
+pacing proposal is an attempt at ‘regulatory capture.’ In the same breath, they’ll insist that the
+labs be regulated or nationalized because they aim to automate all jobs and replace the government
+with machine God. Pick a lane! You are allowed to insist that AI labs be regulated, but labs can’t
+ask for this themselves?</p>
+<p>People are so adversarial towards tech CEOs and other rich people. <em>Mark Zuckerberg <strong>must</strong> be
+trying to trick me, the only way I can defend my self-interest is to push for whatever he doesn’t
+want.</em> This is possibly meta-rational. Maybe you do believe that Mark Zuckerberg is so smart that he
+could almost always trick you into doing things against your own self-interest. If you hold this
+worldview, admit it, even though it largely disqualifies you from participating in the object-level
+debate.</p>
+<p>Another one: these AI companies are wrecking the economy because they’re going to take our jobs. And
+they’re wrecking the economy because they’re creating a big fat bubble. But also, if we pause, that
+will wreck the economy too, because the stock market will crash!</p>
+<p>If we pause AI development, the stock market will probably crash. But interest rates are so high
+right now; I expect the Fed to lower them very quickly, boosting asset prices again. Even if it
+doesn’t recover: we can’t let people turn a huge profit by taking massive societal risks, and then
+use said profit as a shield against reversing their actions. Pay for your moral hazard. Maybe we
+should be <em>happy</em> to crash the valuations of everyone involved in AI!</p>
+<p>And our jobs are going to be taken. The only question is when.</p>
+<!-- <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Many people believe:<br><br>1) A future where most time is spent in games or simulations is inauthentic, akin to Nozick&#39;s experience machine<br><br>2) A future where humans spend large fractions of their time in jobs that machines could do at a tiny fraction of the cost --- but are not &hellip;</p>&mdash; Jason Abaluck (@Jabaluck) <a href="https://twitter.com/Jabaluck/status/2128982055308378423" target="_blank">December 4, 2026</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> -->
+<p class="like-row"><button class="like" type="button" aria-label="Like this post" aria-pressed="false"><span>Like</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></p>
+<hr class="sources-sep">
+<section class="sources">
+<h2 class="sources-title" id="sources">Sources <a class="heading-anchor" href="#sources" aria-label="Link to this section">#</a></h2>
+<p class="sources-note">Claude found these sources. Robbie did not necessarily review them.</p>
+<ol class="sources-list">
+<li id="src-dwarkesh" class="source-item">Dwarkesh Patel (2026), “Anthropic &amp; OpenAI should release their secret internal models.” <a href="https://www.dwarkesh.com/p/no-internal-external-gap" target="_blank" rel="noopener">https://www.dwarkesh.com/p/no-internal-external-gap</a> <a href="#citeref-dwarkesh" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+<li id="src-ai2040" class="source-item">Larsen, Dean, Halstead, Lifland, Greenblatt and Kokotajlo (2026), “AI 2040: Plan A.” <a href="https://ai-2040.com" target="_blank" rel="noopener">https://ai-2040.com</a> <a href="#citeref-ai2040" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+</ol>
+</section>
+
+      </article>
+      <section class="comments" id="comments" hidden>
+        <h2>Comments</h2>
+        <div class="comment-account"></div>
+        <div class="comment-compose"></div>
+        <div class="comment-sort" hidden></div>
+        <ol class="comment-list"></ol>
+      </section>
+      <footer class="post-footer">
+        <p><a href="/blog/">&larr; More writing</a></p>
+      </footer>
+    </main>
+    <script src="/footnotes.js?v=31aa557e" defer></script>
+    <script src="/hit.js?v=022230ac" defer></script>
+    <script src="/comments.js?v=e2f55d60" defer></script>
+  </body>
+</html>

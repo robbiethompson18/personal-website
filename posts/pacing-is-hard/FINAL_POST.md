@@ -76,7 +76,7 @@ should be _happy_ to crash the valuations of everyone involved in AI!
 And our jobs are going to be taken. The only question is when.
 
 <!-- <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Many people believe:<br><br>1) A future where most time is spent in games or simulations is inauthentic, akin to Nozick&#39;s experience machine<br><br>2) A future where humans spend large fractions of their time in jobs that machines could do at a tiny fraction of the cost --- but are not &hellip;</p>&mdash; Jason Abaluck (@Jabaluck) <a href="https://twitter.com/Jabaluck/status/2128982055308378423" target="_blank">December 4, 2026</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> -->
 
 {@dwarkesh}: Dwarkesh Patel (2026), "Anthropic & OpenAI should release their secret internal
 models." <https://www.dwarkesh.com/p/no-internal-external-gap>
