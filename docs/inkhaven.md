@@ -25,7 +25,8 @@ stop and tell Robbie.
 3. Paste the post URL into "Paste the link to today's piece". It has to be a real paste: put the URL
    on the clipboard with `pbcopy` and press cmd+v in the field. Typing it (or `form_input`) doesn't
    fire the paste handler, so the title never loads and Submit fails with "URL and title are
-   required."
+   required." The first paste right after the page loads can land nowhere (2026-12-06); if the field
+   is still empty, click it again and repeat cmd+v.
 4. After the paste, the portal shows a preview card, a prefilled **Title**, an optional "Time spent
    writing (HH:mm)", a content preview with word count, and an AI-detection check ("AI analysis ran
    and did not flag this post"). Leave the time blank unless Robbie gave one.
