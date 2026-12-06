@@ -23,9 +23,9 @@ Here we extrapolate from Jakub Pachocki's recent blog post,
 
 1. Frontier lab compute and max training run size grows ~3x per year. (Based on
    [Epoch's previous reporting](https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth).)
-   Assume that each model on Jakub's graph follows this law exactly, eg that it is
-   $3^{\text{years elapsed}}$ times bigger than the previous model. We thus have an estimate for
-   'actual flops used to train this model.'
+   Assume that each model on Jakub's graph follows this law exactly, eg that it is $3^{\text{years
+   elapsed}}$ times bigger than the previous model. We thus have an estimate for 'actual flops used
+   to train this model.'
 2. Use scaling laws (from e.g.
    [the Chinchilla paper, Hoffmann et al. (2022)](https://arxiv.org/abs/2203.15556)) to estimate
    model size and flops you would need to train a model with this perplexity, assuming a 2022 model
