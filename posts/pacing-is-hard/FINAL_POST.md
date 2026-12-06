@@ -1,5 +1,5 @@
 ---
-title: Pacing Is Hard, People Contradict Themselves.
+title: Pacing Is Hard, People Contradict Themselves
 date: 2026-12-05
 draft: false
 rating: 2
