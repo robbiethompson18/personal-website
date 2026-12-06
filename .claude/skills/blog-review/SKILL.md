@@ -41,8 +41,9 @@ It’s no coincidence these illnesses peak in the winter.<!-- @claude uncited, a
   or span; for a fence or table, on its own line after it.
 - **Threads:** Robbie replies inside the same comment: `<!-- @claude … | @robbie keep it -->`. On a
   re-review, answer a reply by appending `| @claude …`, don't duplicate a comment that's already
-  there, and don't re-raise one he dismissed. Never delete comments; Robbie removes them as he
-  fixes.
+  there, and don't re-raise one he dismissed. Delete a comment once he has clearly addressed it
+  (fixed the text, or replied `r:fixed` / `r:intentional`) or said he doesn't care (`r:idc`); leave
+  the rest for him.
 - **Writing them:** re-read the file right before writing and insert every comment in one write,
   since Robbie may be editing live. Run `./lint.sh` after. Prettier never wraps inside an inline
   comment, so a long one lands on its own line and the prose rewraps around it. That's expected. A
