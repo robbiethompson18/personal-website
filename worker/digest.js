@@ -8,9 +8,10 @@ const DAY = 24 * 60 * 60;
 const HN_ME = "robthompson2018"; // Robbie's HN account: his own comments are marked "you"
 // HN threads stay worth checking for new comments this long after submission.
 const HN_THREAD_DAYS = 14;
-// Referrers that aren't someone sharing a post: none, the site itself, and Kagi (its Small
+// Referrers that aren't someone sharing a post: none, the site itself (and its old domain,
+// which only shows up via the redirect), and Kagi (its Small
 // Web feed shows every new post, so it sends a burst for each one).
-const NOT_SHARES = ["", "internal", "kagi.com"];
+const NOT_SHARES = ["", "internal", "robbiewmthompson.com", "kagi.com"];
 
 // The crons fire at 00:00 and 01:00 UTC (wrangler.jsonc); the one that is 5pm in Pacific
 // time sends, so the email keeps its local time across daylight saving.
