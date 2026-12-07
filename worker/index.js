@@ -2,11 +2,19 @@
 // without running this; only the routes in wrangler.jsonc's `run_worker_first` land here.
 
 import { api } from "./api.js";
+import { digestRequest, isSendHour, sendDigest } from "./digest.js";
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname.startsWith("/api/")) return api(request, env, ctx);
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/digest") return digestRequest(request, env);
+    if (pathname.startsWith("/api/")) return api(request, env, ctx);
     return serveWithRanges(request, env);
+  },
+  // The daily digest email (digest.js). Two crons, one of which is 5pm Pacific.
+  async scheduled(controller, env, ctx) {
+    const now = new Date(controller.scheduledTime);
+    if (isSendHour(now)) ctx.waitUntil(sendDigest(env, now));
   },
 };
 

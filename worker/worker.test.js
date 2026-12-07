@@ -942,3 +942,18 @@ test("a post carries the comments section and its script", async () => {
   assert.match(page, /<section class="comments" id="comments" hidden>/);
   assert.match(page, /<script src="\/comments\.js\?v=[0-9a-f]{8}" defer><\/script>/);
 });
+
+test("the digest sends at 5pm Pacific on either side of daylight saving", async () => {
+  const { isSendHour } = await import("./digest.js");
+  assert.equal(isSendHour(new Date("2026-12-07T01:00:00Z")), true, "PST: 01:00 UTC");
+  assert.equal(isSendHour(new Date("2026-12-07T00:00:00Z")), false);
+  assert.equal(isSendHour(new Date("2026-07-07T00:00:00Z")), true, "PDT: 00:00 UTC");
+  assert.equal(isSendHour(new Date("2026-07-07T01:00:00Z")), false);
+});
+
+test("the digest endpoint needs the key", async () => {
+  assert.equal((await fetch(base + "/api/digest", { method: "POST" })).status, 401);
+  const wrong = { method: "POST", headers: { Authorization: "Bearer nope" } };
+  assert.equal((await fetch(base + "/api/digest", wrong)).status, 401);
+  assert.equal((await fetch(base + "/api/digest")).status, 405);
+});
