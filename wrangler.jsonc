@@ -34,5 +34,8 @@
   "ratelimits": [
     { "name": "AUTH_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
   ],
+  // The daily digest email (worker/digest.js). Crons are UTC only; one of these two is 5pm
+  // Pacific whichever side of daylight saving it is, and the Worker sends only on that one.
+  "triggers": { "crons": ["0 0 * * *", "0 1 * * *"] },
   "vars": { "NOTIFY_EMAIL": "robbiethompson2018@gmail.com" },
 }

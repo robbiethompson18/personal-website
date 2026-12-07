@@ -8,6 +8,32 @@ reach `index.js`. Everything in this folder is kept out of the public upload by 
   doesn't do and iOS Safari needs to play a video.
 - `/api/*` → `api.js`: first-party analytics, post comments and commenter accounts, written to the
   D1 database `personal-website` (binding `DB`).
+- `/api/digest` and the cron triggers → `digest.js`: Robbie's daily digest email (below).
+
+## Daily digest
+
+At 5pm Pacific the Worker emails Robbie (`NOTIFY_EMAIL`, from `digest@rwmt.me`) where his posts got
+traffic and discussion, so he can go reply. It sends every day, quiet or not. It covers:
+
+- The previous UTC day's views, visitors and likes, and the top posts.
+- Every outside referrer per post that day, marked NEW if it never sent that post anyone before.
+  Kagi is a single line, because its Small Web feed sends a burst for every new post.
+- Hacker News: submissions of either domain from the last 14 days with points and comments, each
+  one's comments from the last 24 hours (Robbie's own, `robthompson2018`, marked "you"), and
+  comments elsewhere that link the site. From the public Algolia HN API.
+- Comments on the site that day.
+- Search links for X, Bluesky and Reddit. The referrer says only that a share exists (`t.co`), not
+  whose, and Reddit's search API answers 403 to unauthenticated requests, from Cloudflare and from a
+  home IP alike.
+
+Crons are UTC only, so `wrangler.jsonc` fires at 00:00 and 01:00 UTC and `isSendHour` sends only on
+the one that is 17:00 in `America/Los_Angeles`.
+
+**Send one now:** `POST /api/digest` with `Authorization: Bearer $DIGEST_KEY` sends the email and
+also answers with its text. The key is a Worker secret (`wrangler secret put DIGEST_KEY`), and its
+value is in `/.envrc.local` (gitignored):
+`source .envrc.local && curl -X POST -H "Authorization: Bearer $DIGEST_KEY" https://rwmt.me/api/digest`.
+Wrong or missing key is 401, any other method 405.
 
 ## Analytics
 
