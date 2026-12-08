@@ -142,3 +142,7 @@ link to that address from making a second, separate account (the address has no 
 so someone who signs up with an email and then uses "email me a login link" before confirming ends
 up with two accounts. (Signup-email verification and ending other sessions on a password change,
 noted here earlier today, are fixed.)
+
+Dec 8, 2026: `workcal/index.html` is a copy of `calendar/index.html` with a different booking URL
+(same blocking `hit.js`, same unversioned script). Two hand-written redirect stubs is fine; if a
+third short link shows up, generate them in `build.js` from one list of slug → URL.
