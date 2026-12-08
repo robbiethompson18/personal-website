@@ -146,3 +146,13 @@ noted here earlier today, are fixed.)
 Dec 8, 2026: `workcal/index.html` is a copy of `calendar/index.html` with a different booking URL
 (same blocking `hit.js`, same unversioned script). Two hand-written redirect stubs is fine; if a
 third short link shows up, generate them in `build.js` from one list of slug → URL.
+
+Dec 8, 2026: TODO, the Listen button narrations are in a stock ElevenLabs voice ("Daniel"), and
+Robbie wants them in his own voice. Steps: he records a few minutes of clean speech and makes an
+instant voice clone on his personal ElevenLabs account (the Starter plan includes it), then the
+clone's voice id replaces `VOICE` at the top of `listen.js`. The voice id is part of each post's
+hash, so every narrated post turns stale and `npm run listen -- --all` redoes all of them, followed
+by `npm run build`, commit and push. Cost on `eleven_v4_turbo`: about 28,000 credits for the 29
+posts narrated so far and about 28,000 more for the 27 without audio, against 40,000 credits a
+month, so it takes two billing months or one top-up. Until then every new narration in the stock
+voice is credits spent on audio that gets thrown away.
