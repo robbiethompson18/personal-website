@@ -83,6 +83,22 @@ before(async () => {
       stdio: "ignore",
     },
   );
+  // One narration in the local R2 bucket: any bytes will do, so the favicon stands in for an mp3.
+  execFileSync(
+    "wrangler",
+    [
+      "r2",
+      "object",
+      "put",
+      "personal-website-listen/a-post.mp3",
+      "--file",
+      "favicon-32.png",
+      "--local",
+      "--persist-to",
+      state,
+    ],
+    { stdio: "ignore" },
+  );
   const [port, inspectorPort] = [await freePort(), await freePort()];
   base = `http://127.0.0.1:${port}`;
   wrangler = spawn(
@@ -929,10 +945,22 @@ test("video Range requests still get 206", async () => {
   assert.equal((await res.arrayBuffer()).byteLength, 100);
 });
 
-test("narration Range requests get 206 too", async () => {
-  const res = await fetch(base + "/listen/vibe-projects.mp3", { headers: { Range: "bytes=0-99" } });
-  assert.equal(res.status, 206);
-  assert.equal((await res.arrayBuffer()).byteLength, 100);
+test("narrations are served from R2, whole or by Range", async () => {
+  const size = readFileSync("favicon-32.png").length;
+  const whole = await fetch(base + "/listen/a-post.mp3?v=abc");
+  assert.deepEqual([whole.status, whole.headers.get("Content-Type")], [200, "audio/mpeg"]);
+  assert.equal((await whole.arrayBuffer()).byteLength, size);
+
+  const head = await fetch(base + "/listen/a-post.mp3", { headers: { Range: "bytes=0-99" } });
+  assert.equal(head.status, 206);
+  assert.equal(head.headers.get("Content-Range"), `bytes 0-99/${size}`);
+  assert.equal((await head.arrayBuffer()).byteLength, 100);
+
+  const tail = await fetch(base + "/listen/a-post.mp3", { headers: { Range: "bytes=-50" } });
+  assert.equal(tail.headers.get("Content-Range"), `bytes ${size - 50}-${size - 1}/${size}`);
+  assert.equal((await tail.arrayBuffer()).byteLength, 50);
+
+  assert.equal((await fetch(base + "/listen/no-such-post.mp3")).status, 404);
 });
 
 test("pages are still served as static assets", async () => {

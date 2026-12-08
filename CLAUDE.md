@@ -151,13 +151,18 @@ MB, e.g.
 (check the size and raise `-crf` if it's over), then
 `ffmpeg -ss 5 -i clip.mp4 -frames:v 1 clip.jpg`.
 
-**Listen button** `node listen.js <slug>` reads a post aloud with ElevenLabs into
-`listen/<slug>.mp3` and records it in `listen/manifest.json`; the build puts a Listen button under
-the dates of every post in that manifest. It is not part of the build and costs money per character,
-so run it by hand: `source .envrc.local && node listen.js` lists every published post with its
-length and whether its audio is missing or stale (the text, voice or model changed since), `--all`
-generates those, `--text <slug>` prints what would be read. The voice and model are constants at the
-top of `listen.js`. The audio lives in git once, at 64 kbps (about 0.5 MB a minute).
+**Listen button** `npm run listen -- <slug>` reads a post aloud with ElevenLabs into
+`listen/<slug>.mp3`, uploads it to the R2 bucket `personal-website-listen` and records it in
+`listen/manifest.json`; the build puts a Listen button under the dates of every post in that
+manifest. The mp3s are gitignored (together they are hundreds of MB): the Worker serves
+`/listen/<slug>.mp3` from R2, and the local copies are only what the dev server plays, so a fresh
+clone has buttons that 404 locally. It is not part of the build and costs credits (0.2 per character
+on `eleven_v4_turbo`), so run it by hand: `npm run listen` lists every published post with its
+rating, its length and whether its audio is missing or stale (the text, voice or model changed
+since), `-- --all` generates those, `-- --text <slug>` prints what would be read. The key is
+`ELEVENLABS_API_KEY` in `.env` (gitignored; Robbie's personal ElevenLabs account, Starter plan,
+40,000 credits a month). The voice and model are constants at the top of `listen.js`. After
+generating, run `npm run build` and commit the manifest.
 
 **Photos** Wrap photos in `<div class="photo-row">`: they sit centred on one line, all the same
 height whatever their shapes, as big as fits the column. The height tops out at what two square
