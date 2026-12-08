@@ -3,6 +3,7 @@ title: EA Is Saintly and Depressing
 date: 2026-12-07
 draft: false
 rating: 4
+redirect_from: ea-depressing
 ---
 
 # Saintly
