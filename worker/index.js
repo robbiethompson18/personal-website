@@ -19,9 +19,9 @@ export default {
 };
 
 // Cloudflare's asset store ignores Range headers: it answers 200 with the whole file.
-// iOS Safari refuses to play a <video> unless the server answers 206, so video requests
-// are routed here and the byte range is cut out by hand. Clips are a few MB, so
-// buffering one in memory is fine.
+// iOS Safari refuses to play a <video> or <audio> unless the server answers 206, so .mp4
+// and .mp3 requests are routed here and the byte range is cut out by hand. Clips and
+// narrations are a few MB, so buffering one in memory is fine.
 async function serveWithRanges(request, env) {
   const headers = new Headers(request.headers);
   headers.delete("Range");

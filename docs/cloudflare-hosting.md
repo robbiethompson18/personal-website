@@ -51,8 +51,8 @@ month and Email Sending; everything else (DNS, the zone) is free tier.
   committed is public, as it was on GitHub Pages.
 - Static files are answered by Cloudflare's asset store without running any code. Those requests are
   free and unmetered.
-- Only the paths in `assets.run_worker_first` (`/*.mp4`, `/api/*`) run `worker/index.js`. See
-  `worker/CLAUDE.md` for what they do. These count against Workers Paid's 10 million included
+- Only the paths in `assets.run_worker_first` (`/*.mp4`, `/*.mp3`, `/api/*`) run `worker/index.js`.
+  See `worker/CLAUDE.md` for what they do. These count against Workers Paid's 10 million included
   requests a month. Paid also lifts the per-request CPU limit from the free plan's 10 ms, which a
   password hash (PBKDF2, 100,000 iterations, on signup and login) would blow through.
 - `rwmt.me` and `robbiewmthompson.com` are attached to the Worker as custom domains (the `routes`
@@ -108,8 +108,9 @@ first.
 ## Gotchas
 
 - **Range requests.** The asset store ignores `Range` and answers 200 with the whole file. iOS
-  Safari won't play a `<video>` without a 206, which is why `.mp4` goes through the Worker. Any
-  other file type that needs ranges (audio, large downloads) needs adding to `run_worker_first`.
+  Safari won't play a `<video>` or `<audio>` without a 206, which is why `.mp4` and `.mp3` go
+  through the Worker. Any other file type that needs ranges (large downloads) needs adding to
+  `run_worker_first`.
 - **Attaching a custom domain** fails with error 100117 while other DNS records exist for that
   hostname, and the API's `override_existing_dns_record` flag didn't help. The existing records have
   to be deleted first, then the domain attached.

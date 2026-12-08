@@ -151,6 +151,14 @@ MB, e.g.
 (check the size and raise `-crf` if it's over), then
 `ffmpeg -ss 5 -i clip.mp4 -frames:v 1 clip.jpg`.
 
+**Listen button** `node listen.js <slug>` reads a post aloud with ElevenLabs into
+`listen/<slug>.mp3` and records it in `listen/manifest.json`; the build puts a Listen button under
+the dates of every post in that manifest. It is not part of the build and costs money per character,
+so run it by hand: `source .envrc.local && node listen.js` lists every published post with its
+length and whether its audio is missing or stale (the text, voice or model changed since), `--all`
+generates those, `--text <slug>` prints what would be read. The voice and model are constants at the
+top of `listen.js`. The audio lives in git once, at 64 kbps (about 0.5 MB a minute).
+
 **Photos** Wrap photos in `<div class="photo-row">`: they sit centred on one line, all the same
 height whatever their shapes, as big as fits the column. The height tops out at what two square
 photos side by side would get; set a lower cap per row with `style="--h: 200px"`. Use bare `<img>`
