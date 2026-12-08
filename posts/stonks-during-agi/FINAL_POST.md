@@ -63,6 +63,8 @@ For inflation to get you here, it has to be massively negative, eg your one robo
 far less than $1mm. Appealing to "the Fed mandates 2% inflation annually" during the singularity is
 lame. But there are lots of reasons to not have deflation. (@c what are they? )
 
+<!-- @robbie (re "@c what are they?"): from memory, not researched. (1) Deflation needs a money supply that doesn't keep up with output (MV = PQ: Q explodes, so P only falls if M stays put). The Fed can print without limit, so deflation only happens if it chooses to allow it. (2) Banks create money when they lend, and a capital boom is a lending boom, so M grows on its own. (3) The US government is the largest nominal debtor there is, and households and firms owe fixed-dollar debts too; deflation makes all of it heavier in real terms (Fisher's debt deflation), so every political incentive points toward inflating. (4) Nominal wages and prices are sticky downward, so deflation shows up as layoffs and defaults before it shows up as lower prices; that's the lesson central banks took from the 1930s and from Japan. (5) Under deflation cash earns a positive real return for doing nothing, which pulls money out of investment, and the Fed can't cut rates much below zero to offset it. The steelman for deflation: late-1800s America under the gold standard had falling prices alongside fast growth, because money was tied to gold. To kill your trade, prices would have to fall about as fast as the factories multiply. -->
+
 ## The Ugly: Indices
 
 This section is complicated; the educated reader should explain why I'm wrong in the comments.
