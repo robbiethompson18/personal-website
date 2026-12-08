@@ -26,6 +26,8 @@
       "migrations_dir": "worker/migrations",
     },
   ],
+  // Post narrations (listen.js), served at /listen/<slug>.mp3 by worker/index.js.
+  "r2_buckets": [{ "binding": "LISTEN", "bucket_name": "personal-website-listen" }],
   // Emails Robbie about each new comment and sends login links (worker/api.js). Login links
   // go to any address, which needs Workers Paid. Setup: docs/cloudflare-hosting.md.
   "send_email": [{ "name": "EMAIL" }],

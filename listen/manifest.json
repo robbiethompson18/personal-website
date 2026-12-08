@@ -1,6 +1,118 @@
 {
+  "a-bullshit-job-for-every-american": {
+    "hash": "4e9c049ecda84e877b60f18aa22b54930238cade1757b23f5c0f83e7f9b29ffa",
+    "seconds": 488
+  },
+  "a-touch-feral": {
+    "hash": "185a2cb7544600a04feb2c483e69c2ae5a94b1b2f8005abc54a79d1734eac0eb",
+    "seconds": 222
+  },
+  "ai-regulation-side-effects": {
+    "hash": "28e40d1353f53deb2e3d3f7bfc40fccc6c2682c8fd940eabfd30d33d6e674631",
+    "seconds": 262
+  },
+  "anecdotes-on-meditation": {
+    "hash": "fd4e4422b65fe8a1e1c51dc32f3bbac0082094dea6fd3604d58a27295139ae69",
+    "seconds": 315
+  },
+  "another-dunk-on-mbti": {
+    "hash": "910499c951e638b402b27e71de21c7ef9bd3109066d2816e988447e5153757f2",
+    "seconds": 852
+  },
+  "autistic-friendship": {
+    "hash": "759f7e0af28063b4bf129af09db90dd4629972d780ac60b24417983a677aa0ec",
+    "seconds": 662
+  },
+  "bobs-diet": {
+    "hash": "0715b350713b2e13985a83864e88ef4aa3e4d1e4b2321f70b81a92711c43e5df",
+    "seconds": 819
+  },
+  "bobs-feet-much-more-than-you-wanted-to-know": {
+    "hash": "44bb6a748ccfc15c3541822d76e3b1cfb724f699750f33392cf3e32d15177ebc",
+    "seconds": 264
+  },
+  "buying-a-gun": {
+    "hash": "e11e0bd0aa120ebe2a26709c614bdb7f4608d9d4f2d14d9d8e3e848776d4259e",
+    "seconds": 193
+  },
+  "ea-is-saintly-and-depressing": {
+    "hash": "ec5dbfefbf3d8dd2e9552472805c433a7f5d4284a9d9a1bba11d69f2f1247e3e",
+    "seconds": 273
+  },
+  "enunciation": {
+    "hash": "42fd8575d71fbeb4c6e24b42c71874b4b9dee521a5ec95351320557bc459555c",
+    "seconds": 214
+  },
+  "extending-evaluation-awareness": {
+    "hash": "71f9d04c4a50f7b9138f316896d79176b30f31eaf7499e3cddfd0e0fab2cc78d",
+    "seconds": 934
+  },
+  "glucose-monitor-learnings": {
+    "hash": "cbebb5ae11359ec43162c2057e002d3393d3e38b4afa73849bedeb39a01bbe4f",
+    "seconds": 57
+  },
+  "honesty": {
+    "hash": "f3793cbc2696b5958be7562bdfe2a7bb436a4a04596ed3fe183939b12966112d",
+    "seconds": 433
+  },
+  "how-smart-is-too-smart": {
+    "hash": "6bc17205c75e9c2d33e505b8f071df8bb66e6722ebae6c49b1fbf60284cc198b",
+    "seconds": 285
+  },
+  "instincts": {
+    "hash": "bfff83f0a507f9b1164c740d6d58ed6127d1e8f66fcfffee8334cc6ea9c68b57",
+    "seconds": 233
+  },
+  "jane-street-archives": {
+    "hash": "42f1619bf14e96a95db44e5d6f17b2de57b661e5c3e524d76c21bd0cfec8647d",
+    "seconds": 651
+  },
+  "links-of-loving-grace": {
+    "hash": "d9c67916728b328e1056f2d9f005bb633fb98294a90104ae00531ebe8f375ed1",
+    "seconds": 301
+  },
+  "miasma": {
+    "hash": "36a5b3ebf63b0c9dea7609aaa84a26a84a9709b56f64b80b392f5b539d81d9d1",
+    "seconds": 227
+  },
+  "nols-alaska-and-drowning-children": {
+    "hash": "79325490f229e2960d5ce8507e1df29e6b1b51a30a7cd90367e6543a9baa9afa",
+    "seconds": 259
+  },
+  "oct-18": {
+    "hash": "42dc583487b531e8ce245f1dddc35179d20699c2c11fc9eedfa2d1fb5ebb7b86",
+    "seconds": 164
+  },
+  "political-debates-for-2036": {
+    "hash": "322462655a183f93c17c0754afa231776b80101a1f7a353f0f9bb620a8facb3a",
+    "seconds": 115
+  },
+  "rewilded-sf": {
+    "hash": "3278a4a477b1ed3027121ceca18936a497f66e6c6a1b4a6b44d392a437ac6f5d",
+    "seconds": 268
+  },
+  "smiling-through-inconsequence": {
+    "hash": "b63759e90e22e21b85670cca4a6215ce9b74cf66a680b782e5ec3a50eeee4714",
+    "seconds": 252
+  },
+  "the-chatbot-reformation": {
+    "hash": "22f015e694c6d75fb98c4b273cacee1d54f489919275839c15bb151e13725a3d",
+    "seconds": 242
+  },
+  "track-the-kids": {
+    "hash": "0e4622e67070ed702033ea2a7a76587744750bab6724f53df20411e9b3723e7d",
+    "seconds": 487
+  },
+  "two-musings": {
+    "hash": "2c813f414f6db2e529fb5d089856eca8891df0fd16dd473a6b25b742cdcc0c7d",
+    "seconds": 291
+  },
   "vibe-projects": {
-    "hash": "bf3feb44936a3eb105854391488afb7312e8e40c72449f3a69af6512a09f5bf0",
-    "seconds": 235
+    "hash": "57c24032e116fe824dde1fd278ffe758604847f95daeb15d48ceba9706a88ca9",
+    "seconds": 234
+  },
+  "writing-with-claude": {
+    "hash": "eebdf26fc84417a59442144b60f198daa5a4c9a2c653cd8edbc8778f9b337953",
+    "seconds": 37
   }
 }

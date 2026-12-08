@@ -4,8 +4,10 @@ The site's Cloudflare Worker (`personal-website`, config in `/wrangler.jsonc`). 
 served straight from the asset store without running it; only paths in `assets.run_worker_first`
 reach `index.js`. Everything in this folder is kept out of the public upload by `/.assetsignore`.
 
-- `/*.mp4`, `/*.mp3` → `serveWithRanges` in `index.js`: answers Range requests with 206, which the
-  asset store doesn't do and iOS Safari needs to play a video or a post's narration.
+- `/*.mp4` and `/*.mp3` → `serveWithRanges` in `index.js`: answers Range requests with 206, which
+  the asset store doesn't do and iOS Safari needs to play a video.
+- `/listen/*.mp3` → `serveNarration` in `index.js`: a post's narration (`/listen.js`, repo root),
+  read from the R2 bucket `personal-website-listen` (binding `LISTEN`). R2 cuts byte ranges itself.
 - `/api/*` → `api.js`: first-party analytics, post comments and commenter accounts, written to the
   D1 database `personal-website` (binding `DB`).
 - `/api/digest` and the cron triggers → `digest.js`: Robbie's daily digest email (below).

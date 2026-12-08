@@ -1,17 +1,20 @@
-// Narration audio for posts: reads a post aloud with ElevenLabs and saves listen/<slug>.mp3.
+// Narration audio for posts: reads a post aloud with ElevenLabs, saves listen/<slug>.mp3 and
+// uploads it to the R2 bucket the Worker serves /listen/ from (the mp3s are too big for git;
+// the local copy is gitignored and is what the dev server plays).
 // build.js puts a Listen button on every post that has an entry in listen/manifest.json.
 // Not part of the build: run it by hand, it costs money per character.
 //
-//   node listen.js                 what each published post would cost, and which are stale
-//   node listen.js <slug> [...]    (re)generate these posts
-//   node listen.js --all           generate every published post that is missing or stale
-//   node listen.js --text <slug>   print the text that would be read, without generating
+//   npm run listen                    how long each published post is, and which are stale
+//   npm run listen -- <slug> [...]    (re)generate these posts
+//   npm run listen -- --all           generate every published post that is missing or stale
+//   npm run listen -- --text <slug>   print the text that would be read, without generating
 //
-// Needs ELEVENLABS_API_KEY (.envrc.local). "Stale" means the post's spoken text, the voice
+// `npm run listen` loads ELEVENLABS_API_KEY from .env (gitignored). "Stale" means the post's spoken text, the voice
 // or the model changed since its audio was made.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import MarkdownIt from "markdown-it";
 import footnote from "markdown-it-footnote";
 import katex from "@vscode/markdown-it-katex";
@@ -19,9 +22,10 @@ import cite from "./cite.js";
 import claudeFence from "./claude-fence.js";
 
 const VOICE = "onwK4e9ZLuTAKqWW03F9"; // "Daniel", a stock ElevenLabs voice. Swap for Robbie's own once it's cloned.
-const MODEL = "eleven_v4"; // ElevenLabs' pick for long-form narration; eleven_v4_turbo is half the price
+const MODEL = "eleven_v4_turbo"; // half the credits of eleven_v4, ElevenLabs' top pick for narration
 const KBPS = 64;
 const MANIFEST = "listen/manifest.json";
+const BUCKET = "personal-website-listen"; // binding LISTEN in wrangler.jsonc
 
 // The same parser build.js renders with, so the audio follows the page's block structure.
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true })
@@ -41,6 +45,7 @@ function loadPost(slug) {
     text,
     hash: createHash("sha256").update(`${VOICE}\n${MODEL}\n${text}`).digest("hex"),
     published: meta("draft") !== "true" && meta("archive") !== "true" && !meta("external"),
+    rating: Number(meta("rating")) || 3,
   };
 }
 
@@ -91,14 +96,32 @@ async function generate(post, manifest) {
   );
   if (!res.ok) throw new Error(`${post.slug}: ElevenLabs ${res.status} ${await res.text()}`);
   const mp3 = Buffer.from(await res.arrayBuffer());
-  writeFileSync(`listen/${post.slug}.mp3`, mp3);
+  const file = `listen/${post.slug}.mp3`;
+  writeFileSync(file, mp3);
+  execFileSync(
+    "wrangler",
+    [
+      "r2",
+      "object",
+      "put",
+      `${BUCKET}/${post.slug}.mp3`,
+      "--file",
+      file,
+      "--content-type",
+      "audio/mpeg",
+      "--remote",
+    ],
+    { stdio: "ignore" },
+  );
   // Constant bitrate, so the length follows from the size.
   manifest[post.slug] = { hash: post.hash, seconds: Math.round((mp3.length * 8) / (KBPS * 1000)) };
   const sorted = Object.fromEntries(
     Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)),
   );
   writeFileSync(MANIFEST, JSON.stringify(sorted, null, 2) + "\n"); // after every post: a failed run keeps what it paid for
-  console.log(`${post.slug}: ${post.text.length} chars -> ${(mp3.length / 1e6).toFixed(1)} MB`);
+  console.log(
+    `${post.slug}: ${post.text.length} chars -> ${(mp3.length / 1e6).toFixed(1)} MB, ${res.headers.get("character-cost")} credits`,
+  );
 }
 
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
@@ -116,11 +139,18 @@ if (args[0] === "--text") {
   const posts = publishedPosts();
   for (const post of posts) {
     const state = !manifest[post.slug] ? "none" : isStale(post) ? "stale" : "ok";
-    console.log(`${state.padEnd(6)}${String(post.text.length).padStart(7)}  ${post.slug}`);
+    console.log(
+      `${state.padEnd(6)}${"★".repeat(post.rating).padEnd(6)}${String(post.text.length).padStart(7)}  ${post.slug}`,
+    );
   }
   const owed = posts.filter(isStale).reduce((sum, post) => sum + post.text.length, 0);
   console.log(`\n${owed} chars to generate for --all`);
 } else {
   const posts = args[0] === "--all" ? publishedPosts().filter(isStale) : args.map(loadPost);
-  for (const post of posts) await generate(post, manifest);
+  // Three at a time: ElevenLabs caps concurrent requests per plan.
+  await Promise.all(
+    Array.from({ length: 3 }, async () => {
+      while (posts.length) await generate(posts.shift(), manifest);
+    }),
+  );
 }

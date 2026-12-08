@@ -9,6 +9,7 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === "/api/digest") return digestRequest(request, env);
     if (pathname.startsWith("/api/")) return api(request, env, ctx);
+    if (pathname.startsWith("/listen/")) return serveNarration(request, env, pathname);
     return serveWithRanges(request, env);
   },
   // The daily digest email (digest.js). Two crons, one of which is 5pm Pacific.
@@ -19,9 +20,9 @@ export default {
 };
 
 // Cloudflare's asset store ignores Range headers: it answers 200 with the whole file.
-// iOS Safari refuses to play a <video> or <audio> unless the server answers 206, so .mp4
-// and .mp3 requests are routed here and the byte range is cut out by hand. Clips and
-// narrations are a few MB, so buffering one in memory is fine.
+// iOS Safari refuses to play a <video> unless the server answers 206, so video requests
+// are routed here and the byte range is cut out by hand. Clips are a few MB, so
+// buffering one in memory is fine.
 async function serveWithRanges(request, env) {
   const headers = new Headers(request.headers);
   headers.delete("Range");
@@ -52,4 +53,24 @@ async function serveWithRanges(request, env) {
   resHeaders.set("Content-Range", `bytes ${start}-${end}/${size}`);
   resHeaders.set("Content-Length", String(end - start + 1));
   return new Response(body.slice(start, end + 1), { status: 206, headers: resHeaders });
+}
+
+// Post narrations (listen.js) live in the R2 bucket LISTEN, not in the repo: together they
+// are hundreds of MB. R2 cuts the byte range itself. The page's URL carries ?v=<hash of the
+// narration>, so a browser may keep a copy for good.
+async function serveNarration(request, env, pathname) {
+  const object = await env.LISTEN.get(pathname.slice("/listen/".length), {
+    range: request.headers,
+  });
+  if (!object) return new Response("Not found", { status: 404 });
+  const headers = new Headers({
+    "Content-Type": "audio/mpeg",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "public, max-age=31536000, immutable",
+    ETag: object.httpEtag,
+  });
+  if (!request.headers.has("Range")) return new Response(object.body, { headers });
+  const { offset, length } = object.range;
+  headers.set("Content-Range", `bytes ${offset}-${offset + length - 1}/${object.size}`);
+  return new Response(object.body, { status: 206, headers });
 }

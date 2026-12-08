@@ -10,3 +10,8 @@ export/
 
 # local secrets (DIGEST_KEY)
 .envrc.local
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Post narrations: made by listen.js and served from R2 (only listen/manifest.json is committed)
+/listen/*.mp3
