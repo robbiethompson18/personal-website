@@ -41,15 +41,6 @@ GDP growth and the growth of invested capital.[^gloss]
 
 <!-- @robbie done (was "x%, y%, z%"): US figures, simple averages over 1970-2020. Effective federal funds rate 5.06% (I read "overnight discount rate" as fed funds; the Fed's discount-window rate is a different series), real GDP growth 2.69% a year (BEA), CPI inflation 3.94% a year. -->
 
-{@fedfunds}: Board of Governors of the Federal Reserve System, "Federal Funds Effective Rate,"
-monthly, averaged over 1970 to 2020. <https://fred.stlouisfed.org/series/FEDFUNDS>
-
-{@realgdp}: U.S. Bureau of Economic Analysis, "Real Gross Domestic Product," percent change from
-preceding year, averaged over 1970 to 2020. <https://fred.stlouisfed.org/series/A191RL1A225NBEA>
-
-{@cpi}: World Bank, "Inflation, consumer prices for the United States," annual, averaged over 1970
-to 2020. <https://fred.stlouisfed.org/series/FPCPITOTLZGUSA>
-
 In the singularity, we expect the capital stock to grow astronomically quickly. One robot factory
 today could become 100 robot factories in a month. Ignore the trade of 'buy the robot factory' for
 now: just sell government bonds! Some schmuck with a Fidelity account wants to buy ten-year
@@ -72,3 +63,12 @@ This section is complicated; the educated reader should explain why I'm wrong in
 - Leopold thinks most equities to 0
 - Labs could get nationalized (still a good trade)
 - Labs could be utility-like
+
+{@fedfunds}: Board of Governors of the Federal Reserve System, "Federal Funds Effective Rate,"
+monthly, averaged over 1970 to 2020. <https://fred.stlouisfed.org/series/FEDFUNDS>
+
+{@realgdp}: U.S. Bureau of Economic Analysis, "Real Gross Domestic Product," percent change from
+preceding year, averaged over 1970 to 2020. <https://fred.stlouisfed.org/series/A191RL1A225NBEA>
+
+{@cpi}: World Bank, "Inflation, consumer prices for the United States," annual, averaged over 1970
+to 2020. <https://fred.stlouisfed.org/series/FPCPITOTLZGUSA>
