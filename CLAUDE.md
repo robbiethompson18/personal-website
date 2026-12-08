@@ -61,6 +61,11 @@ for Robbie, not the reader:
 - `charts/`, images, any non-`.md` asset — copied next to the post; reference with relative paths
   like `![](charts/foo.png)`.
 
+**Check the slug before a post goes live.** The folder name is the URL, and Robbie often drafts
+under a working name. Before the first push with `draft: false`, tell Robbie the URL. If the slug
+isn't the kebab-cased title (`ea-depressing` for "EA Is Saintly and Depressing"), ask whether to
+rename the folder first. Renaming after it's live needs `redirect_from`.
+
 **Frontmatter** at the top of `FINAL_POST.md`:
 
 ```
