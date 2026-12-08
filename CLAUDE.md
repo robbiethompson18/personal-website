@@ -42,10 +42,11 @@ Static site built by `build.js` (`npm run build`). Source lives in `posts/`, gen
 The landing page is `index.html` + `style.css`; blog pages use `blog.css` + `footnotes.js`.
 
 **Local dev:** `npm run dev` watches `posts/` (rebuild on save) and serves `.dev/` on port 7000.
-Caddy proxies it at http://robbiewmthompson.localhost/. Ctrl-C stops both. `DEV=1` builds into
-`.dev/` (gitignored) rather than the committed `blog/`, because DEV rewrites every post's back-link
-to `/blog/drafts/` and the watcher rebuilds all posts on any `posts/` change — see CODE_SMELL. Run
-`git config core.hooksPath hooks` once per clone to enable the pre-commit backstop.
+Caddy proxies it at http://rwmt.localhost/ (https works too; the old robbiewmthompson.localhost
+still does). Ctrl-C stops both. `DEV=1` builds into `.dev/` (gitignored) rather than the committed
+`blog/`, because DEV rewrites every post's back-link to `/blog/drafts/` and the watcher rebuilds all
+posts on any `posts/` change — see CODE_SMELL. Run `git config core.hooksPath hooks` once per clone
+to enable the pre-commit backstop.
 
 **Don't wait for the deploy.** Pushing to `main` deploys (Cloudflare Workers Builds, ~30s). Once the
 push succeeds, report and return: don't sleep, poll or curl the live site to check it went out. The
