@@ -20,7 +20,8 @@ stop and tell Robbie.
 ## Submitting
 
 1. Use Robbie's personal ("purple") Chrome profile, which is signed into the portal. See
-   `~/.claude/docs/chrome-profiles.md`.
+   `~/.claude/docs/chrome-profiles.md`. The Redwood ("teal") profile is signed in too (2026-12-07),
+   which is the only one a Redwood-account session can see.
 2. Open https://www.inkhaven.blog/portal (`/dashboard` is a 404).
 3. Paste the post URL into "Paste the link to today's piece". It has to be a real paste: put the URL
    on the clipboard with `pbcopy` and press cmd+v in the field. Typing it (or `form_input`) doesn't
