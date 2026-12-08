@@ -274,6 +274,18 @@ const likeButton = (label = "") =>
   `<button class="like" type="button" aria-label="Like this post" aria-pressed="false">${label}${HEART}</button>`;
 const LIKE_ROW = `<p class="like-row">${likeButton("<span>Like</span>")}</p>\n`;
 
+// A Listen button under the dates of every post listen.js has narrated (listen/manifest.json).
+// Clicking it swaps the button for the browser's own player and starts it; nothing loads before.
+const LISTEN = JSON.parse(readFileSync("listen/manifest.json", "utf8"));
+function listenButton(slug) {
+  const audio = LISTEN[slug];
+  if (!audio) return "";
+  const minutes = Math.max(1, Math.round(audio.seconds / 60));
+  // ?v= because a re-narrated post keeps its URL.
+  const src = `/listen/${slug}.mp3?v=${audio.hash.slice(0, 8)}`;
+  return `\n          <p class="listen"><button type="button" onclick="this.nextElementSibling.hidden = false; this.nextElementSibling.play(); this.remove()">&#9654;&#xFE0E; Listen · ${minutes} min</button><audio src="${src}" preload="none" controls hidden></audio></p>`;
+}
+
 // Robbie's self-rating (`rating:` frontmatter, default 3) as five stars: on each index
 // row and beside the like heart on the post itself.
 const stars = (rating) =>
@@ -314,7 +326,7 @@ function postPage(p, { standalone = false } = {}) {
     : `${draftBanner}<p class="post-meta"><a href="${blogHref}">&larr; ${p.project ? "Projects" : "Blog"}</a></p>\n          `;
   const dates = standalone
     ? ""
-    : `\n          <p class="post-dates"><span>Published <time datetime="${p.meta.date}">${fmtDate(p.meta.date)}</time></span><span>Last edited <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>${repoLink(p.meta.repo)}</p>`;
+    : `\n          <p class="post-dates"><span>Published <time datetime="${p.meta.date}">${fmtDate(p.meta.date)}</time></span><span>Last edited <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>${repoLink(p.meta.repo)}</p>${listenButton(p.slug)}`;
   const footer = standalone
     ? ""
     : `\n      <footer class="post-footer">\n        <p><a href="${blogHref}">&larr; More ${p.project ? "projects" : "writing"}</a></p>\n      </footer>`;

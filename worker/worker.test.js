@@ -929,6 +929,12 @@ test("video Range requests still get 206", async () => {
   assert.equal((await res.arrayBuffer()).byteLength, 100);
 });
 
+test("narration Range requests get 206 too", async () => {
+  const res = await fetch(base + "/listen/vibe-projects.mp3", { headers: { Range: "bytes=0-99" } });
+  assert.equal(res.status, 206);
+  assert.equal((await res.arrayBuffer()).byteLength, 100);
+});
+
 test("pages are still served as static assets", async () => {
   const res = await fetch(base + "/dateme/");
   assert.equal(res.status, 200);
