@@ -7,6 +7,95 @@
     <description>Essays by Robbie Thompson.</description>
     <language>en</language>
     <item>
+      <title>AGI, Stonks</title>
+      <link>https://rwmt.me/blog/agi-stonks/</link>
+      <guid isPermaLink="false">https://robbiewmthompson.com/blog/agi-stonks/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[<p>TLDR: during the singularity I expect interest rates to skyrocket; I’m not sure what will happen to
+equities.</p>
+<h2 id="rates">Rates <a class="heading-anchor" href="https://rwmt.me/blog/agi-stonks/#rates" aria-label="Link to this section">#</a></h2>
+<p>The argument is simple and the educated reader can skip to the next section.</p>
+<p>Interest rates reflect the sum of inflation and the expected growth of capital.</p>
+<p>On average from 1970 to 2020, the overnight fedfunds rate was <a href="https://rwmt.me/blog/agi-stonks/#src-fedfunds" class="cite" id="citeref-fedfunds">5.1%</a>, real economic
+growth was <a href="https://rwmt.me/blog/agi-stonks/#src-realgdp" class="cite" id="citeref-realgdp">2.7%</a>, and inflation was <a href="https://rwmt.me/blog/agi-stonks/#src-cpi" class="cite" id="citeref-cpi">3.9%</a>. I am glossing the difference between
+GDP growth and the growth of invested capital.⁠<sup class="footnote-ref"><a href="https://rwmt.me/blog/agi-stonks/#fn1" id="fnref1">[1]</a></sup> Rates are a little below the sum of growth
+and inflation, as expected.</p>
+<p>In the singularity, we expect the capital stock to grow astronomically quickly. One robot factory
+today could become 100 robot factories in a month. Ignore the trade of ‘buy the robot factory’ for
+now: just sell government bonds! Some schmuck with a Fidelity account wants to buy ten-year
+treasuries with a 5% yield. You can sell them to him, take his $1mm, and buy a robot factory. In
+ten years your robot factory will have become <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>240</mn></msup></mrow><annotation encoding="application/x-tex">10^{240}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">240</span></span></span></span></span></span></span></span></span></span></span></span> robot factories, i.e. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>246</mn></msup></mrow><annotation encoding="application/x-tex">10^{246}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">246</span></span></span></span></span></span></span></span></span></span></span></span> dollars
+(assuming no inflation), of which you return a measly $1.6mm to said schmuck.</p>
+<p>For inflation to make this trade unattractive, it has to be massively negative. That is, a robot
+factory must be worth far less than $1mm in ten years. Appealing to “the Fed mandates 2% inflation
+annually” during the singularity is lame. But there are lots of reasons to not have deflation, first
+among them that deflation increases the real value of government debt. Why would USG choose to owe
+more ‘value’ when it could owe less?⁠<sup class="footnote-ref"><a href="https://rwmt.me/blog/agi-stonks/#fn2" id="fnref2">[2]</a></sup></p>
+<p>I believe in this trade. I bought some way-out-of-the-money TLT puts that imply 10% interest rates,
+and plan to short some rates futures.</p>
+<h2 id="stonks">Stonks <a class="heading-anchor" href="https://rwmt.me/blog/agi-stonks/#stonks" aria-label="Link to this section">#</a></h2>
+<p>If the singularity is nigh, there are some straightforward trades you can make:</p>
+<ul>
+<li>Buy stocks of AI companies (eg Anthropic).</li>
+<li>Buy stocks of chip companies (eg Nvidia).</li>
+<li>Buy stocks of whatever supplies the chip companies (eg ASML).</li>
+</ul>
+<p>These trades are crowded (thanks,
+<a href="https://fortune.com/2025/10/16/the-ai-investing-boom-gets-its-posterboy-meet-leopold-aschenbrenner/" target="_blank" rel="noopener">Leopold</a>),
+but if you’re as pilled as the average <a href="https://www.constellation.org/" target="_blank" rel="noopener">Constellation</a> member,
+they’re probably still good. I don’t have much money in them.</p>
+<p>The rest of this section is complicated; the educated reader should explain why I’m wrong in the
+comments.</p>
+<p>It’s not clear to me that stock <em>indices</em> go up astronomically during the singularity.</p>
+<p>Let’s imagine that tomorrow someone discovers Earth Prime, which you can teleport to effortlessly,
+with all the same natural resources as Earth. Should the market go up? On the one hand, every
+company that, e.g., drills oil is going to be able to drill a lot more oil. But why should the
+market reward me for having stocks and not <em>cash</em> before this news broke? My cash will also become
+super valuable! So many new businesses!</p>
+<p>One way to model this is that expected cash flows went way up for the average company, but also
+interest rates went way up. So <em>time-discounted</em> cash flows for the average company remain
+identical. And economic theory claims we should value companies based on their time-discounted cash
+flows.</p>
+<p>This argument is a little galaxy-brained. After writing it, I learned that a real economist tried to
+answer this question rigorously in 2005, and found that
+<a href="https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf" target="_blank" rel="noopener">GDP growth doesn’t cause equity prices to increase</a>,
+i.e. that my hunch is correct.</p>
+<p>By the same analysis, the market may never spike during the singularity.</p>
+<p><em>By the same analysis, it may not crash if we pass a
+<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener">pacing bill</a>.</em> Please, please, tell your
+senator.</p>
+<h2 id="coda">Coda <a class="heading-anchor" href="https://rwmt.me/blog/agi-stonks/#coda" aria-label="Link to this section">#</a></h2>
+<p>Why do stonks ever move? It’s a bit of a mystery to me. The only sensible reason I can think of is:
+capital could go to equities in the S&amp;P500, and it could go to any other investments. The biggest
+other sink of capital is government bonds. So the market should go up on news of ‘government needs
+to borrow money’ and down on the opposite. This is, empirically, not at all how S&amp;P moves. I remain
+confused.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<h2 class="footnotes-title" id="notes">Notes <a class="heading-anchor" href="https://rwmt.me/blog/agi-stonks/#notes" aria-label="Link to this section">#</a></h2>
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>GDP is goods produced each year, whereas your investment grows alongside capital stock. These
+are subtly different. The discount rate is guaranteed growth, so we expect it to be lower than
+the average growth of capital (and stock growth to be slightly higher). <a href="https://rwmt.me/blog/agi-stonks/#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>Also wages are sticky so people get laid off, prices are sticky so costs go up, etc. <a href="https://rwmt.me/blog/agi-stonks/#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+<hr class="sources-sep">
+<section class="sources">
+<h2 class="sources-title" id="sources">Sources <a class="heading-anchor" href="https://rwmt.me/blog/agi-stonks/#sources" aria-label="Link to this section">#</a></h2>
+<p class="sources-note">Claude found these sources. Robbie did not necessarily review them.</p>
+<ol class="sources-list">
+<li id="src-fedfunds" class="source-item">Board of Governors of the Federal Reserve System, “Federal Funds Effective Rate,” monthly, averaged over 1970 to 2020. <a href="https://fred.stlouisfed.org/series/FEDFUNDS" target="_blank" rel="noopener">https://fred.stlouisfed.org/series/FEDFUNDS</a> <a href="https://rwmt.me/blog/agi-stonks/#citeref-fedfunds" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+<li id="src-realgdp" class="source-item">U.S. Bureau of Economic Analysis, “Real Gross Domestic Product,” percent change from preceding year, averaged over 1970 to 2020. <a href="https://fred.stlouisfed.org/series/A191RL1A225NBEA" target="_blank" rel="noopener">https://fred.stlouisfed.org/series/A191RL1A225NBEA</a> <a href="https://rwmt.me/blog/agi-stonks/#citeref-realgdp" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+<li id="src-cpi" class="source-item">World Bank, “Inflation, consumer prices for the United States,” annual, averaged over 1970 to 2020. <a href="https://fred.stlouisfed.org/series/FPCPITOTLZGUSA" target="_blank" rel="noopener">https://fred.stlouisfed.org/series/FPCPITOTLZGUSA</a> <a href="https://rwmt.me/blog/agi-stonks/#citeref-cpi" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+</ol>
+</section>
+]]></content:encoded>
+    </item>
+    <item>
       <title>EA Is Saintly and Depressing</title>
       <link>https://rwmt.me/blog/ea-is-saintly-and-depressing/</link>
       <guid isPermaLink="false">https://robbiewmthompson.com/blog/ea-is-saintly-and-depressing/</guid>
