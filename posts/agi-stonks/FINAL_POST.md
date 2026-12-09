@@ -84,10 +84,10 @@ senator.
 ## Coda
 
 Why do stonks ever move? It's a bit of a mystery to me. The only sensible reason I can think of is:
-capital could go to equities in the S&P500, and it could go to any other investments. The biggest
-other sink of capital is government bonds. So the market should go up on news of 'government needs
-to borrow money' and down on the opposite. This is, empirically, not at all how S&P moves. I remain
-confused.
+capital could go to equities in the S&P 500, and it could go to any other investment. The biggest
+other sink of capital is government bonds. So the market should go down on news of 'government needs
+to borrow money' and up on the opposite. This is, empirically, not at all how the S&P 500 moves. I
+remain confused.
 
 {@fedfunds}: Board of Governors of the Federal Reserve System, "Federal Funds Effective Rate,"
 monthly, averaged over 1970 to 2020. <https://fred.stlouisfed.org/series/FEDFUNDS>
