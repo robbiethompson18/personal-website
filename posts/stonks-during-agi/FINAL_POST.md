@@ -20,11 +20,9 @@ Some I buy, some I do not.
 - [Tail SP 500 Call Options](https://www.lesswrong.com/posts/JotRZdWyAGnhjRAHt/tail-sp-500-call-options)
   (sapphire, 2025)
 
-<!-- @robbie done (was "@c plz link some of these! …"): added the six links above, each opened and checked. Trades, in order: Chow et al. short long-dated Treasuries (or borrow now); Zvi's reply to them says there's no strong winning rates trade and prefers a fixed-rate mortgage and AI-exposed equities; McCluskey buys semiconductor equipment makers, Google, solar and grid; the dialogue lands on index funds tilted to MSFT/GOOG/NVDA/TSM plus T-bills over long bonds, with NoahK short long-dated bonds; Valentine buys far out-of-the-money LEAPS calls on VTI; sapphire buys 2028-2030 SPX calls at 10K-12K strikes. Not listed, but relevant to the Indices section: the Chow et al. trio's "Against using stock prices to forecast AI timelines" (2023), https://www.lesswrong.com/posts/yFkNYyspBBqfSeBx9/against-using-stock-prices-to-forecast-ai-timelines -->
-
 I am going to ignore "money doesn't exist in the future" considerations for now.
 
-## The Good: Rates
+## Rates
 
 The argument is simple and the educated reader can skip to the next section.
 
@@ -36,33 +34,98 @@ GDP growth and the growth of invested capital.[^gloss]
 
 [^gloss]:
     GDP is goods produced each year, whereas your investment grows alongside capital stock, which
-    are different. The discount rate is guaranteed growth, so we expect it to lower than the average
-    growth of capital; you pay to reduce risk.
-
-<!-- @robbie done (was "x%, y%, z%"): US figures, simple averages over 1970-2020. Effective federal funds rate 5.06% (I read "overnight discount rate" as fed funds; the Fed's discount-window rate is a different series), real GDP growth 2.69% a year (BEA), CPI inflation 3.94% a year. -->
+    are different. The discount rate is guaranteed growth, so we expect it to be lower than the
+    average growth of capital; you pay to reduce risk.
 
 In the singularity, we expect the capital stock to grow astronomically quickly. One robot factory
 today could become 100 robot factories in a month. Ignore the trade of 'buy the robot factory' for
 now: just sell government bonds! Some schmuck with a Fidelity account wants to buy ten-year
-treasuries with a 5% yield. You can sell them to him, take his $1mm, and buy a robot factory. In ten
-years your robot factory will have become $10^{240}$ robot factories, e.g. $10^{246}$ dollars
-(assuming no inflation), of which you return a measly $1mm to said schmuck.
-
-<!-- @robbie done (was "@c please fill in for me"): 100x a month for 120 months is 100^120 = 10^240 factories; at $1mm each that's 10^246 dollars. Written as KaTeX; checked that the bare $1mm in this paragraph still renders as text. The schmuck is also owed his 5%: about $1.63mm back with annual compounding. -->
+treasuries with a 5% yield. You can sell them to him, take his \$1mm, and buy a robot factory. In
+ten years your robot factory will have become $10^{240}$ robot factories, e.g. $10^{246}$ dollars
+(assuming no inflation), of which you return a measly \$1.6mm to said schmuck.
 
 For inflation to get you here, it has to be massively negative, eg your one robot factory is worth
-far less than $1mm. Appealing to "the Fed mandates 2% inflation annually" during the singularity is
-lame. But there are lots of reasons to not have deflation. (@c what are they? )
+far less than \$1mm. Appealing to "the Fed mandates 2% inflation annually" during the singularity is
+lame. But there are lots of reasons to not have deflation, first among them that deflation increases
+the real value of government debt. Why would USG choose to owe more 'value' when it could owe
+less?[^sticky]
 
-<!-- @robbie (re "@c what are they?"): from memory, not researched. (1) Deflation needs a money supply that doesn't keep up with output (MV = PQ: Q explodes, so P only falls if M stays put). The Fed can print without limit, so deflation only happens if it chooses to allow it. (2) Banks create money when they lend, and a capital boom is a lending boom, so M grows on its own. (3) The US government is the largest nominal debtor there is, and households and firms owe fixed-dollar debts too; deflation makes all of it heavier in real terms (Fisher's debt deflation), so every political incentive points toward inflating. (4) Nominal wages and prices are sticky downward, so deflation shows up as layoffs and defaults before it shows up as lower prices; that's the lesson central banks took from the 1930s and from Japan. (5) Under deflation cash earns a positive real return for doing nothing, which pulls money out of investment, and the Fed can't cut rates much below zero to offset it. The steelman for deflation: late-1800s America under the gold standard had falling prices alongside fast growth, because money was tied to gold. To kill your trade, prices would have to fall about as fast as the factories multiply. -->
+[^sticky]: Also wages are sticky so people get laid off, prices are sticky so costs go up, etc.
 
-## The Ugly: Indices
+I think this is a sick trade. I bought some way-out-of-the-money TLT puts that imply 10% interest
+rates, and I should probably buy some ones that are less far out of the money.
 
-This section is complicated; the educated reader should explain why I'm wrong in the comments.
+@c what would it take to just short TLT on my IBKR account? What 'margin' do I pay? go research plz.
 
-- Leopold thinks most equities to 0
-- Labs could get nationalized (still a good trade)
-- Labs could be utility-like
+@robbie (re "what would it take to just short TLT"): Mechanically easy. You need a margin account
+(US rule: at least \$2,000 equity) and then you just sell TLT; it's general collateral, so the
+borrow is always there (about 10M shares available on IBKR's feed). Margin: Reg T makes you hold 50%
+of the short's value as equity at the end of the day on top of the sale proceeds (the "150%"), and
+IBKR's maintenance floor is 30% of the short's current value. So a \$100k short needs \$50k of your
+own equity to open, and you get auto-liquidated if your equity falls below 30% of what the short is
+now worth. The cost that matters is carry, not margin: (1) you pay TLT's distributions, about 4.8% a
+year trailing (30-day SEC yield 5.26% on Nov 23); (2) a borrow fee, 0.3% a year in IBKR's October
+data; (3) IBKR pays you interest on the short proceeds, but 0% on the first \$100k and 2.64%
+(benchmark minus 1.25%, IBKR Pro; 1.64% on Lite) from \$100k to \$1mm. Net: a \$100k short bleeds
+about 5.1% a year, a \$500k short about 3%. Your posted equity earns IBKR's normal cash rate either
+way. Payoff: TLT's duration is about 14.7 years, so long yields going from ~5.2% to 10% drops it
+about 45% (with convexity), and the gain is capped at 100%. The cheaper version of the same bet is
+shorting 30-year Treasury futures (ZB, or UB for more duration) in the same IBKR account: carry is
+roughly coupon minus repo (SOFR is ~4.0%), so about 1% a year instead of 5%, and margin is around
+\$4-6k per \$100k-face contract. Sources: IBKR short sale cost page
+(interactivebrokers.com/en/pricing/short-sale-cost.php), IBKR shorting FAQ, iShares TLT page,
+CurvedTrading's TLT borrow history.
+
+@c Wait sorry Claude this makes no sense why should I pay 5% for TLT and 1% for ZB? Surely that
+means ZB should drift up in a way that TLT shouldn't? I guess I'm fine with paying dividends because
+that will be reflected in stock price. I'm sad to lose borrow fees, but it's GC that's like a copule
+bps right? And I have margin. So the main concern is ... idk what? Anyway both seem fine to short.
+You tell me.
+
+@robbie (re "Wait sorry Claude this makes no sense"): You're right, I framed it badly. The dividends
+aren't the cost: TLT's price drops by each distribution on the ex-date, so paying them is a wash.
+The cost of either short, if yields don't move, is the bond's yield (about 5.2%, what a long holder
+earns) minus what you earn on the cash the short frees up. A futures price has full repo financing
+built in (ZB trades below spot and drifts up toward it at about yield minus repo, roughly 1% a
+year), so the futures short in effect earns SOFR on the notional. The TLT short earns whatever IBKR
+pays on the proceeds: 0% on the first \$100k, 2.64% from \$100k to \$1mm. That's the whole 5%-vs-1%
+gap: IBKR keeps the interest on your short proceeds. Borrow is 0.3% a year, so 30 bps, not a couple;
+IBKR's floor for easy-to-borrow ETFs is around there. Your margin isn't a cost, it's your cash
+sitting in the account earning IBKR's normal rate. So the main concerns are (1) that haircut on
+proceeds interest, which favors futures at any size under a few \$mm, and (2) a rally: at 50% posted
+equity and 30% maintenance, TLT up 15% (long yields down about 1 point) triggers liquidation, so
+post more than the minimum. Futures also need rolling every quarter. For a smaller bet than one
+\$100k-face ZB, CME's Micro 30-Year Yield futures are about \$10 per basis point. Both are fine to
+short; futures are cheaper.
+
+## The Ugly: Stocks
+
+If the singularity is nigh, there are some straightforward trades you can make:
+
+- Buy stocks of AI companies (eg Anthropic).
+- But stocks of chip companies (eg Nvidia).
+- Buy stocks of whatever supplies the chip companies (eg ASML).
+
+These trades are crowded (thanks, Leopold), but if you're as pilled as the average Constellation
+member, they're probably still good. I don't have much money in them.
+
+The rest of this section is complicated; the educated reader should explain why I'm wrong in the
+comments.
+
+It's not clear to me that stock _indices_ go up astronomically during the singularity.
+
+Let's imagine that tomorrow someone discovers Earth Prime, which you can teleport to effortlessly,
+with all the same natural resources as earth. Should the market go up? On the one hand, every
+company that, e.g., drills oil is going to be able to drill a lot more oil. But why should the
+market reward me for having stocks and not _cash_ before this news broke? My cash will also become
+super valuable! So many new businesses!
+
+One way to model this is that expected cash flows went way up for the average company, but also
+interest rates went way up. So the market doesn't spike. 
+
+By the same analysis, the market may never spike during the singularity.
+
+By the same analysis, it may not crash if we pass a pacing bill!
 
 {@fedfunds}: Board of Governors of the Federal Reserve System, "Federal Funds Effective Rate,"
 monthly, averaged over 1970 to 2020. <https://fred.stlouisfed.org/series/FEDFUNDS>
