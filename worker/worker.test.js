@@ -204,6 +204,47 @@ test("a post's like count is shown only once it's over 5", async () => {
   assert.equal((await post(`/api/likes?path=${path}`, {})).status, 405, "POST");
 });
 
+test("a page load's reading keeps its largest seconds and depth", async () => {
+  const id = "0123456789abcdef0123456789abcdef";
+  const read = (seconds, depth, referrer = "kagi.com") =>
+    post("/api/read", { id, path: "/blog/a-touch-feral/", referrer, seconds, depth });
+  assert.equal((await read(12, 40)).status, 204);
+  assert.equal((await read(30, 25)).status, 204, "scrolled back up: depth stays 40");
+  assert.equal((await read(20, 100, "t.co")).status, 204, "the first report's referrer stays");
+  assert.deepEqual(db(`SELECT path, referrer, seconds, depth FROM reads WHERE id = '${id}'`), [
+    { path: "/blog/a-touch-feral/", referrer: "kagi.com", seconds: 30, depth: 100 },
+  ]);
+
+  const other = "fedcba9876543210fedcba9876543210";
+  const hours = { id: other, path: "/dateme/", referrer: "", seconds: 99999, depth: 0 };
+  assert.equal((await post("/api/read", hours)).status, 204);
+  assert.equal(db(`SELECT seconds FROM reads WHERE id = '${other}'`)[0].seconds, 3 * 60 * 60);
+});
+
+test("bad reads are rejected and write nothing", async () => {
+  const ok = {
+    id: "00000000000000000000000000000000",
+    path: "/projects/",
+    referrer: "",
+    seconds: 1,
+    depth: 1,
+  };
+  const cases = [
+    ["cross-origin", 403, { ...ok }, { Origin: "https://evil.example" }],
+    ["short id", 400, { ...ok, id: "abc" }],
+    ["uppercase id", 400, { ...ok, id: "0".repeat(31) + "A" }],
+    ["fractional seconds", 400, { ...ok, seconds: 1.5 }],
+    ["negative seconds", 400, { ...ok, seconds: -1 }],
+    ["string depth", 400, { ...ok, depth: "50" }],
+    ["depth over 100", 400, { ...ok, depth: 101 }],
+    ["junk referrer", 400, { ...ok, referrer: "<script>" }],
+    ["junk path", 400, { ...ok, path: "/no-such-page/" }],
+  ];
+  for (const [name, status, body, headers] of cases)
+    assert.equal((await post("/api/read", body, headers)).status, status, name);
+  assert.equal(db(`SELECT COUNT(*) AS n FROM reads WHERE id = '${ok.id}'`)[0].n, 0);
+});
+
 test("bad requests are rejected and write nothing", async () => {
   const ok = { path: "/projects/", referrer: "" }; // valid, so each case fails for its own reason only
   const cases = [

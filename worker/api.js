@@ -4,6 +4,7 @@
 // no raw IPs, no user agents. The schema is in migrations/.
 //
 //   POST /api/hit, /api/like     page views and likes (hit.js)
+//   POST /api/read               a page view's engaged seconds and scroll depth (hit.js)
 //   GET  /api/likes?path=        a post's like count, once it's over SHOW_LIKES_OVER (hit.js)
 //   GET  /api/comments?path=     the viewer ({me}) and a post's comments, oldest first
 //   POST /api/comment            add a comment or reply; emails Robbie
@@ -31,6 +32,10 @@ const MAX_PASSWORD = 200;
 const PAGE_PATH = /^\/([\w-]+\/)*$/;
 const POST_PATH = /^\/blog\/[\w-]+\/$/; // comments are on posts only
 const HOSTNAME = /^[a-z0-9.-]{0,253}$/;
+const READ_ID = /^[0-9a-f]{32}$/; // hit.js: 16 random bytes per page load, hex
+// A read's seconds are capped rather than refused: a tab left open and fidgeted with for
+// hours is a real (if odd) reader, not junk. The digest reports medians, which this can't move.
+const MAX_READ_SECONDS = 3 * 60 * 60;
 const USERNAME = /^[A-Za-z0-9_-]{2,30}$/;
 // Stricter than RFC 5322 on purpose: the address goes into an email's To header, so no
 // quotes, spaces, brackets or commas. Real addresses outside this are vanishingly rare.
@@ -60,6 +65,8 @@ export async function api(request, env, ctx) {
     case "/api/hit":
     case "/api/like":
       return count(request, url, env);
+    case "/api/read":
+      return read(request, url, env);
     case "/api/likes":
       return likeCount(request, url, env);
     case "/api/comments":
@@ -130,6 +137,36 @@ async function count(request, url, env) {
       once("visitors"),
     ]);
   }
+  return status(204);
+}
+
+// hit.js reports a page load's reading each time the tab is hidden, so one load can report
+// several times; the row keeps the largest seconds and depth it was sent. The first report
+// fixes day, path and referrer, so a load read across midnight UTC stays on its first day.
+async function read(request, url, env) {
+  const body = await posted(request, url, MAX_BODY);
+  if (body instanceof Response) return body;
+  const referrer = referrerBucket(body?.referrer, url);
+  const { id, seconds, depth } = body ?? {};
+  if (
+    referrer === null ||
+    typeof id !== "string" ||
+    !READ_ID.test(id) ||
+    !Number.isInteger(seconds) ||
+    seconds < 0 ||
+    !Number.isInteger(depth) ||
+    depth < 0 ||
+    depth > 100 ||
+    !(await isPage(body.path, url, env))
+  )
+    return status(400);
+  await env.DB.prepare(
+    "INSERT INTO reads (id, day, path, referrer, seconds, depth) VALUES (?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT (id) DO UPDATE SET seconds = MAX(seconds, excluded.seconds), " +
+      "depth = MAX(depth, excluded.depth)",
+  )
+    .bind(id, today(), body.path, referrer, Math.min(seconds, MAX_READ_SECONDS), depth)
+    .run();
   return status(204);
 }
 

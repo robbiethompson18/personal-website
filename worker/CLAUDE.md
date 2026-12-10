@@ -17,7 +17,9 @@ reach `index.js`. Everything in this folder is kept out of the public upload by 
 At 5pm Pacific the Worker emails Robbie (`NOTIFY_EMAIL`, from `digest@rwmt.me`) where his posts got
 traffic and discussion, so he can go reply. It sends every day, quiet or not. It covers:
 
-- The previous UTC day's views, visitors and likes, and the top posts.
+- The previous UTC day's views, visitors and likes, and the top posts, each with its reads that day
+  (count, median engaged time, share that reached the end of the text). Kagi's line gets the same
+  for the reads it referred, which says whether the Small Web bursts actually read the post.
 - Every outside referrer per post that day, marked NEW if it never sent that post anyone before.
   Kagi is a single line, because its Small Web feed sends a burst for every new post.
 - Hacker News: submissions of either domain from the last 14 days with points and comments, each
@@ -55,12 +57,24 @@ Robbie: never display them on the site. The one exception is a post's likes once
   hit.js leaves the count beside each heart blank until this answers, then shows the real count, or
   a gag one (`fakeCount`) for `null`, a failed request, or off the live site. 400 for a path that
   isn't a post, 405 for a method other than GET.
+- `POST /api/read` with `{"id": "<32 hex>", "path", "referrer", "seconds", "depth"}` reports how one
+  page load was read. `id` is random per load, made by hit.js and held only in the page's memory.
+  `seconds` is engaged time: hit.js counts a second only while the tab is visible and there was a
+  scroll, key, click, touch or mouse move in the last 2 minutes (`IDLE_MS`). `depth` (0-100) is the
+  most of the text that has been on screen; the text ends at the like row on a post, the bottom of
+  the page elsewhere, so a post that fits the screen is 100 on arrival. hit.js reports each time the
+  tab is hidden (switching away, following a link, closing), so one load reports several times; the
+  row keeps the largest `seconds` and `depth` and the first report's day, path and referrer.
+  `seconds` over 3 hours is stored as 3 hours. Not every view gets a read: a crash or a browser that
+  never fires `visibilitychange`/`pagehide` sends none.
 
-The two POSTs answer 204. Rejections: 403 for a request that isn't same-origin (`Origin`,
+The three POSTs answer 204. Rejections: 403 for a request that isn't same-origin (`Origin`,
 `Sec-Fetch-Site`) or has a bot User-Agent, 413 for a body over 512 bytes, 400 for bad JSON, a
 referrer that isn't a hostname, or a `path` the asset store doesn't serve as a 200 HTML page, 405
-for a method other than POST, 404 for any other `/api/` path. A page path must look like `/`, `/a/`,
-`/a/b/` (letters, digits, `-`, `_`), so a slug with a dot in it would go uncounted.
+for a method other than POST, 404 for any other `/api/` path. `/api/read` is also 400 for an `id`
+that isn't 32 lowercase hex, or a `seconds` or `depth` that isn't a whole number in range. A page
+path must look like `/`, `/a/`, `/a/b/` (letters, digits, `-`, `_`), so a slug with a dot in it
+would go uncounted.
 
 ## Comments
 
@@ -175,14 +189,16 @@ endpoints.
 
 ## Schema
 
-`migrations/0001_analytics.sql`, `0002_comments.sql` and `0003_accounts.sql`. Days are UTC
-`YYYY-MM-DD`; timestamps are UTC ISO 8601.
+`migrations/0001_analytics.sql`, `0002_comments.sql`, `0003_accounts.sql` and `0004_reads.sql`. Days
+are UTC `YYYY-MM-DD`; timestamps are UTC ISO 8601.
 
 - `views (day, path, referrer, count)`: referrer is a hostname without `www.`, `''` for none,
   `internal` for the site itself.
 - `visitors (day, path, visitor)`: one row per visitor per page per day, so unique visitors is
   `COUNT(*)`.
 - `likes (day, path, visitor)`: the key caps likes at one per visitor per page per day.
+- `reads (id, day, path, referrer, seconds, depth)`: one row per page load that reported its reading
+  (`POST /api/read`). `id` is the load's random id, unrelated to `visitor`.
 - `salts (day, salt)`: `visitor` is the first 16 bytes of SHA-256 over that day's random salt + IP +
   User-Agent. The first request of a UTC day creates the salt and deletes older ones, so a hash
   can't be recomputed later or matched across days. Raw IPs and user agents are never stored.
