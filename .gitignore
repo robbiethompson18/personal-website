@@ -14,4 +14,4 @@ export/
 /.env
 
 # Post narrations: made by listen.js and served from R2 (only listen/manifest.json is committed)
-/listen/*.mp3
+/listen/**/*.mp3

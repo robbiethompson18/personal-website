@@ -478,6 +478,10 @@ table:has(> thead th:empty) td:first-child {
   cursor: pointer;
 }
 
+.listen button + button {
+  margin-left: 0.5rem;
+}
+
 .listen button:hover {
   color: var(--text);
 }

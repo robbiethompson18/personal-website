@@ -151,18 +151,29 @@ MB, e.g.
 (check the size and raise `-crf` if it's over), then
 `ffmpeg -ss 5 -i clip.mp4 -frames:v 1 clip.jpg`.
 
-**Listen button** `npm run listen -- <slug>` reads a post aloud with ElevenLabs into
-`listen/<slug>.mp3`, uploads it to the R2 bucket `personal-website-listen` and records it in
-`listen/manifest.json`; the build puts a Listen button under the dates of every post in that
-manifest. The mp3s are gitignored (together they are hundreds of MB): the Worker serves
-`/listen/<slug>.mp3` from R2, and the local copies are only what the dev server plays, so a fresh
-clone has buttons that 404 locally. It is not part of the build and costs credits (0.2 per character
-on `eleven_v4_turbo`), so run it by hand: `npm run listen` lists every published post with its
-rating, its length and whether its audio is missing or stale (the text, voice or model changed
-since), `-- --all` generates those, `-- --text <slug>` prints what would be read. The key is
-`ELEVENLABS_API_KEY` in `.env` (gitignored; Robbie's personal ElevenLabs account, Starter plan,
-40,000 credits a month). The voice and model are constants at the top of `listen.js`. After
+**Listen button** `npm run listen -- <slug>` reads a post aloud with ElevenLabs in two voices,
+Robbie's own (an instant voice clone, `robbie`, on `eleven_v4`, 0.4 credits a character) and a stock
+British narrator (`daniel`, on `eleven_v4_turbo`, 0.2 a character), into
+`listen/<voice>/<slug>.mp3`, uploads each to the R2 bucket `personal-website-listen` at
+`<voice>/<slug>.mp3` and records it in `listen/manifest.json` under the post and voice, with the
+hash of what was read and `commit`, the commit of `FINAL_POST.md` it read (`+uncommitted` if the
+file had unsaved changes). The build puts one Listen button per voice under the dates of every post
+in that manifest. The mp3s are gitignored (together they are hundreds of MB): the Worker serves
+`/listen/<voice>/<slug>.mp3` from R2, and the local copies are only what the dev server plays, so a
+fresh clone has buttons that 404 locally. It is not part of the build and costs credits, so run it
+by hand: `npm run listen` lists every published post with each voice's state (missing, stale because
+the text, voice or model changed, or ok), its rating and its length; `-- --all` generates the
+missing and stale ones, best-rated first; `--voice <name>` limits either to one voice;
+`-- --text <slug>` prints what would be read. The key is `ELEVENLABS_API_KEY` in `.env` (gitignored;
+Robbie's personal ElevenLabs account, Creator plan since Dec 10, 2026: 121,000 credits a month,
+pay-as-you-go past that). Voices and models are constants at the top of `listen.js`. After
 generating, run `npm run build` and commit the manifest.
+
+**Narrate every post you publish.** When a post goes live (first push with `draft: false`), start
+`npm run listen -- <slug>` in the background after the push, then `npm run build` and commit and
+push the manifest. It must never hold up publishing: if it fails or credits run out, publish anyway
+and tell Robbie. Re-narrating after edits is not routine yet; `npm run listen` shows which posts
+went stale.
 
 **Photos** Wrap photos in `<div class="photo-row">`: they sit centred on one line, all the same
 height whatever their shapes, as big as fits the column. The height tops out at what two square

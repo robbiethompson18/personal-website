@@ -1,118 +1,635 @@
 {
   "a-bullshit-job-for-every-american": {
-    "hash": "4e9c049ecda84e877b60f18aa22b54930238cade1757b23f5c0f83e7f9b29ffa",
-    "seconds": 488
+    "daniel": {
+      "hash": "4e9c049ecda84e877b60f18aa22b54930238cade1757b23f5c0f83e7f9b29ffa",
+      "seconds": 488,
+      "commit": "4fb8ea3"
+    },
+    "robbie": {
+      "hash": "831e4d6ddda01d5e90a0ec35f0ce3ab03b75e23bb2af55b57ad5233770c65192",
+      "seconds": 388,
+      "commit": "4fb8ea3"
+    }
   },
   "a-touch-feral": {
-    "hash": "185a2cb7544600a04feb2c483e69c2ae5a94b1b2f8005abc54a79d1734eac0eb",
-    "seconds": 222
+    "daniel": {
+      "hash": "185a2cb7544600a04feb2c483e69c2ae5a94b1b2f8005abc54a79d1734eac0eb",
+      "seconds": 222,
+      "commit": "a1a6b44"
+    },
+    "robbie": {
+      "hash": "d4e6fd787b85bbabfa02ef687437bdcc416b274146e25cffd3cf95133d8a62d4",
+      "seconds": 168,
+      "commit": "a1a6b44"
+    }
+  },
+  "agi-stonks": {
+    "daniel": {
+      "hash": "df66a67cf9d2f06e006d31da3c118dbec1c8c7fb761d616bd07292f8598f6225",
+      "seconds": 276,
+      "commit": "a603125"
+    },
+    "robbie": {
+      "hash": "c64c1d19bd9d72b44cb3a37aefb45326467d7764922ae97b674afb8f0da3bd23",
+      "seconds": 214,
+      "commit": "a603125"
+    }
   },
   "ai-regulation-side-effects": {
-    "hash": "28e40d1353f53deb2e3d3f7bfc40fccc6c2682c8fd940eabfd30d33d6e674631",
-    "seconds": 262
+    "daniel": {
+      "hash": "28e40d1353f53deb2e3d3f7bfc40fccc6c2682c8fd940eabfd30d33d6e674631",
+      "seconds": 262,
+      "commit": "0fb9912"
+    },
+    "robbie": {
+      "hash": "6b443bd4c7e8b3c221b35b2ebb649b9946c9f9c9124cad2897655df88d882e64",
+      "seconds": 202,
+      "commit": "0fb9912"
+    }
   },
   "anecdotes-on-meditation": {
-    "hash": "fd4e4422b65fe8a1e1c51dc32f3bbac0082094dea6fd3604d58a27295139ae69",
-    "seconds": 315
+    "daniel": {
+      "hash": "fd4e4422b65fe8a1e1c51dc32f3bbac0082094dea6fd3604d58a27295139ae69",
+      "seconds": 315,
+      "commit": "bd64222"
+    },
+    "robbie": {
+      "hash": "53caf90874618826495965ac647c90030a949a07518e21c00b75b697d0c288af",
+      "seconds": 242,
+      "commit": "bd64222"
+    }
   },
   "another-dunk-on-mbti": {
-    "hash": "910499c951e638b402b27e71de21c7ef9bd3109066d2816e988447e5153757f2",
-    "seconds": 852
+    "daniel": {
+      "hash": "910499c951e638b402b27e71de21c7ef9bd3109066d2816e988447e5153757f2",
+      "seconds": 852,
+      "commit": "4303c79"
+    },
+    "robbie": {
+      "hash": "ec29c20fdf3bdc2fcaf26462de0cd7f181c421e4a8be55252f64bcd9827226d9",
+      "seconds": 668,
+      "commit": "4303c79"
+    }
   },
   "autistic-friendship": {
-    "hash": "759f7e0af28063b4bf129af09db90dd4629972d780ac60b24417983a677aa0ec",
-    "seconds": 662
+    "daniel": {
+      "hash": "759f7e0af28063b4bf129af09db90dd4629972d780ac60b24417983a677aa0ec",
+      "seconds": 662,
+      "commit": "cc9cf14"
+    },
+    "robbie": {
+      "hash": "166b9c54a629788ab97cdedce01a2eb44ec9a6439c81994e6864e668654a378d",
+      "seconds": 520,
+      "commit": "cc9cf14"
+    }
+  },
+  "better-names-than-doomer": {
+    "daniel": {
+      "hash": "0f59484e5f99ade96a8f5997d9a637a475f1bfbea2a2d3f98123c5ad263298f9",
+      "seconds": 222,
+      "commit": "f3e92ee"
+    },
+    "robbie": {
+      "hash": "ddc26b7f306791ea5e6aa7aadb1a5cf958c3dc7e7a96c2db3b39aeced3678ea0",
+      "seconds": 179,
+      "commit": "f3e92ee"
+    }
   },
   "bobs-diet": {
-    "hash": "0715b350713b2e13985a83864e88ef4aa3e4d1e4b2321f70b81a92711c43e5df",
-    "seconds": 819
+    "daniel": {
+      "hash": "0715b350713b2e13985a83864e88ef4aa3e4d1e4b2321f70b81a92711c43e5df",
+      "seconds": 819,
+      "commit": "d600c12"
+    },
+    "robbie": {
+      "hash": "7caf6f4e2a13a6bcf056fe162d1e063fb6f26f907d7878618e352c3cd63d34f8",
+      "seconds": 659,
+      "commit": "d600c12"
+    }
   },
   "bobs-feet-much-more-than-you-wanted-to-know": {
-    "hash": "44bb6a748ccfc15c3541822d76e3b1cfb724f699750f33392cf3e32d15177ebc",
-    "seconds": 264
+    "daniel": {
+      "hash": "44bb6a748ccfc15c3541822d76e3b1cfb724f699750f33392cf3e32d15177ebc",
+      "seconds": 264,
+      "commit": "d600c12"
+    },
+    "robbie": {
+      "hash": "9caccbd61dea3a5d157daf9bb4b741e90c2804f1890aba3bbe3c46b3b66abeb4",
+      "seconds": 207,
+      "commit": "d600c12"
+    }
   },
   "buying-a-gun": {
-    "hash": "e11e0bd0aa120ebe2a26709c614bdb7f4608d9d4f2d14d9d8e3e848776d4259e",
-    "seconds": 193
+    "daniel": {
+      "hash": "e11e0bd0aa120ebe2a26709c614bdb7f4608d9d4f2d14d9d8e3e848776d4259e",
+      "seconds": 193,
+      "commit": "ff5430f"
+    },
+    "robbie": {
+      "hash": "aa7ae5b4c42f9de2fea4641e29b85308ad1d5297226d2aa2dfa36743b74abd15",
+      "seconds": 150,
+      "commit": "ff5430f"
+    }
+  },
+  "chameleon": {
+    "robbie": {
+      "hash": "14897151738c3b9ef66ff628791a643f5ddc8bec093eee082590913e00bba29a",
+      "seconds": 159,
+      "commit": "68aeaa4"
+    },
+    "daniel": {
+      "hash": "1f6b8127c0658cb61a98efc7bc9f1651165fbf052cdba16fe58db9873f334482",
+      "seconds": 204,
+      "commit": "68aeaa4"
+    }
+  },
+  "combined-model": {
+    "daniel": {
+      "hash": "e3f1dab2a58e51a726f0d2f5604bda9bbc8e3de19012190fd5b89945e8452918",
+      "seconds": 2392,
+      "commit": "329e4df"
+    }
+  },
+  "cot-codenames": {
+    "daniel": {
+      "hash": "242f0bc2f4dfc3ace7a6b8c46d2d81f701cf8b367c29650ede668a9fed91d6e8",
+      "seconds": 586,
+      "commit": "d600c12"
+    },
+    "robbie": {
+      "hash": "bdd902cb40673823f0ed6898a7498b66460000c092c574c3947b8b130635df2e",
+      "seconds": 463,
+      "commit": "d600c12"
+    }
+  },
+  "datacenter-security-what-is-there-to-steal": {
+    "daniel": {
+      "hash": "380e95a82ebe52d7aa5932d283b511cfd4ef8c2bf38fa5db120df1124034839b",
+      "seconds": 311,
+      "commit": "8663eaa"
+    }
+  },
+  "dating-effortmaxxing": {
+    "robbie": {
+      "hash": "379cee84515183190b75fa4e720b5683ddeef4bee401e98b7cd24eabbe6636b3",
+      "seconds": 220,
+      "commit": "93239f3"
+    },
+    "daniel": {
+      "hash": "5b678f1d177ae4dbe1d7b323dc1fbd77b8152c4ff23801707e902f7d8743c1b6",
+      "seconds": 276,
+      "commit": "93239f3"
+    }
+  },
+  "doom": {
+    "robbie": {
+      "hash": "357f9db2ed0435143441334063577b3fb643465d7fd2ded70ade1ba03147badc",
+      "seconds": 212,
+      "commit": "4e4fe93"
+    },
+    "daniel": {
+      "hash": "0ee914dd52a18eee60031d7a1f691dd451381e5ccf7ec5c08f067c90905dc88e",
+      "seconds": 261,
+      "commit": "4e4fe93"
+    }
   },
   "ea-is-saintly-and-depressing": {
-    "hash": "ec5dbfefbf3d8dd2e9552472805c433a7f5d4284a9d9a1bba11d69f2f1247e3e",
-    "seconds": 273
+    "daniel": {
+      "hash": "ec5dbfefbf3d8dd2e9552472805c433a7f5d4284a9d9a1bba11d69f2f1247e3e",
+      "seconds": 273,
+      "commit": "98b7023"
+    },
+    "robbie": {
+      "hash": "72a106033ad2ca7ec73a115fae420a515ec90b0c72c0fdfd5c9a098927848ecc",
+      "seconds": 219,
+      "commit": "98b7023"
+    }
   },
   "enunciation": {
-    "hash": "42fd8575d71fbeb4c6e24b42c71874b4b9dee521a5ec95351320557bc459555c",
-    "seconds": 214
+    "daniel": {
+      "hash": "42fd8575d71fbeb4c6e24b42c71874b4b9dee521a5ec95351320557bc459555c",
+      "seconds": 214,
+      "commit": "68aeaa4"
+    },
+    "robbie": {
+      "hash": "64542b70ffec70eb76ae04aaa34fa561447d7f6683f230ef22f22cfbea1a2161",
+      "seconds": 171,
+      "commit": "68aeaa4"
+    }
   },
   "extending-evaluation-awareness": {
-    "hash": "71f9d04c4a50f7b9138f316896d79176b30f31eaf7499e3cddfd0e0fab2cc78d",
-    "seconds": 934
+    "daniel": {
+      "hash": "71f9d04c4a50f7b9138f316896d79176b30f31eaf7499e3cddfd0e0fab2cc78d",
+      "seconds": 934,
+      "commit": "4fb8ea3"
+    },
+    "robbie": {
+      "hash": "5ec5b2586dca9148a46488bb3ae7e9262502d89fe9db63776db8c1701d94e058",
+      "seconds": 747,
+      "commit": "4fb8ea3"
+    }
+  },
+  "giant-datacenters": {
+    "daniel": {
+      "hash": "dd4bb368e6df1f12fcd5fae6f6d6bad85bf22885bd2aff3ac4e406ab2c5b4a5a",
+      "seconds": 367,
+      "commit": "8769722"
+    },
+    "robbie": {
+      "hash": "39c8d44511a268e83691fae85c115eb903dfeae19b5b89bb79f11663d24ae8c1",
+      "seconds": 285,
+      "commit": "8769722"
+    }
+  },
+  "global-pausers": {
+    "robbie": {
+      "hash": "40b3c012db83ef689c0420ee1f197b287e91570c684f80e3a43191a0a2d2a1c6",
+      "seconds": 183,
+      "commit": "1040017"
+    },
+    "daniel": {
+      "hash": "142dfa1f9de8c88d9bc95ca028dd0f13342a8907d9cb12a36b9eb76c69f9af0d",
+      "seconds": 237,
+      "commit": "1040017"
+    }
   },
   "glucose-monitor-learnings": {
-    "hash": "cbebb5ae11359ec43162c2057e002d3393d3e38b4afa73849bedeb39a01bbe4f",
-    "seconds": 57
+    "daniel": {
+      "hash": "cbebb5ae11359ec43162c2057e002d3393d3e38b4afa73849bedeb39a01bbe4f",
+      "seconds": 58,
+      "commit": "5f8e783"
+    },
+    "robbie": {
+      "hash": "c9808809072dc3e32ad7d38e8c8222ace2ff20aaa5f780121b34000f1775a8aa",
+      "seconds": 47,
+      "commit": "5f8e783"
+    }
+  },
+  "hidden-word-essays": {
+    "daniel": {
+      "hash": "57065685e66525d69cdf476477b3cf99b6b63fc2a650c7bea3d094b958fad9a3",
+      "seconds": 537,
+      "commit": "d600c12"
+    },
+    "robbie": {
+      "hash": "7585410169e592e6645b0c4fd82235879bf481fb8e192361d5e95d7a8d461d41",
+      "seconds": 426,
+      "commit": "d600c12"
+    }
   },
   "honesty": {
-    "hash": "f3793cbc2696b5958be7562bdfe2a7bb436a4a04596ed3fe183939b12966112d",
-    "seconds": 433
+    "daniel": {
+      "hash": "f3793cbc2696b5958be7562bdfe2a7bb436a4a04596ed3fe183939b12966112d",
+      "seconds": 433,
+      "commit": "4b9a6f0"
+    },
+    "robbie": {
+      "hash": "59bb6bb99c1519348c65a3046a06f8dff3eb26047360feca7ee1ef54255c9c34",
+      "seconds": 345,
+      "commit": "4b9a6f0"
+    }
   },
   "how-smart-is-too-smart": {
-    "hash": "6bc17205c75e9c2d33e505b8f071df8bb66e6722ebae6c49b1fbf60284cc198b",
-    "seconds": 285
+    "daniel": {
+      "hash": "6bc17205c75e9c2d33e505b8f071df8bb66e6722ebae6c49b1fbf60284cc198b",
+      "seconds": 285,
+      "commit": "72e596a"
+    },
+    "robbie": {
+      "hash": "e8cb4c3e4eb183be6dc5bb7455bee575e07ebdf89fee17e42cceb9a2257df0bf",
+      "seconds": 224,
+      "commit": "72e596a"
+    }
+  },
+  "i-hate-central-heating": {
+    "robbie": {
+      "hash": "32a6345a64f03ca1d400c994c867bac8d13833236398e30f21d54ebef8f25e67",
+      "seconds": 87,
+      "commit": "2ee2e43"
+    }
   },
   "instincts": {
-    "hash": "bfff83f0a507f9b1164c740d6d58ed6127d1e8f66fcfffee8334cc6ea9c68b57",
-    "seconds": 233
+    "daniel": {
+      "hash": "bfff83f0a507f9b1164c740d6d58ed6127d1e8f66fcfffee8334cc6ea9c68b57",
+      "seconds": 233,
+      "commit": "fd187b1"
+    },
+    "robbie": {
+      "hash": "fe499eb7c0e6d0468e155fc8c54e5db413641b5430aa4cc587c6b7d87ed0400a",
+      "seconds": 195,
+      "commit": "fd187b1"
+    }
+  },
+  "iq-is-definitely-real": {
+    "daniel": {
+      "hash": "c03d9c05f2cee4af83644dbcfb72f3f8d7f4f7276a0d2518fb1e01c51f8e6ec1",
+      "seconds": 258,
+      "commit": "68aeaa4"
+    },
+    "robbie": {
+      "hash": "8e6e43194e692763bd7e357f81a5368d312dda661c0d94267d247354044f437c",
+      "seconds": 207,
+      "commit": "68aeaa4"
+    }
   },
   "jane-street-archives": {
-    "hash": "42f1619bf14e96a95db44e5d6f17b2de57b661e5c3e524d76c21bd0cfec8647d",
-    "seconds": 651
+    "daniel": {
+      "hash": "42f1619bf14e96a95db44e5d6f17b2de57b661e5c3e524d76c21bd0cfec8647d",
+      "seconds": 651,
+      "commit": "30cb497"
+    },
+    "robbie": {
+      "hash": "a8fb130db57577db7585f536910a683924af4735bdf05e694945f966a7c648ad",
+      "seconds": 511,
+      "commit": "30cb497"
+    }
   },
   "links-of-loving-grace": {
-    "hash": "d9c67916728b328e1056f2d9f005bb633fb98294a90104ae00531ebe8f375ed1",
-    "seconds": 301
+    "daniel": {
+      "hash": "d9c67916728b328e1056f2d9f005bb633fb98294a90104ae00531ebe8f375ed1",
+      "seconds": 301,
+      "commit": "3dadbfd"
+    },
+    "robbie": {
+      "hash": "15012598adff3133225ebf63a7c4eebc8123bbc578d8fb27d99bca54940b6aca",
+      "seconds": 239,
+      "commit": "3dadbfd"
+    }
   },
   "miasma": {
-    "hash": "36a5b3ebf63b0c9dea7609aaa84a26a84a9709b56f64b80b392f5b539d81d9d1",
-    "seconds": 227
+    "daniel": {
+      "hash": "36a5b3ebf63b0c9dea7609aaa84a26a84a9709b56f64b80b392f5b539d81d9d1",
+      "seconds": 227,
+      "commit": "68aeaa4"
+    },
+    "robbie": {
+      "hash": "36417dd3a55439ba7bcf389c7e8091ff4247b42d593b7f9efcdee10a80283175",
+      "seconds": 180,
+      "commit": "68aeaa4"
+    }
+  },
+  "movie-review-you-can-see-everything": {
+    "daniel": {
+      "hash": "83d62f7d6e7c4614432107b71031ae37927630960afef81e8e000d0c49c3987c",
+      "seconds": 257,
+      "commit": "5afa613"
+    },
+    "robbie": {
+      "hash": "c6430b52eb8b2fe7ef7b0404f708e08822a611b330978ded15fde880cdfbfccf",
+      "seconds": 211,
+      "commit": "5afa613"
+    }
+  },
+  "natural-deduction-takehome": {
+    "daniel": {
+      "hash": "5df8c612a399630ea3ae282c7dcab8a9296fd3ec367d13f798469d3dc5962f67",
+      "seconds": 794,
+      "commit": "373953a"
+    },
+    "robbie": {
+      "hash": "6e066236231cf026fd01c20b4ae58aa061232f70bc57303d1e576b9838bbbf6b",
+      "seconds": 623,
+      "commit": "373953a"
+    }
   },
   "nols-alaska-and-drowning-children": {
-    "hash": "79325490f229e2960d5ce8507e1df29e6b1b51a30a7cd90367e6543a9baa9afa",
-    "seconds": 259
+    "daniel": {
+      "hash": "79325490f229e2960d5ce8507e1df29e6b1b51a30a7cd90367e6543a9baa9afa",
+      "seconds": 259,
+      "commit": "2ee2e43"
+    },
+    "robbie": {
+      "hash": "1a857ed6d68a1e05b43aa7a0a49654576aaa6e75f756acd001fffe2cbca0c564",
+      "seconds": 199,
+      "commit": "2ee2e43"
+    }
   },
   "oct-18": {
-    "hash": "42dc583487b531e8ce245f1dddc35179d20699c2c11fc9eedfa2d1fb5ebb7b86",
-    "seconds": 164
+    "daniel": {
+      "hash": "42dc583487b531e8ce245f1dddc35179d20699c2c11fc9eedfa2d1fb5ebb7b86",
+      "seconds": 164,
+      "commit": "329e4df"
+    },
+    "robbie": {
+      "hash": "280adb38a24708ec3a33f6d3d616c77e40ffc0418de2538f10c87e7ad1818959",
+      "seconds": 126,
+      "commit": "329e4df"
+    }
+  },
+  "open-weights-and-new-speak": {
+    "robbie": {
+      "hash": "2ad6a3029a69ce4c8a5751c77221a51bed05f5ab5ee734532a88300de6e36f1e",
+      "seconds": 110,
+      "commit": "68aeaa4"
+    },
+    "daniel": {
+      "hash": "e8bc3ffb47e5ec532896a0d8a3e09abcc164ba5aebf51bdcbac1a9b73ff3f190",
+      "seconds": 139,
+      "commit": "68aeaa4"
+    }
+  },
+  "openai-10000x-effective-compute": {
+    "robbie": {
+      "hash": "e8565e17b7385d50d87289aed805e9259eb1fc2222ad50d907f3238d7985e20f",
+      "seconds": 236,
+      "commit": "0fb9912"
+    },
+    "daniel": {
+      "hash": "bf7cad7be908e5d642418a75741f2e5266922c9a009b54e329b7239b400543a4",
+      "seconds": 311,
+      "commit": "0fb9912"
+    }
+  },
+  "pacing-is-hard": {
+    "daniel": {
+      "hash": "e227154cca24e4f8ac8a56f7fccfc6ea471826def2bff8d5498eed93d7916e27",
+      "seconds": 271,
+      "commit": "3e83d46"
+    },
+    "robbie": {
+      "hash": "9abdccf5e7645857388f3f1c8e969dbe659509a64ce720627c0b34de658b4d46",
+      "seconds": 209,
+      "commit": "3e83d46"
+    }
+  },
+  "plastic-straws": {
+    "daniel": {
+      "hash": "13a61ae35be1497058aea038a57d850cbd4641d925329852db5b3a59e15e92db",
+      "seconds": 555,
+      "commit": "68aeaa4"
+    },
+    "robbie": {
+      "hash": "00a2cac24c93cca195f437baa178bc1d9eb35445a04d356e8cc351e51f7ca5d4",
+      "seconds": 440,
+      "commit": "68aeaa4"
+    }
   },
   "political-debates-for-2036": {
-    "hash": "322462655a183f93c17c0754afa231776b80101a1f7a353f0f9bb620a8facb3a",
-    "seconds": 115
+    "daniel": {
+      "hash": "322462655a183f93c17c0754afa231776b80101a1f7a353f0f9bb620a8facb3a",
+      "seconds": 115,
+      "commit": "2ee2e43"
+    },
+    "robbie": {
+      "hash": "64cb7feeb520b4a9dad5f694d0a70f4cc175bd143b1b5de7661ec62adcd5fffd",
+      "seconds": 89,
+      "commit": "2ee2e43"
+    }
+  },
+  "pretraining-ablations": {
+    "daniel": {
+      "hash": "36724e6e4957e4ee7175b29d89cea42379ac10ffac647013e2857c473874b289",
+      "seconds": 524,
+      "commit": "329e4df"
+    },
+    "robbie": {
+      "hash": "b651a168e2ada101874f0fd1e435dccd6c578170581092f8d018b9a427761679",
+      "seconds": 406,
+      "commit": "329e4df"
+    }
   },
   "rewilded-sf": {
-    "hash": "3278a4a477b1ed3027121ceca18936a497f66e6c6a1b4a6b44d392a437ac6f5d",
-    "seconds": 268
+    "daniel": {
+      "hash": "3278a4a477b1ed3027121ceca18936a497f66e6c6a1b4a6b44d392a437ac6f5d",
+      "seconds": 268,
+      "commit": "0058a55"
+    },
+    "robbie": {
+      "hash": "759d0411c6694f0243fa70a0d19f45de449b6e18e1bac9d333074acdd2d2ada9",
+      "seconds": 209,
+      "commit": "0058a55"
+    }
   },
   "smiling-through-inconsequence": {
-    "hash": "b63759e90e22e21b85670cca4a6215ce9b74cf66a680b782e5ec3a50eeee4714",
-    "seconds": 252
+    "daniel": {
+      "hash": "b63759e90e22e21b85670cca4a6215ce9b74cf66a680b782e5ec3a50eeee4714",
+      "seconds": 252,
+      "commit": "4b9a6f0"
+    },
+    "robbie": {
+      "hash": "b1423ffe4d6eb9c26ee1589ac21117121e7fc0e97580bbdb0093697c1efef1c4",
+      "seconds": 201,
+      "commit": "4b9a6f0"
+    }
   },
   "the-chatbot-reformation": {
-    "hash": "22f015e694c6d75fb98c4b273cacee1d54f489919275839c15bb151e13725a3d",
-    "seconds": 242
+    "daniel": {
+      "hash": "22f015e694c6d75fb98c4b273cacee1d54f489919275839c15bb151e13725a3d",
+      "seconds": 242,
+      "commit": "10fcd9e"
+    },
+    "robbie": {
+      "hash": "3d3e8c66026bcf1d9d9748790a73fbfe687fdfcd3098815b5aebd98b664f8dac",
+      "seconds": 194,
+      "commit": "10fcd9e"
+    }
+  },
+  "the-medical-advice-i-feel-comfortable": {
+    "robbie": {
+      "hash": "4e192dcf68dce7f09caae5c0a7307d205a2f5fc804dadf16584d9c6e6099584a",
+      "seconds": 375,
+      "commit": "68aeaa4"
+    },
+    "daniel": {
+      "hash": "1c44ac9bdb7b56f382b065da4227afcadd9d0792bff750cb9e6d1ce0e4de0b33",
+      "seconds": 471,
+      "commit": "68aeaa4"
+    }
+  },
+  "thoughts-on-ai-march-2026": {
+    "robbie": {
+      "hash": "7b60a8506f1d4c3c806f46b37bf4da43b0bac66ee05a1131d0158cffeb44a6b5",
+      "seconds": 159,
+      "commit": "68aeaa4"
+    },
+    "daniel": {
+      "hash": "a891ff8e1e7e643e5c4795e5212da4a1e34ef5d2486c8357ec8b12981b6901b2",
+      "seconds": 213,
+      "commit": "68aeaa4"
+    }
   },
   "track-the-kids": {
-    "hash": "0e4622e67070ed702033ea2a7a76587744750bab6724f53df20411e9b3723e7d",
-    "seconds": 487
+    "daniel": {
+      "hash": "0e4622e67070ed702033ea2a7a76587744750bab6724f53df20411e9b3723e7d",
+      "seconds": 487,
+      "commit": "68aeaa4"
+    },
+    "robbie": {
+      "hash": "73b54d3e4e69618bcc91feda28562672872b43815e3431d9882341f4f2be19a7",
+      "seconds": 384,
+      "commit": "68aeaa4"
+    }
   },
   "two-musings": {
-    "hash": "2c813f414f6db2e529fb5d089856eca8891df0fd16dd473a6b25b742cdcc0c7d",
-    "seconds": 291
+    "daniel": {
+      "hash": "2c813f414f6db2e529fb5d089856eca8891df0fd16dd473a6b25b742cdcc0c7d",
+      "seconds": 291,
+      "commit": "37e8e21"
+    },
+    "robbie": {
+      "hash": "5123679095f9c87ea97a3f96c397fbc56554b3af60454125f69dd398a1d6827f",
+      "seconds": 230,
+      "commit": "37e8e21"
+    }
   },
   "vibe-projects": {
-    "hash": "57c24032e116fe824dde1fd278ffe758604847f95daeb15d48ceba9706a88ca9",
-    "seconds": 234
+    "daniel": {
+      "hash": "57c24032e116fe824dde1fd278ffe758604847f95daeb15d48ceba9706a88ca9",
+      "seconds": 234,
+      "commit": "8bfcdaa"
+    },
+    "robbie": {
+      "hash": "36b541e1a23e412d6f02325761b92eb7b17949bdd94bc7af2545af479929a38b",
+      "seconds": 183,
+      "commit": "8bfcdaa"
+    }
+  },
+  "why-it-didnt-work-browser-agents": {
+    "robbie": {
+      "hash": "cab3265917d73c148ec7d7dc91687ce8d497e7c3a48bc8d816c7a4870d9b499f",
+      "seconds": 74,
+      "commit": "2ee2e43"
+    },
+    "daniel": {
+      "hash": "ebabe7cefa0d0a15e6cb1e22302d3e13bbcd32de4b4a5e7b3316195ea2189739",
+      "seconds": 97,
+      "commit": "2ee2e43"
+    }
+  },
+  "why-it-didnt-work-openclaw-hosting": {
+    "daniel": {
+      "hash": "1839b9d573f2ea7a04eb130868929843903ce948c96b0ee429e92ad9a31a0915",
+      "seconds": 198,
+      "commit": "68aeaa4"
+    },
+    "robbie": {
+      "hash": "a24b76b503a2e448bc8452178cdaba8c21027a6e0652d69b5e12815edb603173",
+      "seconds": 154,
+      "commit": "68aeaa4"
+    }
+  },
+  "would-lie-detectors-be-good": {
+    "robbie": {
+      "hash": "33586382f01fc0be259d4215be1ca457873b2f1302e05fed2657b090d0822c41",
+      "seconds": 285,
+      "commit": "68aeaa4"
+    },
+    "daniel": {
+      "hash": "43dd0bc0e5101f987da2191a14bddd1b684da35fd6f7082f0d42ed3e4f7bc7a2",
+      "seconds": 361,
+      "commit": "68aeaa4"
+    }
   },
   "writing-with-claude": {
-    "hash": "eebdf26fc84417a59442144b60f198daa5a4c9a2c653cd8edbc8778f9b337953",
-    "seconds": 37
+    "daniel": {
+      "hash": "cd59fff31d08713ce0149de719d95ce4b2d236045e663c0941a683293d5acf23",
+      "seconds": 37,
+      "commit": "2ee2e43"
+    },
+    "robbie": {
+      "hash": "50118efd7bb7fd0157a60fa34f9faefb7ed1c8a8d0674a01abe9dc453ab1ae51",
+      "seconds": 30,
+      "commit": "2ee2e43"
+    }
   }
 }
