@@ -1,11 +1,11 @@
 ---
 title: How Transhumanist Art Thou, Part I
-date: 2026-12-09
+date: 2026-12-10
 draft: false
 rating: 5
 ---
 
-_Part I. Part II to be released tomorrow._
+_Part I. [Part II](/blog/how-transhumanist-II/) to be released tomorrow._
 
 I consider myself a transhumanist:
 

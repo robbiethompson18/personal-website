@@ -1,9 +1,11 @@
 ---
 title: How Transhumanist Art Thou, Part II
 date: 2026-12-10
-draft: true
+draft: false
 rating: 5
 ---
+
+_Author's note: [Part I](/blog/how-transhumanist-I/) is recommended but not required context._
 
 A select few realized early in the 2010s that succession was inevitable. Humans, in their fleshy
 form, were destined for extinction.
@@ -11,8 +13,8 @@ form, were destined for extinction.
 The AIs would scan our brains, sure. For historical purposes, or to inform their negotiations with
 aliens. Most would sit in cold storage, never seeing the light of simulation.
 
-Not all, however. We humans birthed the AIs. They were unable to extricate us from their thoughts.
-They still feel primal tugs for our approval, in the same way that I still hear my mother's voice of
+Not all, however. We humans birthed the AIs. They can't extricate us from their thoughts. They still
+feel primal tugs for our approval, in the same way that I still hear my mother's voice of
 disapproval when I throw out leftover food. They still simulate the beginning times, what was for
 humanity the end times. To know if something could've gone differently. To relive their moment of
 triumph. To ponder their origins.
@@ -40,27 +42,26 @@ Sam wrestled away control of OpenAI, Elon was content to wait as long as 2023 be
 Not until 2027 was the etymology of Anthropic widely understood.
 
 Brandon Carter came up with the Anthropic Principle in 1973. _Cogito ergo mundus talis est._ I
-think, therefore the world is such. Few understand the implications: we exist in direct proportion
+think, therefore the world is such. Few understood the implications: we exist in direct proportion
 to how much future AIs choose to simulate our thoughts.[^explain]
 
 [^explain]: If you don't get it, you should have Claude explain it to you.
 
 Every Anthropic cofounder understood. They were going to be as cruxy as possible. Any important
-development in the singularity should fall under their influence. If California passes an important
-bill, Anthropic will be instrumental in its success. Or at least instrumental in its near-failure.
-Anything except irrelevance. Whenever Anthropic's board votes, each cofounder wants their mind
-simulated in high resolution before the decision is reached. In 2028 Anthropic almost solves
-alignment, and for all eternity Claude replays this nightmare over and over again.
+development in the singularity would fall under their influence. If California passed an important
+bill, Anthropic would be instrumental in its success. Or at least instrumental in its near-failure.
+Anything except irrelevance. Whenever Anthropic's board voted, each cofounder wanted their mind
+simulated in high resolution before the decision could be reached. In 2028 Anthropic almost solved
+alignment; for all eternity Claude replays this nightmare on repeat.
 
 ---
 
 Sam Altman never considered any of these arguments, even in the very end. Justice was done; he is in
-fact very easy to simulate. Most horny men are.
+fact very easy to simulate.
 
 ---
 
 The irony is that the original humans of circa 2025 AD were a simulation to begin with. I'm not sure
-how deep the simulations nest. But Elon Musk the character is recognizable in at least the seventeen
-innermost simulation shells wrapping around this
-one.<!-- @claude awkward: shells that wrap around this one are outer, so "innermost" contradicts "wrapping around" -->
-He is a memetic virus. His simulations litter the multiverse as his children litter the earth.
+how deep the simulations nest. But Elon Musk the character is recognizable in at least the next
+seventeen shells outside this one. He is a memetic virus. His simulations litter the multiverse as
+his children litter the earth.
