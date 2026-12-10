@@ -65,7 +65,7 @@ async function buildDigest(env, now) {
 async function siteSection(env, day) {
   const db = env.DB;
   const notShares = NOT_SHARES.map(() => "?").join(", ");
-  const [totals, posts, sources, kagi, comments] = await db.batch([
+  const [totals, posts, sources, kagi, comments, reads] = await db.batch([
     db
       .prepare(
         `SELECT (SELECT COALESCE(SUM(count), 0) FROM views WHERE day = ?1) AS views,
@@ -103,7 +103,9 @@ async function siteSection(env, day) {
          WHERE deleted = 0 AND author = 0 AND substr(created, 1, 10) = ? ORDER BY id`,
       )
       .bind(day),
+    db.prepare("SELECT path, referrer, seconds, depth FROM reads WHERE day = ?").bind(day),
   ]);
+  const readsOf = (keep) => reading(reads.results.filter(keep));
   const t = totals.results[0];
   const fresh = sources.results.filter((s) => s.new).length;
   const lines = [
@@ -115,11 +117,15 @@ async function siteSection(env, day) {
           (s) => `- ${s.new ? "NEW " : ""}${s.referrer} → ${SITE}${s.path}: ${s.views}`,
         )
       : ["- none"]),
-    `(Kagi Small Web, not counted above: ${kagi.results[0].views})`,
+    `(Kagi Small Web, not counted above: ${kagi.results[0].views} views` +
+      `${readsOf((r) => r.referrer === "kagi.com")})`,
     "",
     "Top posts:",
     ...(posts.results.length
-      ? posts.results.map((p) => `- ${p.path}: ${p.views} views, ${p.likes} likes`)
+      ? posts.results.map(
+          (p) =>
+            `- ${p.path}: ${p.views} views, ${p.likes} likes${readsOf((r) => r.path === p.path)}`,
+        )
       : ["- none"]),
   ];
   if (comments.results.length) {
@@ -130,6 +136,24 @@ async function siteSection(env, day) {
   const headline =
     `${t.views} views` + (fresh ? `, ${fresh} new source${fresh > 1 ? "s" : ""}` : "");
   return { lines, headline };
+}
+
+// A page's reading (reads table, migrations/0004_reads.sql) as a clause for the digest:
+// "; 41 reads: median 1m05s, 22% reached the end". Fewer reads than views is normal: a read
+// is sent when the tab is hidden, which some closes and crashes never get to.
+export function reading(rows) {
+  if (!rows.length) return "";
+  const seconds = rows.map((r) => r.seconds).sort((a, b) => a - b);
+  const mid = seconds.length >> 1;
+  const median = Math.round(
+    seconds.length % 2 ? seconds[mid] : (seconds[mid - 1] + seconds[mid]) / 2,
+  );
+  const ended = Math.round((100 * rows.filter((r) => r.depth === 100).length) / rows.length);
+  const time =
+    median < 60
+      ? `${median}s`
+      : `${Math.floor(median / 60)}m${String(median % 60).padStart(2, "0")}s`;
+  return `; ${rows.length} read${rows.length > 1 ? "s" : ""}: median ${time}, ${ended}% reached the end`;
 }
 
 const algolia = async (params) => {
