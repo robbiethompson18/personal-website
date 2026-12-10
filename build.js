@@ -274,16 +274,23 @@ const likeButton = (label = "") =>
   `<button class="like" type="button" aria-label="Like this post" aria-pressed="false">${label}${HEART}</button>`;
 const LIKE_ROW = `<p class="like-row">${likeButton("<span>Like</span>")}</p>\n`;
 
-// A Listen button under the dates of every post listen.js has narrated (listen/manifest.json).
-// Clicking it swaps the button for the browser's own player and starts it; nothing loads before.
+// Listen buttons under the dates of every post listen.js has narrated (listen/manifest.json),
+// one per voice. Clicking one swaps the buttons for the browser's own player playing that voice;
+// nothing loads before.
 const LISTEN = JSON.parse(readFileSync("listen/manifest.json", "utf8"));
+const VOICE_LABELS = { robbie: "Robbie's AI voice", daniel: "British narrator" }; // keys of VOICES in listen.js
 function listenButton(slug) {
-  const audio = LISTEN[slug];
-  if (!audio) return "";
-  const minutes = Math.max(1, Math.round(audio.seconds / 60));
-  // ?v= because a re-narrated post keeps its URL.
-  const src = `/listen/${slug}.mp3?v=${audio.hash.slice(0, 8)}`;
-  return `\n          <p class="listen"><button type="button" onclick="this.nextElementSibling.hidden = false; this.nextElementSibling.play(); this.remove()">&#9654;&#xFE0E; Listen · ${minutes} min</button><audio src="${src}" preload="none" controls hidden></audio></p>`;
+  const buttons = Object.entries(VOICE_LABELS)
+    .filter(([voice]) => LISTEN[slug]?.[voice])
+    .map(([voice, label]) => {
+      const audio = LISTEN[slug][voice];
+      const minutes = Math.max(1, Math.round(audio.seconds / 60));
+      // ?v= because a re-narrated post keeps its URL.
+      const src = `/listen/${voice}/${slug}.mp3?v=${audio.hash.slice(0, 8)}`;
+      return `<button type="button" data-src="${src}" onclick="const p = this.parentNode, a = p.querySelector('audio'); a.src = this.dataset.src; a.hidden = false; a.play(); p.querySelectorAll('button').forEach((b) => b.remove())">&#9654;&#xFE0E; ${label} · ${minutes} min</button>`;
+    });
+  if (!buttons.length) return "";
+  return `\n          <p class="listen">${buttons.join("")}<audio preload="none" controls hidden></audio></p>`;
 }
 
 // Robbie's self-rating (`rating:` frontmatter, default 3) as five stars: on each index
