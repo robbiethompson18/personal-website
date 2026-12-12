@@ -7,6 +7,70 @@
     <description>Essays by Robbie Thompson.</description>
     <language>en</language>
     <item>
+      <title>Don&#39;t Take My Linearity</title>
+      <link>https://rwmt.me/blog/dont-take-my-linearity/</link>
+      <guid isPermaLink="false">https://robbiewmthompson.com/blog/dont-take-my-linearity/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[<p>Linearity is a great default assumption. $10 is 10x as good as 1. 100 deaths are 20x worse than 5.
+<a href="https://www.lesswrong.com/w/shut-up-and-multiply" target="_blank" rel="noopener">Shut Up and Multiply</a>.</p>
+<p>It is a pastime among philosophers and logicians to taunt their readers with the edge cases. A
+canonical example: <a href="https://rwmt.me/blog/dont-take-my-linearity/#src-singer" class="cite" id="citeref-singer">Singer’s Drowning Children</a>. Of course it’s worth five minutes of your
+time to jump into a pond and save a drowning child. But then logically, if your entire universe was
+children drowning in ponds, you would spend your life saving them, one after the other.</p>
+<p>I bite most thought-experiment bullets. The Drowning Child thought experiment is a particularly easy
+one. But I also accept the <a href="https://rwmt.me/blog/dont-take-my-linearity/#src-parfit" class="cite" id="citeref-parfit">Repugnant Conclusion</a>, the
+<a href="https://rwmt.me/blog/dont-take-my-linearity/#src-arrhenius" class="cite" id="citeref-arrhenius">Very Repugnant Conclusion</a>, and
+<a href="https://www.lesswrong.com/posts/3wYTFWY3LKQCnAptN/torture-vs-dust-specks" target="_blank" rel="noopener">Torture vs Dust Specks</a>.</p>
+<p>Most philosophers don’t bite these bullets, and instead twist themselves into ridiculous knots like
+<a href="https://www.forethought.org/research/the-saturation-view" target="_blank" rel="noopener">The Saturation View</a>.</p>
+<p>When I wrote <a href="/blog/how-transhumanist-I/">How Transhumanist I</a> Wednesday I found a ‘linearity’
+(almost, you have to squint to draw a line between my life and a low-fidelity simulation of it) that
+I wasn’t willing to accept. If I’m not willing to accept that a simulation of my own life, then how
+can I assert substrate independence in the context of AI sentience?</p>
+<p>On writing this one out, I realize that I’m just<!-- @claude filler --> wrong, and I should accept a
+simulation of myself as myself, and save my FUD for deciding how the moral weight of said simulation
+varies with its fidelity.</p>
+<p><a href="/blog/how-smart-is-too-smart/">How Smart Is Too Smart</a> is another case in which I question
+linearity. Imagining an IQ 500 child is distressing. If I wouldn’t prefer an IQ 500 child, then how
+can I argue against those who wouldn’t prefer Herasight’s five free IQ
+points?</p>
+<p>I make a plausible<!-- @claude hedge --> case in the article for IQ points not being good
+indefinitely. I’m not certain about
+it.<!-- @claude hedge --><!-- @claude superfluous: this paragraph only hedges the one before it --></p>
+<p>The reason I’m writing this: all these philosophers come up with their ridiculously unrealistic
+thought experiments⁠<sup class="footnote-ref"><a href="https://rwmt.me/blog/dont-take-my-linearity/#fn1" id="fnref1">[1]</a></sup> which force you to accept that linearity has repugnant conclusions. And
+all this results in is FUD and the FDA!⁠<sup class="footnote-ref"><a href="https://rwmt.me/blog/dont-take-my-linearity/#fn2" id="fnref2">[2]</a></sup> It is sophistry, I tell you. Linearity works
+basically<!-- @claude hedge --> all the time. Thought experiments like the Repugnant Conclusion
+don’t change this fact. In the wrong hands, they are infohazards.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<h2 class="footnotes-title" id="notes">Notes <a class="heading-anchor" href="https://rwmt.me/blog/dont-take-my-linearity/#notes" aria-label="Link to this section">#</a></h2>
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Admittedly, in the examples above I come up with my own confusing thought experiments, meaning
+that the harm is self-inflicted. I hope<!-- @claude I think --> I moved myself in the right
+direction on the simulation front. <a href="https://rwmt.me/blog/dont-take-my-linearity/#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>Concretely, I assert<!-- @claude I think --> that the FDA kills more people than it
+saves<!-- @claude uncited, and it carries the argument --> by slowing down experimentation and
+preventing people from accessing new cures. By linearity, it is a net negative institution and
+should be abolished or dramatically reformed. <a href="https://rwmt.me/blog/dont-take-my-linearity/#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+<hr class="sources-sep">
+<section class="sources">
+<h2 class="sources-title" id="sources">Sources <a class="heading-anchor" href="https://rwmt.me/blog/dont-take-my-linearity/#sources" aria-label="Link to this section">#</a></h2>
+<p class="sources-note">Claude found these sources. Robbie did not necessarily review them.</p>
+<ol class="sources-list">
+<li id="src-singer" class="source-item">Peter Singer (1972), “Famine, Affluence, and Morality,” <em>Philosophy &amp; Public Affairs</em> 1(3): 229-243. The drowning child is on p. 231. <a href="https://en.wikipedia.org/wiki/Famine,_Affluence,_and_Morality" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Famine,_Affluence,_and_Morality</a> <a href="https://rwmt.me/blog/dont-take-my-linearity/#citeref-singer" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+<li id="src-parfit" class="source-item">Stanford Encyclopedia of Philosophy, “The Repugnant Conclusion.” Parfit named it in <em>Reasons and Persons</em> (1984). <a href="https://plato.stanford.edu/entries/repugnant-conclusion/" target="_blank" rel="noopener">https://plato.stanford.edu/entries/repugnant-conclusion/</a> <a href="https://rwmt.me/blog/dont-take-my-linearity/#citeref-parfit" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+<li id="src-arrhenius" class="source-item">Gustaf Arrhenius (2003), “The Very Repugnant Conclusion,” in Segerberg &amp; Sliwinski (eds.), <em>Logic, Law, Morality</em>, Uppsala Philosophical Studies 51: 29-44. <a href="https://stafforini.com/works/arrhenius-2003-very-repugnant-conclusion/" target="_blank" rel="noopener">https://stafforini.com/works/arrhenius-2003-very-repugnant-conclusion/</a> <a href="https://rwmt.me/blog/dont-take-my-linearity/#citeref-arrhenius" class="cite-backref" aria-label="Back to text">↩︎</a></li>
+</ol>
+</section>
+]]></content:encoded>
+    </item>
+    <item>
       <title>How Transhumanist Art Thou, Part I</title>
       <link>https://rwmt.me/blog/how-transhumanist-I/</link>
       <guid isPermaLink="false">https://robbiewmthompson.com/blog/how-transhumanist-I/</guid>
