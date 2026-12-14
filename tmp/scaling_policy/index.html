@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Alignment Risk Update (Dec 2026), read aloud</title>
+    <style>
+      body {
+        background: #111;
+        color: #ddd;
+        font:
+          17px/1.4 -apple-system,
+          system-ui,
+          sans-serif;
+        margin: 0 auto;
+        max-width: 640px;
+        padding: 16px;
+      }
+      a {
+        color: #9cf;
+      }
+      audio {
+        width: 100%;
+        margin: 12px 0;
+      }
+      button {
+        font-size: 16px;
+        padding: 10px 14px;
+        margin: 4px 4px 4px 0;
+        background: #333;
+        color: #eee;
+        border: 1px solid #555;
+        border-radius: 8px;
+      }
+      li {
+        padding: 8px 4px;
+        cursor: pointer;
+        border-bottom: 1px solid #222;
+      }
+      li.on {
+        color: #fc6;
+        font-weight: 600;
+      }
+      li.missing {
+        color: #666;
+      }
+      #now {
+        color: #fc6;
+      }
+      small {
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Alignment Risk Update, December 2026</h2>
+    <small
+      >Anthropic, Dec 10 2026.
+      <a
+        href="https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf"
+        target="_blank"
+        >PDF</a
+      >. Read by Kokoro (local TTS), voice bm_george. Temporary page.</small
+    >
+    <p id="now"></p>
+    <audio id="a" controls preload="metadata"></audio>
+    <div>
+      <button id="back">&minus;30s</button><button id="fwd">+30s</button
+      ><button id="rate">1.0&times;</button>
+    </div>
+    <ol id="list"></ol>
+    <script>
+      const PARTS = [
+        { file: "01.mp3", title: "1 Introduction" },
+        { file: "02.mp3", title: "2 Updated risk assessment" },
+        { file: "03.mp3", title: "3 Limitations and counterarguments" },
+        { file: "04.mp3", title: "4 Looking forward" },
+        { file: "05.mp3", title: "5 Detailed supporting evidence" },
+        { file: "06.mp3", title: "5.2 Alignment evaluations for Model 7" },
+        { file: "07.mp3", title: "5.2.1 Metagaming and whistle-swallowing" },
+        { file: "08.mp3", title: "5.2.3 Observations from internal use" },
+        { file: "09.mp3", title: "5.3 Continuity evidence" },
+        { file: "10.mp3", title: "5.4 Covert capabilities and monitorability" },
+        { file: "11.mp3", title: "5.4.1 Control monitorability" },
+        { file: "12.mp3", title: "5.4.2 Training monitorability" },
+        { file: "13.mp3", title: "5.4.3 Audit monitorability" },
+        { file: "14.mp3", title: "5.4.4 Diffuse monitorability" },
+        { file: "15.mp3", title: "5.5 Internal replication and analysis of alignment incidents" },
+        { file: "16.mp3", title: "5.6 Internal risk assessment processes" },
+        { file: "17.mp3", title: "5.6.2 Risk assessment for staged internal deployments" },
+        { file: "18.mp3", title: "5.7 Controls" },
+        { file: "19.mp3", title: "5.7.2 Analysis of coverage and gaps" },
+        { file: "20.mp3", title: "6 Appendix" },
+        {
+          file: "21.mp3",
+          title: "6.1.1.2 Evaluations of updated automated offline monitoring pipelines",
+        },
+        { file: "22.mp3", title: "6.1.1.3 Offline monitoring during training and evaluations" },
+        {
+          file: "23.mp3",
+          title: "6.1.2.2 Evaluation of sandboxing and classifiers in training and evaluations",
+        },
+        { file: "24.mp3", title: "6.1.2.3 PR reviews" },
+        {
+          file: "25.mp3",
+          title: "6.1.2.5 Evaluation of sandboxing and monitoring in internal deployments",
+        },
+      ];
+      const BASE = "/listen/tmp-scaling-policy/";
+      const a = document.getElementById("a"),
+        list = document.getElementById("list");
+      let cur = +(localStorage.getItem("sp:part") || 0);
+      const missing = new Set();
+      PARTS.forEach((p, i) => {
+        const li = document.createElement("li");
+        li.textContent = p.title;
+        li.onclick = () => {
+          load(i, 0);
+          a.play();
+        };
+        list.appendChild(li);
+      });
+      function mark() {
+        [...list.children].forEach((li, i) => {
+          li.className = (i === cur ? "on" : "") + (missing.has(i) ? " missing" : "");
+        });
+      }
+      function load(i, t) {
+        cur = i;
+        localStorage.setItem("sp:part", i);
+        a.src = BASE + PARTS[i].file;
+        a.dataset.seek = t || 0;
+        document.getElementById("now").textContent =
+          "Part " + (i + 1) + "/" + PARTS.length + ": " + PARTS[i].title;
+        if ("mediaSession" in navigator)
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: PARTS[i].title,
+            artist: "Alignment Risk Update",
+            album: "Part " + (i + 1) + " of " + PARTS.length,
+          });
+        mark();
+      }
+      a.addEventListener("loadedmetadata", () => {
+        const s = +a.dataset.seek;
+        if (s) a.currentTime = s;
+        a.dataset.seek = 0;
+      });
+      a.addEventListener("ended", () => {
+        if (cur + 1 < PARTS.length) {
+          load(cur + 1, 0);
+          a.play();
+        }
+      });
+      a.addEventListener("error", () => {
+        missing.add(cur);
+        mark();
+        document.getElementById("now").textContent += " (not rendered yet, reload in a minute)";
+      });
+      a.addEventListener("timeupdate", () => localStorage.setItem("sp:t", a.currentTime));
+      document.getElementById("back").onclick = () =>
+        (a.currentTime = Math.max(0, a.currentTime - 30));
+      document.getElementById("fwd").onclick = () => (a.currentTime += 30);
+      const rates = [1, 1.25, 1.5, 1.75, 2],
+        rb = document.getElementById("rate");
+      rb.onclick = () => {
+        const r = rates[(rates.indexOf(a.playbackRate) + 1) % rates.length] || 1;
+        a.playbackRate = r;
+        a.defaultPlaybackRate = r;
+        rb.textContent = r.toFixed(2).replace(/0$/, "") + "\u00d7";
+      };
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.setActionHandler(
+          "seekbackward",
+          () => (a.currentTime = Math.max(0, a.currentTime - 30)),
+        );
+        navigator.mediaSession.setActionHandler("seekforward", () => (a.currentTime += 30));
+        navigator.mediaSession.setActionHandler("previoustrack", () => {
+          if (cur > 0) {
+            load(cur - 1, 0);
+            a.play();
+          }
+        });
+        navigator.mediaSession.setActionHandler("nexttrack", () => {
+          if (cur + 1 < PARTS.length) {
+            load(cur + 1, 0);
+            a.play();
+          }
+        });
+      }
+      load(cur, +(localStorage.getItem("sp:t") || 0));
+    </script>
+  </body>
+</html>
