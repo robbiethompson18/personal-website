@@ -107,60 +107,68 @@
           title: "6.1.2.5 Evaluation of sandboxing and monitoring in internal deployments",
         },
       ];
-      const BASE = "/listen/tmp-scaling-policy/";
+      const STARTS = [
+        0.0, 739.6, 1825.5, 2274.0, 2498.4, 2729.1, 3397.2, 4070.7, 4428.0, 4803.9, 4967.6, 5513.2,
+        5732.0, 6074.5, 6308.5, 6752.1, 7001.0, 7318.7, 7429.2, 7833.4, 8274.0, 9110.7, 9677.3,
+        9933.0, 10164.5,
+      ];
+      const TOTAL = 10417;
+      PARTS.forEach((p, i) => (p.start = STARTS[i]));
       const a = document.getElementById("a"),
-        list = document.getElementById("list");
-      let cur = +(localStorage.getItem("sp:part") || 0);
-      const missing = new Set();
+        list = document.getElementById("list"),
+        now = document.getElementById("now");
+      a.src = "/listen/tmp-scaling-policy/full.mp3";
+      const fmt = (t) => {
+        t = Math.floor(t);
+        const h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60),
+          s = t % 60;
+        return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+      };
+      const partAt = (t) => PARTS.findLastIndex((p) => p.start <= t + 0.5);
       PARTS.forEach((p, i) => {
         const li = document.createElement("li");
-        li.textContent = p.title;
+        li.textContent = p.title + " (" + fmt(p.start) + ")";
         li.onclick = () => {
-          load(i, 0);
+          a.currentTime = p.start;
           a.play();
         };
         list.appendChild(li);
       });
-      function mark() {
-        [...list.children].forEach((li, i) => {
-          li.className = (i === cur ? "on" : "") + (missing.has(i) ? " missing" : "");
-        });
-      }
-      function load(i, t) {
-        cur = i;
-        localStorage.setItem("sp:part", i);
-        a.src = BASE + PARTS[i].file;
-        a.dataset.seek = t || 0;
-        document.getElementById("now").textContent =
-          "Part " + (i + 1) + "/" + PARTS.length + ": " + PARTS[i].title;
-        if ("mediaSession" in navigator)
-          navigator.mediaSession.metadata = new MediaMetadata({
-            title: PARTS[i].title,
-            artist: "Alignment Risk Update",
-            album: "Part " + (i + 1) + " of " + PARTS.length,
-          });
-        mark();
+      let shown = -1;
+      function update() {
+        const t = a.currentTime,
+          i = partAt(t);
+        now.textContent =
+          fmt(t) +
+          " / " +
+          fmt(TOTAL) +
+          " (" +
+          Math.round((100 * t) / TOTAL) +
+          "%) \u2014 " +
+          PARTS[i].title;
+        if (i !== shown) {
+          shown = i;
+          [...list.children].forEach((li, j) => (li.className = j === i ? "on" : ""));
+          if ("mediaSession" in navigator)
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: PARTS[i].title,
+              artist: "Alignment Risk Update, Dec 2026",
+            });
+        }
       }
       a.addEventListener("loadedmetadata", () => {
-        const s = +a.dataset.seek;
-        if (s) a.currentTime = s;
-        a.dataset.seek = 0;
+        const saved = +(localStorage.getItem("sp:full:t") || 0);
+        if (saved) a.currentTime = saved;
+        update();
       });
-      a.addEventListener("ended", () => {
-        if (cur + 1 < PARTS.length) {
-          load(cur + 1, 0);
-          a.play();
-        }
+      a.addEventListener("timeupdate", () => {
+        localStorage.setItem("sp:full:t", a.currentTime);
+        update();
       });
-      a.addEventListener("error", () => {
-        missing.add(cur);
-        mark();
-        document.getElementById("now").textContent += " (not rendered yet, reload in a minute)";
-      });
-      a.addEventListener("timeupdate", () => localStorage.setItem("sp:t", a.currentTime));
-      document.getElementById("back").onclick = () =>
-        (a.currentTime = Math.max(0, a.currentTime - 30));
-      document.getElementById("fwd").onclick = () => (a.currentTime += 30);
+      const skip = (d) => (a.currentTime = Math.max(0, Math.min(TOTAL, a.currentTime + d)));
+      document.getElementById("back").onclick = () => skip(-30);
+      document.getElementById("fwd").onclick = () => skip(30);
       const rates = [1, 1.25, 1.5, 1.75, 2],
         rb = document.getElementById("rate");
       rb.onclick = () => {
@@ -170,25 +178,13 @@
         rb.textContent = r.toFixed(2).replace(/0$/, "") + "\u00d7";
       };
       if ("mediaSession" in navigator) {
-        navigator.mediaSession.setActionHandler(
-          "seekbackward",
-          () => (a.currentTime = Math.max(0, a.currentTime - 30)),
-        );
-        navigator.mediaSession.setActionHandler("seekforward", () => (a.currentTime += 30));
-        navigator.mediaSession.setActionHandler("previoustrack", () => {
-          if (cur > 0) {
-            load(cur - 1, 0);
-            a.play();
-          }
-        });
-        navigator.mediaSession.setActionHandler("nexttrack", () => {
-          if (cur + 1 < PARTS.length) {
-            load(cur + 1, 0);
-            a.play();
-          }
-        });
+        const ms = navigator.mediaSession;
+        ms.setActionHandler("play", () => a.play());
+        ms.setActionHandler("pause", () => a.pause());
+        ms.setActionHandler("seekbackward", () => skip(-30));
+        ms.setActionHandler("seekforward", () => skip(30));
+        ms.setActionHandler("seekto", (e) => (a.currentTime = e.seekTime));
       }
-      load(cur, +(localStorage.getItem("sp:t") || 0));
     </script>
   </body>
 </html>
