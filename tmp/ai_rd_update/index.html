@@ -84,16 +84,26 @@
         { title: "3.2.3 Risk assessments for internal training and deployment" },
         { title: "3.2.5 Waiting periods before using new models for capabilities research" },
         { title: "3.2.7 Improving alignment training" },
+        { title: "4 Updates on our Frontier Safety Roadmap goals" },
+        { title: "5 Implications for our recommendations for industry-wide safety" },
+        { title: "6 Appendix" },
+        { title: "6.1.2 How this report fits into our RSP" },
+        { title: "6.2 Details related to AECI methodology" },
+        { title: "6.2.2 Multi-agent AECI trends" },
+        { title: "6.2.3 AECI methodological uncertainty and robustness of estimates" },
+        { title: "6.2.4 AECI benchmark distribution and difficulty" },
+        { title: "6.3 Frontier Safety Roadmap goals" },
       ];
       const STARTS = [
-        0, 326.6, 586.7, 899.6, 1262.7, 1527.8, 1684.8, 2098.1, 2563.8, 2714.6, 2824.2, 2992.2,
+        0.0, 326.6, 586.7, 899.6, 1262.7, 1527.8, 1684.8, 2098.1, 2563.8, 2714.6, 2824.2, 2992.2,
+        3130.5, 3888.3, 4303.7, 4569.5, 4676.1, 5020.6, 5227.0, 5598.3, 5729.9,
       ];
-      const TOTAL = 3131;
+      const TOTAL = 6622;
       PARTS.forEach((p, i) => (p.start = STARTS[i]));
       const a = document.getElementById("a"),
         list = document.getElementById("list"),
         now = document.getElementById("now");
-      a.src = "/listen/tmp-ai-rd-update/partial.mp3";
+      a.src = "/listen/tmp-ai-rd-update/full.mp3";
       const fmt = (t) => {
         t = Math.floor(t);
         const h = Math.floor(t / 3600),
