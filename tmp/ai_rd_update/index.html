@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>AI R&amp;D Risk Update (Dec 2026), read aloud</title>
+    <style>
+      body {
+        background: #111;
+        color: #ddd;
+        font:
+          17px/1.4 -apple-system,
+          system-ui,
+          sans-serif;
+        margin: 0 auto;
+        max-width: 640px;
+        padding: 16px;
+      }
+      a {
+        color: #9cf;
+      }
+      audio {
+        width: 100%;
+        margin: 12px 0;
+      }
+      button {
+        font-size: 16px;
+        padding: 10px 14px;
+        margin: 4px 4px 4px 0;
+        background: #333;
+        color: #eee;
+        border: 1px solid #555;
+        border-radius: 8px;
+      }
+      li {
+        padding: 8px 4px;
+        cursor: pointer;
+        border-bottom: 1px solid #222;
+      }
+      li.on {
+        color: #fc6;
+        font-weight: 600;
+      }
+      li.missing {
+        color: #666;
+      }
+      #now {
+        color: #fc6;
+      }
+      small {
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>AI R&amp;D Risk Update, December 2026</h2>
+    <small
+      >Anthropic, Dec 10 2026.
+      <a
+        href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+        target="_blank"
+        >PDF</a
+      >. Read by Kokoro (local TTS), voice bm_george. Temporary page.</small
+    >
+    <p id="now"></p>
+    <audio id="a" controls preload="metadata"></audio>
+    <div>
+      <button id="back">&minus;30s</button><button id="fwd">+30s</button
+      ><button id="rate">1.0&times;</button>
+    </div>
+    <ol id="list"></ol>
+    <script>
+      const PARTS = [
+        { title: "1 Introduction" },
+        { title: "2 Why we believe we have crossed the “Automated R&D in key domains” threshold" },
+        { title: "2.1 Acceleration in overall AI capability progress" },
+        { title: "2.1.2 Other internal metrics of progress" },
+        { title: "2.2.1 Attribution from researcher self-reports" },
+        { title: "2.2.2 State of fully autonomous R&D progress over time" },
+        { title: "2.3 Overall conclusions" },
+        { title: "3 Risk assessment and mitigations" },
+        { title: "3.2 Current and forthcoming risk mitigations" },
+        { title: "3.2.3 Risk assessments for internal training and deployment" },
+        { title: "3.2.5 Waiting periods before using new models for capabilities research" },
+        { title: "3.2.7 Improving alignment training" },
+      ];
+      const STARTS = [
+        0, 326.6, 586.7, 899.6, 1262.7, 1527.8, 1684.8, 2098.1, 2563.8, 2714.6, 2824.2, 2992.2,
+      ];
+      const TOTAL = 3131;
+      PARTS.forEach((p, i) => (p.start = STARTS[i]));
+      const a = document.getElementById("a"),
+        list = document.getElementById("list"),
+        now = document.getElementById("now");
+      a.src = "/listen/tmp-ai-rd-update/partial.mp3";
+      const fmt = (t) => {
+        t = Math.floor(t);
+        const h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60),
+          s = t % 60;
+        return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+      };
+      const partAt = (t) => PARTS.findLastIndex((p) => p.start <= t + 0.5);
+      PARTS.forEach((p, i) => {
+        const li = document.createElement("li");
+        li.textContent = p.title + " (" + fmt(p.start) + ")";
+        li.onclick = () => {
+          a.currentTime = p.start;
+          a.play();
+        };
+        list.appendChild(li);
+      });
+      let shown = -1;
+      function update() {
+        const t = a.currentTime,
+          i = partAt(t);
+        now.textContent =
+          fmt(t) +
+          " / " +
+          fmt(TOTAL) +
+          " (" +
+          Math.round((100 * t) / TOTAL) +
+          "%) \u2014 " +
+          PARTS[i].title;
+        if (i !== shown) {
+          shown = i;
+          [...list.children].forEach((li, j) => (li.className = j === i ? "on" : ""));
+          if ("mediaSession" in navigator)
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: PARTS[i].title,
+              artist: "AI R&D Risk Update, Dec 2026",
+            });
+        }
+      }
+      a.addEventListener("loadedmetadata", () => {
+        const saved = +(localStorage.getItem("aird:full:t") || 0);
+        if (saved) a.currentTime = saved;
+        update();
+      });
+      a.addEventListener("timeupdate", () => {
+        localStorage.setItem("aird:full:t", a.currentTime);
+        update();
+      });
+      const skip = (d) => (a.currentTime = Math.max(0, Math.min(TOTAL, a.currentTime + d)));
+      document.getElementById("back").onclick = () => skip(-30);
+      document.getElementById("fwd").onclick = () => skip(30);
+      const rates = [1, 1.25, 1.5, 1.75, 2],
+        rb = document.getElementById("rate");
+      rb.onclick = () => {
+        const r = rates[(rates.indexOf(a.playbackRate) + 1) % rates.length] || 1;
+        a.playbackRate = r;
+        a.defaultPlaybackRate = r;
+        rb.textContent = r.toFixed(2).replace(/0$/, "") + "\u00d7";
+      };
+      if ("mediaSession" in navigator) {
+        const ms = navigator.mediaSession;
+        ms.setActionHandler("play", () => a.play());
+        ms.setActionHandler("pause", () => a.pause());
+        ms.setActionHandler("seekbackward", () => skip(-30));
+        ms.setActionHandler("seekforward", () => skip(30));
+        ms.setActionHandler("seekto", (e) => (a.currentTime = e.seekTime));
+      }
+    </script>
+  </body>
+</html>
