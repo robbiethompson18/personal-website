@@ -29,7 +29,14 @@ dir, so they can be re-run alone:
    `--chapter-size` pt (default 16). If the chapters come out wrong, find the heading sizes first
    with PyMuPDF (`page.get_text("dict")`, look at span sizes). Read a few parts in `parts.json`
    before rendering. Fix odd titles by editing `parts.json` directly. Parts under 1500 characters
-   merge into the next.
+   merge into the next. Court filings and other plain documents have headings in body type, so size
+   can't find them. Options for those: `--min-size 11` drops spans smaller than the body (footnotes
+   and their superscript markers), `--drop REGEX` drops page furniture like
+   `^(Case 1:26-cv|Document 4-16|Page \d+ of)`, and `--heading-marker REGEX` makes the block before
+   each match a chapter heading. In Wu's declaration every heading is followed by
+   `^Responsive to Request`; pass `--chapter-size 99` so size never triggers. A heading that wraps
+   onto two lines comes out with its first line as the last paragraph of the previous part, so move
+   it into the title.
 3. **Render.** `uv run listen-pdf/listen_pdf.py render /tmp/<name>/work` in the background
    (`run_in_background`). The first run spends about 30 seconds downloading the model and spaCy's
    `en_core_web_sm`. `phonemizer: words count mismatch` warnings are harmless. It's resumable:
@@ -51,6 +58,12 @@ dir, so they can be re-run alone:
    `~/repos/dotfiles-private/claude-notes/personal-info.md`):
    `osascript -e 'on run argv' -e 'tell application "Messages" to send (item 1 of argv) to buddy (item 2 of argv) of (1st service whose service type = iMessage)' -e 'end run' "<text>" "<handle>"`.
    Passing the text as argv avoids AppleScript quoting.
+
+   **No wrangler login?** Don't wait. Text him the mp3 itself: same osascript, but
+   `send (POSIX file (item 1 of argv))` with the mp3's path. iMessage takes files of this size, and
+   Messages on iOS plays the attachment in the background. Copy the mp3 to `~/Pictures/` first:
+   Messages can't read attachments from `/tmp` (sandbox) and the send fails silently. Upload and
+   push the page later.
 
 Gotchas:
 

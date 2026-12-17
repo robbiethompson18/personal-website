@@ -11,6 +11,7 @@ Steps (each reads the previous step's output from the work dir, so they can be r
 
 Usage (from the repo root; see .claude/skills/listen-pdf/SKILL.md):
   uv run listen-pdf/listen_pdf.py split  WORK PDF [--chapter-size 16] [--stop-at Footnotes]
+                                              [--min-size 11] [--drop RE] [--heading-marker RE]
   uv run listen-pdf/listen_pdf.py render WORK [--voice bm_george] [--speed 1.0]
   uv run listen-pdf/listen_pdf.py page   WORK NAME --title T --source S --pdf-url URL
 """
@@ -27,37 +28,52 @@ PARAGRAPH_GAP_S = 0.4
 MIN_PART_CHARS = 1500  # shorter parts are merged into the next so the chapter list isn't noise
 
 
-def split(work: Path, pdf: Path, chapter_size: float, stop_at: str | None) -> None:
+def split(
+    work: Path,
+    pdf: Path,
+    chapter_size: float,
+    stop_at: str | None,
+    min_size: float,
+    drop: str | None,
+    heading_marker: str | None,
+) -> None:
     import pymupdf
 
-    doc = pymupdf.open(pdf)
-    parts: list[dict] = [{"title": "Start", "paras": []}]
-    for page in doc:
+    # Collect blocks first: --heading-marker needs to look one block ahead.
+    blocks: list[tuple[str, float]] = []
+    for page in pymupdf.open(pdf):
         # sort=True gives top-to-bottom reading order, so a margin label is read just before
         # the paragraph it sits next to.
         for block in page.get_text("dict", sort=True)["blocks"]:
-            lines = block.get("lines", [])
-            text = " ".join("".join(s["text"] for s in l["spans"]).strip() for l in lines).strip()
-            if not text:
+            # Spans under --min-size are footnotes and superscript reference numbers.
+            spans = [s for l in block.get("lines", []) for s in l["spans"] if s["size"] >= min_size]
+            text = re.sub(r"\s+", " ", " ".join(s["text"] for s in spans)).strip()
+            if not text or (drop and re.search(drop, text)):
                 continue
-            size = max(s["size"] for l in lines for s in l["spans"])
-            if size >= chapter_size and len(text) < 120:
-                if stop_at and text.startswith(stop_at):
-                    return _write_parts(work, parts)
-                if parts[-1]["paras"] and parts[-1].get("heading_only") is not True:
-                    parts.append({"title": text, "paras": []})
-                elif len(parts) == 1 and not parts[0]["paras"]:
-                    parts[0]["title"] = text
-                else:
-                    parts[-1]["title"] = text  # consecutive headings: keep the innermost
+            if re.fullmatch(r"\d{1,3}\.?", text):  # page numbers, numbered-paragraph labels
                 continue
-            text = re.sub(r"\[\d+\]", "", text)  # footnote markers
-            text = text.replace("ŭ", "").replace("­", "")  # bullet glyph, soft hyphens
-            text = re.sub(r"(\w)- (\w)", r"\1\2", text)  # words hyphenated across lines
-            text = re.sub(r"\s+", " ", text).strip()
-            if not text or re.fullmatch(r"\d{1,3}", text):  # page numbers
-                continue
-            parts[-1]["paras"].append(text)
+            blocks.append((text, max(s["size"] for s in spans)))
+
+    parts: list[dict] = [{"title": "Start", "paras": []}]
+    for i, (text, size) in enumerate(blocks):
+        next_text = blocks[i + 1][0] if i + 1 < len(blocks) else ""
+        is_heading = len(text) < 120 and (
+            size >= chapter_size or bool(heading_marker and re.match(heading_marker, next_text))
+        )
+        if is_heading:
+            if stop_at and text.startswith(stop_at):
+                break
+            if parts[-1]["paras"]:
+                parts.append({"title": text, "paras": []})
+            else:
+                parts[-1]["title"] = text  # consecutive headings: keep the innermost
+            continue
+        if heading_marker and re.match(heading_marker, text):
+            continue  # e.g. "Responsive to Request 1" under each heading: not worth hearing
+        text = re.sub(r"\[\d+\]", "", text)  # bracketed footnote markers
+        text = text.replace("ŭ", "").replace("\u00ad", "")  # bullet glyph, soft hyphens
+        text = re.sub(r"(\w)- (\w)", r"\1\2", text)  # words hyphenated across lines
+        parts[-1]["paras"].append(text)
     _write_parts(work, parts)
 
 
@@ -144,6 +160,9 @@ if __name__ == "__main__":
     s.add_argument("pdf", type=Path)
     s.add_argument("--chapter-size", type=float, default=16, help="min font size (pt) of a chapter heading")
     s.add_argument("--stop-at", help="heading where narration stops, e.g. Footnotes")
+    s.add_argument("--min-size", type=float, default=0, help="drop spans smaller than this (footnotes)")
+    s.add_argument("--drop", help="regex; drop blocks matching it (page headers, Bates stamps)")
+    s.add_argument("--heading-marker", help="regex; a block followed by a match is a chapter heading")
     r = sub.add_parser("render")
     r.add_argument("work", type=Path)
     r.add_argument("--voice", default="bm_george")
@@ -157,7 +176,7 @@ if __name__ == "__main__":
     p.add_argument("--voice", default="bm_george")
     a = ap.parse_args()
     if a.cmd == "split":
-        split(a.work, a.pdf, a.chapter_size, a.stop_at)
+        split(a.work, a.pdf, a.chapter_size, a.stop_at, a.min_size, a.drop, a.heading_marker)
     elif a.cmd == "render":
         render(a.work, a.voice, a.speed)
     else:
