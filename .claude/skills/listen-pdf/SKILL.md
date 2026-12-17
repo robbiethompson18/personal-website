@@ -1,0 +1,64 @@
+---
+name: listen-pdf
+description:
+  Turn a PDF (a lab risk report, a METR assessment, a paper) into a temporary narrated "listen page"
+  at rwmt.me/tmp/<name>/ so Robbie can listen on his phone, then text him the link. Use when Robbie
+  asks for a "listen page", "listenable version", "read it aloud", "audio version" or "put it on my
+  website so I can listen" for a document that isn't one of his posts.
+---
+
+# Listen pages for PDFs
+
+A listen page is one mp3 of the whole document plus a tappable chapter list, ±30s, speed and
+lock-screen controls, at `https://rwmt.me/tmp/<name>/`. It's `noindex` and linked from nowhere:
+Robbie only reaches it from the link you text him. It's for other people's documents. His own posts
+get the Listen button instead (`npm run listen`, see `CLAUDE.md`).
+
+Narration is local and free: Kokoro-82M on Apple MLX (`mlx-audio`), voice `bm_george` (British
+male). An ~80-page PDF takes about 7 minutes on an M-series Mac and gives about 3 hours of audio.
+Don't use ElevenLabs for these unless Robbie asks: a 50-page report is about 80k characters, roughly
+a quarter of a month's credits in his own voice.
+
+Everything is in `listen-pdf/listen_pdf.py` (uv inline deps, Python 3.12). Steps each read the work
+dir, so they can be re-run alone:
+
+1. **Get the PDF** into a fresh scratch dir: `curl -sSfL -o /tmp/<name>/src/report.pdf <url>`.
+2. **Split.**
+   `uv run listen-pdf/listen_pdf.py split /tmp/<name>/work /tmp/<name>/src/report.pdf --stop-at Footnotes`
+   (prints each part's title and size). A chapter is any short block whose font is at least
+   `--chapter-size` pt (default 16). If the chapters come out wrong, find the heading sizes first
+   with PyMuPDF (`page.get_text("dict")`, look at span sizes). Read a few parts in `parts.json`
+   before rendering. Fix odd titles by editing `parts.json` directly. Parts under 1500 characters
+   merge into the next.
+3. **Render.** `uv run listen-pdf/listen_pdf.py render /tmp/<name>/work` in the background
+   (`run_in_background`). The first run spends about 30 seconds downloading the model and spaCy's
+   `en_core_web_sm`. `phonemizer: words count mismatch` warnings are harmless. It's resumable:
+   finished `parts/NN.wav` files are skipped, so delete one to re-render it. Output: `full.mp3` (48
+   kbps mono, about 22 MB an hour) and `starts.json`.
+4. **Upload** to R2, from the repo root:
+   `npx wrangler r2 object put personal-website-listen/tmp-<name-with-dashes>/full.mp3 --file /tmp/<name>/work/full.mp3 --content-type audio/mpeg --remote`.
+   The Worker serves `/listen/<key>` from that bucket with Range support (`worker/index.js`,
+   `serveNarration`). This needs `wrangler login` on the Mac. If `npx wrangler whoami` says you're
+   not logged in, ask Robbie to run `npx wrangler login` in this repo. Don't look for tokens in env
+   files.
+5. **Page.**
+   `uv run listen-pdf/listen_pdf.py page /tmp/<name>/work <name> --title "…" --source "METR, Nov 5 2026." --pdf-url <url>`
+   writes `tmp/<name>/index.html` from `listen-pdf/template.html`. Then run `./lint.sh`, commit and
+   push to `main` (the deploy takes about 30 seconds).
+6. **Check, then text.**
+   `curl -sI -H "Range: bytes=0-99" https://rwmt.me/listen/tmp-<name-with-dashes>/full.mp3` should
+   return 206 once the upload is in. Text Robbie the page link from his Mac with Messages (handle in
+   `~/repos/dotfiles-private/claude-notes/personal-info.md`):
+   `osascript -e 'on run argv' -e 'tell application "Messages" to send (item 1 of argv) to buddy (item 2 of argv) of (1st service whose service type = iMessage)' -e 'end run' "<text>" "<handle>"`.
+   Passing the text as argv avoids AppleScript quoting.
+
+Gotchas:
+
+- Tables, figure labels and checklists are read out raw and sound garbled. That's accepted. Cut them
+  in `parts.json` only if Robbie asks.
+- Use one merged mp3, not per-chapter files: iOS lock-screen play doesn't resume across `ended`
+  auto-advance. The template sets explicit `mediaSession` handlers for the same reason.
+- Each page saves its resume position under its own localStorage key (`listen:<name>:t`). The two
+  pages made before this skill existed (`tmp/scaling_policy`, `tmp/ai_rd_update`) share a key.
+- If Robbie's phone shows a stale page, text the link again with `?v=2`.
+- mp3s never go in git (`.gitignore` has `/listen/**/*.mp3`). They live only in R2.
