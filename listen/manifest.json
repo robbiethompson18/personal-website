@@ -27,24 +27,24 @@
     "daniel": {
       "hash": "df66a67cf9d2f06e006d31da3c118dbec1c8c7fb761d616bd07292f8598f6225",
       "seconds": 276,
-      "commit": "a603125"
+      "commit": "585b343"
     },
     "robbie": {
       "hash": "c64c1d19bd9d72b44cb3a37aefb45326467d7764922ae97b674afb8f0da3bd23",
       "seconds": 214,
-      "commit": "a603125"
+      "commit": "585b343"
     }
   },
   "ai-regulation-side-effects": {
     "daniel": {
       "hash": "28e40d1353f53deb2e3d3f7bfc40fccc6c2682c8fd940eabfd30d33d6e674631",
       "seconds": 262,
-      "commit": "0fb9912"
+      "commit": "3db3922"
     },
     "robbie": {
       "hash": "6b443bd4c7e8b3c221b35b2ebb649b9946c9f9c9124cad2897655df88d882e64",
       "seconds": 202,
-      "commit": "0fb9912"
+      "commit": "3db3922"
     }
   },
   "anecdotes-on-meditation": {
@@ -197,12 +197,12 @@
     "daniel": {
       "hash": "ec5dbfefbf3d8dd2e9552472805c433a7f5d4284a9d9a1bba11d69f2f1247e3e",
       "seconds": 273,
-      "commit": "98b7023"
+      "commit": "c18f333"
     },
     "robbie": {
       "hash": "72a106033ad2ca7ec73a115fae420a515ec90b0c72c0fdfd5c9a098927848ecc",
       "seconds": 219,
-      "commit": "98b7023"
+      "commit": "c18f333"
     }
   },
   "enunciation": {
@@ -432,24 +432,24 @@
     "robbie": {
       "hash": "e8565e17b7385d50d87289aed805e9259eb1fc2222ad50d907f3238d7985e20f",
       "seconds": 236,
-      "commit": "0fb9912"
+      "commit": "3db3922"
     },
     "daniel": {
       "hash": "bf7cad7be908e5d642418a75741f2e5266922c9a009b54e329b7239b400543a4",
       "seconds": 311,
-      "commit": "0fb9912"
+      "commit": "3db3922"
     }
   },
   "pacing-is-hard": {
     "daniel": {
       "hash": "e227154cca24e4f8ac8a56f7fccfc6ea471826def2bff8d5498eed93d7916e27",
       "seconds": 271,
-      "commit": "3e83d46"
+      "commit": "1adc59b"
     },
     "robbie": {
       "hash": "9abdccf5e7645857388f3f1c8e969dbe659509a64ce720627c0b34de658b4d46",
       "seconds": 209,
-      "commit": "3e83d46"
+      "commit": "1adc59b"
     }
   },
   "plastic-straws": {
@@ -516,12 +516,12 @@
     "daniel": {
       "hash": "22f015e694c6d75fb98c4b273cacee1d54f489919275839c15bb151e13725a3d",
       "seconds": 242,
-      "commit": "10fcd9e"
+      "commit": "5fcf041"
     },
     "robbie": {
       "hash": "3d3e8c66026bcf1d9d9748790a73fbfe687fdfcd3098815b5aebd98b664f8dac",
       "seconds": 194,
-      "commit": "10fcd9e"
+      "commit": "5fcf041"
     }
   },
   "the-medical-advice-i-feel-comfortable": {
