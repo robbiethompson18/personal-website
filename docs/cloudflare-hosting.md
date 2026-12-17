@@ -111,9 +111,13 @@ first.
   Safari won't play a `<video>` or `<audio>` without a 206, which is why `.mp4` and `.mp3` go
   through the Worker. Any other file type that needs ranges (large downloads) needs adding to
   `run_worker_first`.
-- **Post narrations are in R2, not the repo.** The bucket `personal-website-listen` (created
-  2026-12-08, binding `LISTEN`) holds one mp3 per narrated post; `listen.js` uploads them and the
-  Worker serves them at `/listen/<slug>.mp3`. R2's free tier covers 10 GB stored and egress is free.
+- **Narrations are in R2, not the repo.** The bucket `personal-website-listen` (created 2026-12-08,
+  binding `LISTEN`) holds post narrations at `<voice>/<slug>.mp3` (uploaded by `listen.js`, listed
+  in `listen/manifest.json`) and listen pages' audio at `tmp-<name>/full.mp3` (uploaded by
+  `listen-pdf/listen_pdf.py`, listed in `audio/pages.json`). The Worker serves any key at
+  `/listen/<key>`, cached as immutable for a year, so a changed file needs a new key or a `?v=` on
+  the URL. R2's free tier covers 10 GB stored and egress is free. Nothing else belongs in the
+  bucket; the `listen-pdf` skill says how to list it.
 - **Attaching a custom domain** fails with error 100117 while other DNS records exist for that
   hostname, and the API's `override_existing_dns_record` flag didn't help. The existing records have
   to be deleted first, then the domain attached.

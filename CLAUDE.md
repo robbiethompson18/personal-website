@@ -169,9 +169,11 @@ Robbie's personal ElevenLabs account, Creator plan since Dec 10, 2026: 121,000 c
 pay-as-you-go past that). Voices and models are constants at the top of `listen.js`. After
 generating, run `npm run build` and commit the manifest.
 
-**Listen pages for other people's PDFs** (a lab report Robbie wants on his phone) are a different,
-free pipeline: local Kokoro narration, a `noindex` page at `/tmp/<name>/`, link texted to Robbie.
-All of it is in the `/listen-pdf` skill.
+**Listen pages for other people's documents** (a lab report, a court filing, an agent-written digest
+Robbie wants on his phone) are a different pipeline: OpenAI narration, a `noindex` page at
+`/tmp/<name>/` listed at `/audio/` (built from `audio/pages.json`), the mp3 in R2 at
+`tmp-<name>/full.mp3` and never in git, link texted to Robbie. All of it is in the `/listen-pdf`
+skill.
 
 **Narrate every post you publish.** When a post goes live (first push with `draft: false`), start
 `npm run listen -- <slug>` in the background after the push, then `npm run build` and commit and

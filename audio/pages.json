@@ -1,0 +1,66 @@
+[
+  {
+    "name": "scaling_policy",
+    "title": "Alignment Risk Update, December 2026",
+    "source": "Anthropic, Dec 10 2026.",
+    "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+    "voice": "Kokoro (local TTS), voice bm_george",
+    "seconds": 10417,
+    "added": "2026-12-14"
+  },
+  {
+    "name": "ai_rd_update",
+    "title": "AI R&D Risk Update, December 2026",
+    "source": "Anthropic, Dec 10 2026.",
+    "url": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf",
+    "voice": "Kokoro (local TTS), voice bm_george",
+    "seconds": 6622,
+    "added": "2026-12-14"
+  },
+  {
+    "name": "metr_ai_rd",
+    "title": "METR: AI R&D Acceleration at Anthropic, October 2026",
+    "source": "METR, Nov 5 2026.",
+    "url": "https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf",
+    "voice": "Kokoro (local TTS), voice bm_george",
+    "seconds": 5761,
+    "added": "2026-12-16",
+    "note": "does not play: its audio was never uploaded"
+  },
+  {
+    "name": "wu_declaration",
+    "title": "Declaration of Jeffrey Wu (Kentucky AG CID, Dec 2026)",
+    "source": "Exhibit 16, Doc 4-16, case 1:26-cv-00944 (D.R.I.), filed Dec 16 2026.",
+    "url": "https://drive.google.com/file/d/1HkdC5cgxtGtza5qKjw5lLr796LTGMNni/view",
+    "voice": "Kokoro (local TTS), voice bm_george",
+    "seconds": 2692,
+    "added": "2026-12-16"
+  },
+  {
+    "name": "metr_ai_rd_qwen",
+    "title": "METR: AI R&D Acceleration at Anthropic, October 2026",
+    "source": "METR, Nov 5 2026.",
+    "url": "https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf",
+    "voice": "Qwen3-TTS (local), cloned narrator voice",
+    "seconds": 5843,
+    "added": "2026-12-16"
+  },
+  {
+    "name": "metr_ai_rd_web",
+    "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
+    "source": "METR (Tom Cunningham, Nate Rush, Parker Whitfill, Hjalmar Wijk), Nov 5 2026. Full report, with tables and figures described in prose.",
+    "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+    "voice": "Kokoro (local TTS), voice bm_george",
+    "seconds": 5941,
+    "added": "2026-12-17"
+  },
+  {
+    "name": "ri_lawsuit_highlights",
+    "title": "Rhode Island v. OpenAI: highlights from the sworn declarations",
+    "source": "A digest of the 16 declarations filed with the states' complaint in case 1:26-cv-00944 (D.R.I.), Dec 16 2026. Commentary by Claude.",
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.1.0.pdf",
+    "voice": "OpenAI gpt-4o-mini-tts, voice cedar",
+    "seconds": 3209,
+    "added": "2026-12-17"
+  }
+]
