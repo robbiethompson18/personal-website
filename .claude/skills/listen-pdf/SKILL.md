@@ -77,3 +77,22 @@ Gotchas:
   pages made before this skill existed (`tmp/scaling_policy`, `tmp/ai_rd_update`) share a key.
 - If Robbie's phone shows a stale page, text the link again with `?v=2`.
 - mp3s never go in git (`.gitignore` has `/listen/**/*.mp3`). They live only in R2.
+
+## Voices and hosting (Dec 16, 2026)
+
+- **Voice.** Robbie judged the Kokoro narration poor. Default to `--engine qwen`: Qwen3-TTS on MLX,
+  cloning one reference clip (`--ref-audio` wav + `--ref-text`, its exact transcript) for every
+  paragraph so the voice doesn't drift. The reference used for METR was made once with Qwen's
+  VoiceDesign model ("a calm, clear middle-aged British male narrator…"); keep a copy of it beside
+  the work dir. It runs about 1.6x real time on this Mac, so a 97-minute report took about 2.5
+  hours. Run it with the maximum background timeout and re-run after a kill: it resumes. ElevenLabs
+  (`--engine elevenlabs`, voice `daniel` or `robbie`) is better still, but needs
+  `ELEVENLABS_API_KEY`, which is only in `.env` on Robbie's other Mac. Voxtral was about 3x slower
+  than real time.
+- **Hosting without R2.** If wrangler isn't logged in, Robbie OK'd committing the mp3 next to the
+  page: render with `--kbps 32` so it stays under Cloudflare's 25 MiB asset limit (about 100
+  minutes), copy it to `tmp/<name>/full.mp3`, and pass `--audio-url /tmp/<name>/full.mp3` to `page`.
+  Push with `git -c http.postBuffer=524288000 push`, because the default buffer drops the connection
+  on a 20 MB object.
+- **Never overwrite an existing page.** A redo goes at a new `tmp/<name>/` (e.g. `metr_ai_rd_qwen`
+  next to `metr_ai_rd_web`).
