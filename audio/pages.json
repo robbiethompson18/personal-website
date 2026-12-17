@@ -18,16 +18,6 @@
     "added": "2026-12-14"
   },
   {
-    "name": "metr_ai_rd",
-    "title": "METR: AI R&D Acceleration at Anthropic, October 2026",
-    "source": "METR, Nov 5 2026.",
-    "url": "https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf",
-    "voice": "Kokoro (local TTS), voice bm_george",
-    "seconds": 5761,
-    "added": "2026-12-16",
-    "note": "does not play: its audio was never uploaded"
-  },
-  {
     "name": "wu_declaration",
     "title": "Declaration of Jeffrey Wu (Kentucky AG CID, Dec 2026)",
     "source": "Exhibit 16, Doc 4-16, case 1:26-cv-00944 (D.R.I.), filed Dec 16 2026.",
@@ -35,24 +25,6 @@
     "voice": "Kokoro (local TTS), voice bm_george",
     "seconds": 2692,
     "added": "2026-12-16"
-  },
-  {
-    "name": "metr_ai_rd_qwen",
-    "title": "METR: AI R&D Acceleration at Anthropic, October 2026",
-    "source": "METR, Nov 5 2026.",
-    "url": "https://metr.org/anthropic-ai-rd-acceleration-assessment-oct-2026.pdf",
-    "voice": "Qwen3-TTS (local), cloned narrator voice",
-    "seconds": 5843,
-    "added": "2026-12-16"
-  },
-  {
-    "name": "metr_ai_rd_web",
-    "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
-    "source": "METR (Tom Cunningham, Nate Rush, Parker Whitfill, Hjalmar Wijk), Nov 5 2026. Full report, with tables and figures described in prose.",
-    "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
-    "voice": "Kokoro (local TTS), voice bm_george",
-    "seconds": 5941,
-    "added": "2026-12-17"
   },
   {
     "name": "ri_lawsuit_highlights",
