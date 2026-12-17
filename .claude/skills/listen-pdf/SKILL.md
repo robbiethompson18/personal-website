@@ -61,9 +61,11 @@ dir, so they can be re-run alone:
 
    **No wrangler login?** Don't wait. Text him the mp3 itself: same osascript, but
    `send (POSIX file (item 1 of argv))` with the mp3's path. iMessage takes files of this size, and
-   Messages on iOS plays the attachment in the background. Copy the mp3 to `~/Pictures/` first:
-   Messages can't read attachments from `/tmp` (sandbox) and the send fails silently. Upload and
-   push the page later.
+   Messages on iOS plays the attachment in the background. Copy the mp3 to
+   `~/Pictures/claude-listen/` first and send from there (that worked on Dec 16; sending straight
+   from `/tmp` wasn't tried, and Messages is sandboxed). To confirm, the newest `is_from_me` row in
+   `~/Library/Messages/chat.db` should have `is_delivered=1` and `error=0`. Upload and push the page
+   later.
 
 Gotchas:
 
