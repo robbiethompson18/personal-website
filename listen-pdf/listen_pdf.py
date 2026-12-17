@@ -6,13 +6,13 @@
 
 Steps (each reads the previous step's output from the work dir, so they can be re-run alone):
   split   PDF -> parts.json: one part per heading, page numbers / bullet glyphs / [n] markers dropped
-  render  parts.json -> parts/NN.wav (Kokoro on MLX), then full.mp3 + starts.json
+  render  parts.json -> parts/NN.wav (Kokoro or Qwen3-TTS on MLX, or ElevenLabs), then full.mp3 + starts.json
   page    starts.json -> tmp/<name>/index.html from listen-pdf/template.html
 
 Usage (from the repo root; see .claude/skills/listen-pdf/SKILL.md):
   uv run listen-pdf/listen_pdf.py split  WORK PDF [--chapter-size 16] [--stop-at Footnotes]
                                               [--min-size 11] [--drop RE] [--heading-marker RE]
-  uv run listen-pdf/listen_pdf.py render WORK [--voice bm_george] [--speed 1.0]
+  uv run listen-pdf/listen_pdf.py render WORK [--engine kokoro|qwen|elevenlabs] [--voice V] [--kbps 48]
   uv run listen-pdf/listen_pdf.py page   WORK NAME --title T --source S --pdf-url URL
 """
 
@@ -114,6 +114,24 @@ def _kokoro_part(model, paras: list[str], voice: str, speed: float):
     return np.concatenate(chunks)
 
 
+QWEN_BASE = "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16"
+
+
+def _qwen_part(model, paras: list[str], ref_audio: str, ref_text: str):
+    """Qwen3-TTS, cloning one reference clip for every paragraph. Voice *design* would re-invent
+    the voice on each call and drift across a long document, so design a clip once, then clone it."""
+    import numpy as np
+
+    gap = np.zeros(int(SAMPLE_RATE * PARAGRAPH_GAP_S), dtype=np.float32)
+    chunks = []
+    for para in paras:
+        for r in model.generate(text=para, ref_audio=ref_audio, ref_text=ref_text):
+            assert r.sample_rate == SAMPLE_RATE, r.sample_rate
+            chunks.append(np.asarray(r.audio, dtype=np.float32).reshape(-1))
+        chunks.append(gap)
+    return np.concatenate(chunks)
+
+
 def _elevenlabs_part(paras: list[str], voice: str, tmp: Path) -> Path:
     """Render one part as mp3 requests of ~4k chars, passing neighbouring text so prosody carries
     across request boundaries, then decode the joined mp3s to the part's wav."""
@@ -153,7 +171,9 @@ def _elevenlabs_part(paras: list[str], voice: str, tmp: Path) -> Path:
     return tmp
 
 
-def render(work: Path, engine: str, voice: str, speed: float, kbps: int) -> None:
+def render(
+    work: Path, engine: str, voice: str, speed: float, kbps: int, ref_audio: str | None, ref_text: str | None
+) -> None:
     import soundfile as sf
 
     parts = json.loads((work / "parts.json").read_text())
@@ -164,12 +184,18 @@ def render(work: Path, engine: str, voice: str, speed: float, kbps: int) -> None
         from mlx_audio.tts.utils import load_model
 
         model = load_model("prince-canuma/Kokoro-82M")
+    elif engine == "qwen":
+        from mlx_audio.tts.utils import load_model
+
+        model = load_model(QWEN_BASE)
     for i, part in enumerate(parts):
         wav = out / f"{i:02d}.wav"
         if wav.exists():  # resumable: delete a wav to re-render that part
             continue
         if engine == "kokoro":
             sf.write(wav, _kokoro_part(model, part["paras"], voice, speed), SAMPLE_RATE)
+        elif engine == "qwen":
+            sf.write(wav, _qwen_part(model, part["paras"], ref_audio, ref_text), SAMPLE_RATE)
         else:
             # Render to a temp name so a failed request never leaves a wav that looks finished.
             _elevenlabs_part(part["paras"], voice, out / f"{i:02d}.partial.wav").rename(wav)
@@ -226,9 +252,11 @@ if __name__ == "__main__":
     s.add_argument("--heading-marker", help="regex; a block followed by a match is a chapter heading")
     r = sub.add_parser("render")
     r.add_argument("work", type=Path)
-    r.add_argument("--engine", choices=["kokoro", "elevenlabs"], default="kokoro")
+    r.add_argument("--engine", choices=["kokoro", "qwen", "elevenlabs"], default="kokoro")
     r.add_argument("--voice", help="kokoro: bm_george (default); elevenlabs: daniel (default) or robbie")
     r.add_argument("--speed", type=float, default=1.0, help="kokoro only")
+    r.add_argument("--ref-audio", help="qwen: wav whose voice to clone for every paragraph")
+    r.add_argument("--ref-text", help="qwen: exact transcript of --ref-audio")
     r.add_argument("--kbps", type=int, default=48, help="full.mp3 bitrate; 32 keeps ~100 min under 25 MiB")
     p = sub.add_parser("page")
     p.add_argument("work", type=Path)
@@ -242,6 +270,6 @@ if __name__ == "__main__":
     if a.cmd == "split":
         split(a.work, a.pdf, a.chapter_size, a.stop_at, a.min_size, a.drop, a.heading_marker)
     elif a.cmd == "render":
-        render(a.work, a.engine, a.voice or ('bm_george' if a.engine == 'kokoro' else 'daniel'), a.speed, a.kbps)
+        render(a.work, a.engine, a.voice or ('bm_george' if a.engine == 'kokoro' else 'daniel'), a.speed, a.kbps, a.ref_audio, a.ref_text)
     else:
         page(a.work, a.name, a.title, a.source, a.pdf_url, a.voice, a.audio_url)
