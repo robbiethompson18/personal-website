@@ -11,18 +11,18 @@ Steps (each reads the previous step's output from the work dir, so they can be r
           then full.mp3 + starts.json
   check   transcribe the rendered audio back and compare it with the text (OpenAI)
   upload  full.mp3 -> the R2 bucket, at tmp-<name>/full.mp3
-  page    starts.json -> tmp/<name>/index.html from listen-pdf/template.html, and an entry in
+  page    starts.json -> tmp/<name>/index.html from listen-page/template.html, and an entry in
           audio/pages.json, from which audio/index.html (rwmt.me/audio/) is rebuilt
   index   rebuild audio/index.html from audio/pages.json
 
-Usage (from the repo root; see .claude/skills/listen-pdf/SKILL.md):
-  uv run listen-pdf/listen_pdf.py split  WORK PDF [--chapter-size 16] [--stop-at Footnotes]
+Usage (from the repo root; see .claude/skills/listen-page/SKILL.md):
+  uv run listen-page/listen_page.py split  WORK PDF [--chapter-size 16] [--stop-at Footnotes]
                                               [--min-size 11] [--drop RE] [--heading-marker RE]
-  uv run listen-pdf/listen_pdf.py text   WORK FILE [--level 2]
-  uv run listen-pdf/listen_pdf.py render WORK [--engine openai|elevenlabs|kokoro|qwen] [--voice V] [--kbps 64]
-  uv run listen-pdf/listen_pdf.py check  WORK
-  uv run listen-pdf/listen_pdf.py upload WORK NAME
-  uv run listen-pdf/listen_pdf.py page   WORK NAME --title T --source S --source-url URL
+  uv run listen-page/listen_page.py text   WORK FILE [--level 2]
+  uv run listen-page/listen_page.py render WORK [--engine openai|elevenlabs|kokoro|qwen] [--voice V] [--kbps 64]
+  uv run listen-page/listen_page.py check  WORK
+  uv run listen-page/listen_page.py upload WORK NAME
+  uv run listen-page/listen_page.py page   WORK NAME --title T --source S --source-url URL
 """
 
 import argparse
@@ -466,7 +466,7 @@ INDEX_HTML = """<!doctype html>
   </head>
   <body>
     <h2>Things read aloud</h2>
-    <small>Other people's documents, narrated by a machine so I can listen on a walk. Newest first. Made by listen-pdf.</small>
+    <small>Other people's documents, narrated by a machine so I can listen on a walk. Newest first. Made by listen-page.</small>
     <ul>
 ROWS
     </ul>

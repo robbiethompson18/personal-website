@@ -172,7 +172,7 @@ generating, run `npm run build` and commit the manifest.
 **Listen pages for other people's documents** (a lab report, a court filing, an agent-written digest
 Robbie wants on his phone) are a different pipeline: OpenAI narration, a `noindex` page at
 `/tmp/<name>/` listed at `/audio/` (built from `audio/pages.json`), the mp3 in R2 at
-`tmp-<name>/full.mp3` and never in git, link texted to Robbie. All of it is in the `/listen-pdf`
+`tmp-<name>/full.mp3` and never in git, link texted to Robbie. All of it is in the `/listen-page`
 skill.
 
 **Narrate every post you publish.** When a post goes live (first push with `draft: false`), start

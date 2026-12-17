@@ -16,5 +16,5 @@ export/
 # Post narrations: made by listen.js and served from R2 (only listen/manifest.json is committed)
 /listen/**/*.mp3
 
-# Listen pages: the audio is in R2 (tmp-<name>/full.mp3), never in git. See the listen-pdf skill.
+# Listen pages: the audio is in R2 (tmp-<name>/full.mp3), never in git. See the listen-page skill.
 /tmp/**/*.mp3
