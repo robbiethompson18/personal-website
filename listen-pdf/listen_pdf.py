@@ -18,6 +18,7 @@ Usage (from the repo root; see .claude/skills/listen-pdf/SKILL.md):
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from html import escape as html_escape
@@ -92,34 +93,94 @@ def _write_parts(work: Path, parts: list[dict]) -> None:
         print(f"{i:02d} {sum(map(len, p['paras'])):6d} chars  {p['title']}")
 
 
-def render(work: Path, voice: str, speed: float) -> None:
+# ElevenLabs voices: the same ids and models as listen.js. daniel (turbo) costs 0.2 credits a
+# character, robbie (v4) 0.4.
+ELEVENLABS_VOICES = {
+    "daniel": ("onwK4e9ZLuTAKqWW03F9", "eleven_v4_turbo"),
+    "robbie": ("EfrFA7RSfuJqf8o5iHd7", "eleven_v4"),
+}
+ELEVENLABS_CHUNK_CHARS = 4000  # well under the per-request limit; paragraphs are never split
+
+
+def _kokoro_part(model, paras: list[str], voice: str, speed: float):
     import numpy as np
+
+    gap = np.zeros(int(SAMPLE_RATE * PARAGRAPH_GAP_S), dtype=np.float32)
+    chunks = []
+    for para in paras:
+        for r in model.generate(text=para, voice=voice, speed=speed, lang_code=voice[0]):
+            chunks.append(np.asarray(r.audio, dtype=np.float32))
+        chunks.append(gap)
+    return np.concatenate(chunks)
+
+
+def _elevenlabs_part(paras: list[str], voice: str, tmp: Path) -> Path:
+    """Render one part as mp3 requests of ~4k chars, passing neighbouring text so prosody carries
+    across request boundaries, then decode the joined mp3s to the part's wav."""
+    import urllib.request
+
+    voice_id, model = ELEVENLABS_VOICES[voice]
+    groups: list[str] = []
+    for para in paras:
+        if groups and len(groups[-1]) + len(para) < ELEVENLABS_CHUNK_CHARS:
+            groups[-1] += "\n\n" + para
+        else:
+            groups.append(para)
+    mp3s = []
+    for j, text in enumerate(groups):
+        body = {"text": text, "model_id": model}
+        if j:
+            body["previous_text"] = groups[j - 1][-1000:]
+        if j + 1 < len(groups):
+            body["next_text"] = groups[j + 1][:1000]
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_64",
+            data=json.dumps(body).encode(),
+            headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "content-type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=300) as res:
+            mp3 = tmp.with_suffix(f".{j:02d}.mp3")
+            mp3.write_bytes(res.read())
+            print(f"  {mp3.name}: {len(text)} chars, {res.headers.get('character-cost')} credits", flush=True)
+        mp3s.append(mp3)
+    listing = tmp.with_suffix(".txt")
+    listing.write_text("".join(f"file '{m.name}'\n" for m in mp3s))
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listing.name,
+         "-ar", str(SAMPLE_RATE), "-ac", "1", tmp.name],
+        cwd=tmp.parent, check=True,
+    )  # fmt: skip
+    return tmp
+
+
+def render(work: Path, engine: str, voice: str, speed: float, kbps: int) -> None:
     import soundfile as sf
-    from mlx_audio.tts.utils import load_model
 
     parts = json.loads((work / "parts.json").read_text())
     out = work / "parts"
     out.mkdir(exist_ok=True)
-    model = load_model("prince-canuma/Kokoro-82M")
-    gap = np.zeros(int(SAMPLE_RATE * PARAGRAPH_GAP_S), dtype=np.float32)
+    model = None
+    if engine == "kokoro":
+        from mlx_audio.tts.utils import load_model
+
+        model = load_model("prince-canuma/Kokoro-82M")
     for i, part in enumerate(parts):
         wav = out / f"{i:02d}.wav"
         if wav.exists():  # resumable: delete a wav to re-render that part
             continue
-        chunks = []
-        for para in part["paras"]:
-            for r in model.generate(text=para, voice=voice, speed=speed, lang_code=voice[0]):
-                chunks.append(np.asarray(r.audio, dtype=np.float32))
-            chunks.append(gap)
-        sf.write(wav, np.concatenate(chunks), SAMPLE_RATE)
+        if engine == "kokoro":
+            sf.write(wav, _kokoro_part(model, part["paras"], voice, speed), SAMPLE_RATE)
+        else:
+            # Render to a temp name so a failed request never leaves a wav that looks finished.
+            _elevenlabs_part(part["paras"], voice, out / f"{i:02d}.partial.wav").rename(wav)
         print(f"rendered {wav.name} {part['title']}", flush=True)
 
     # Concatenate the WAVs (not mp3s) so chapter starts are exact sums of durations.
-    wavs = sorted(out.glob("*.wav"))
+    wavs = sorted(out.glob("[0-9][0-9].wav"))
     (out / "list.txt").write_text("".join(f"file '{w.name}'\n" for w in wavs))
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt",
-         "-ac", "1", "-b:a", "48k", "../full.mp3"],
+         "-ac", "1", "-b:a", f"{kbps}k", "../full.mp3"],
         cwd=out, check=True,
     )  # fmt: skip
     starts, t = [], 0.0
@@ -131,7 +192,7 @@ def render(work: Path, voice: str, speed: float) -> None:
     print(f"full.mp3: {t / 60:.1f} min, {(work / 'full.mp3').stat().st_size / 1e6:.1f} MB")
 
 
-def page(work: Path, name: str, title: str, source: str, pdf_url: str, voice: str) -> None:
+def page(work: Path, name: str, title: str, source: str, pdf_url: str, voice: str, audio_url: str | None) -> None:
     meta = json.loads((work / "starts.json").read_text())
     html = (Path(__file__).parent / "template.html").read_text()
     for key, value in {
@@ -140,7 +201,7 @@ def page(work: Path, name: str, title: str, source: str, pdf_url: str, voice: st
         "SOURCE": html_escape(source),
         "PDF_URL": pdf_url,
         "VOICE": voice,
-        "AUDIO_URL": f"/listen/tmp-{name.replace('_', '-')}/full.mp3",
+        "AUDIO_URL": audio_url or f"/listen/tmp-{name.replace('_', '-')}/full.mp3",
         "STORAGE_KEY": f"listen:{name}:t",
         "PARTS_JSON": json.dumps([{"title": t, "start": s} for t, s in zip(meta["titles"], meta["starts"])], ensure_ascii=False),
         "TOTAL": str(meta["total"]),
@@ -165,19 +226,22 @@ if __name__ == "__main__":
     s.add_argument("--heading-marker", help="regex; a block followed by a match is a chapter heading")
     r = sub.add_parser("render")
     r.add_argument("work", type=Path)
-    r.add_argument("--voice", default="bm_george")
-    r.add_argument("--speed", type=float, default=1.0)
+    r.add_argument("--engine", choices=["kokoro", "elevenlabs"], default="kokoro")
+    r.add_argument("--voice", help="kokoro: bm_george (default); elevenlabs: daniel (default) or robbie")
+    r.add_argument("--speed", type=float, default=1.0, help="kokoro only")
+    r.add_argument("--kbps", type=int, default=48, help="full.mp3 bitrate; 32 keeps ~100 min under 25 MiB")
     p = sub.add_parser("page")
     p.add_argument("work", type=Path)
     p.add_argument("name", help="tmp/<name>/ page dir; R2 key is tmp-<name with - for _>/full.mp3")
     p.add_argument("--title", required=True)
     p.add_argument("--source", required=True, help="e.g. 'METR, Nov 5 2026.'")
     p.add_argument("--pdf-url", required=True)
-    p.add_argument("--voice", default="bm_george")
+    p.add_argument("--voice", default="Kokoro (local TTS), voice bm_george", help="credit line: Read by <this>.")
+    p.add_argument("--audio-url", help="default /listen/tmp-<name>/full.mp3 (R2); /tmp/<name>/full.mp3 if committed")
     a = ap.parse_args()
     if a.cmd == "split":
         split(a.work, a.pdf, a.chapter_size, a.stop_at, a.min_size, a.drop, a.heading_marker)
     elif a.cmd == "render":
-        render(a.work, a.voice, a.speed)
+        render(a.work, a.engine, a.voice or ('bm_george' if a.engine == 'kokoro' else 'daniel'), a.speed, a.kbps)
     else:
-        page(a.work, a.name, a.title, a.source, a.pdf_url, a.voice)
+        page(a.work, a.name, a.title, a.source, a.pdf_url, a.voice, a.audio_url)
