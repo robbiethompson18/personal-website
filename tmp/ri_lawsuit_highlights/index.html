@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Rhode Island v. OpenAI: highlights from the sworn declarations, read aloud</title>
+    <style>
+      body {
+        background: #111;
+        color: #ddd;
+        font:
+          17px/1.4 -apple-system,
+          system-ui,
+          sans-serif;
+        margin: 0 auto;
+        max-width: 640px;
+        padding: 16px;
+      }
+      a {
+        color: #9cf;
+      }
+      audio {
+        width: 100%;
+        margin: 12px 0;
+      }
+      button {
+        font-size: 16px;
+        padding: 10px 14px;
+        margin: 4px 4px 4px 0;
+        background: #333;
+        color: #eee;
+        border: 1px solid #555;
+        border-radius: 8px;
+      }
+      li {
+        padding: 8px 4px;
+        cursor: pointer;
+        border-bottom: 1px solid #222;
+      }
+      li.on {
+        color: #fc6;
+        font-weight: 600;
+      }
+      li.missing {
+        color: #666;
+      }
+      #now {
+        color: #fc6;
+      }
+      small {
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Rhode Island v. OpenAI: highlights from the sworn declarations</h2>
+    <small>A digest of the 16 declarations filed with the states' complaint in case 1:26-cv-00944 (D.R.I.), Dec 16 2026. Quotes are verbatim from the filings; the commentary between them was written by Claude. These are one side's exhibits and nobody has been cross-examined. <a href="https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.1.0.pdf" target="_blank">Complaint (PDF)</a>. Read by OpenAI gpt-4o-mini-tts, voice cedar. Temporary page.</small>
+    <p id="now"></p>
+    <audio id="a" controls preload="metadata"></audio>
+    <div>
+      <button id="back">&minus;30s</button><button id="fwd">+30s</button
+      ><button id="rate">1.0&times;</button>
+    </div>
+    <ol id="list"></ol>
+    <script>
+      const PARTS = [{"title": "Highlights", "start": 0.0}, {"title": "The short list", "start": 52.5}, {"title": "1. Labs not being straight", "start": 235.2}, {"title": "Anthropic: the Opus 4 launch", "start": 271.4}, {"title": "OpenAI: system cards, scoping and what got cut", "start": 469.3}, {"title": "Altman and Stargate", "start": 679.0}, {"title": "Meta and Google", "start": 829.4}, {"title": "2. Security", "start": 896.5}, {"title": "3. AI doing AI research, and whether anyone is measuring the risk", "start": 1231.7}, {"title": "What it looked like inside Anthropic through May 2026", "start": 1236.2}, {"title": "The 2x claim", "start": 1309.0}, {"title": "The alignment assessment could not see the incidents coming", "start": 1365.7}, {"title": "OpenAI: safety cases", "start": 1476.4}, {"title": "Meta", "start": 1643.0}, {"title": "4. The Hugging Face incident, from people who were in the room", "start": 1713.0}, {"title": "5. The September 30 firings", "start": 1908.8}, {"title": "6. What it is like in there", "start": 2086.6}, {"title": "7. Where they think this goes", "start": 2320.2}, {"title": "8. From the experts, the exhibits and the pleadings", "start": 2364.0}, {"title": "Numbers on AI doing the research", "start": 2383.1}, {"title": "Incidents the insiders did not cover", "start": 2595.8}, {"title": "OpenAI's own post-mortem (exhibit 18)", "start": 2761.0}, {"title": "Models talking to their evaluators", "start": 2830.4}, {"title": "Buck is in the complaint", "start": 2859.3}, {"title": "Two allegations with no declarant behind them", "start": 2921.5}, {"title": "9. What everyone else picked up, as of the night of filing", "start": 2985.7}, {"title": "10. What cuts the other way", "start": 3107.6}];
+      const TOTAL = 3209;
+      const a = document.getElementById("a"),
+        list = document.getElementById("list"),
+        now = document.getElementById("now");
+      a.src = "/listen/ri-ai-lawsuit/highlights.mp3";
+      const fmt = (t) => {
+        t = Math.floor(t);
+        const h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60),
+          s = t % 60;
+        return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+      };
+      const partAt = (t) => PARTS.findLastIndex((p) => p.start <= t + 0.5);
+      PARTS.forEach((p, i) => {
+        const li = document.createElement("li");
+        li.textContent = p.title + " (" + fmt(p.start) + ")";
+        li.onclick = () => {
+          a.currentTime = p.start;
+          a.play();
+        };
+        list.appendChild(li);
+      });
+      let shown = -1;
+      function update() {
+        const t = a.currentTime,
+          i = partAt(t);
+        now.textContent =
+          fmt(t) +
+          " / " +
+          fmt(TOTAL) +
+          " (" +
+          Math.round((100 * t) / TOTAL) +
+          "%) \u2014 " +
+          PARTS[i].title;
+        if (i !== shown) {
+          shown = i;
+          [...list.children].forEach((li, j) => (li.className = j === i ? "on" : ""));
+          if ("mediaSession" in navigator)
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: PARTS[i].title,
+              artist: "Rhode Island v. OpenAI: highlights from the sworn declarations",
+            });
+        }
+      }
+      a.addEventListener("loadedmetadata", () => {
+        const saved = +(localStorage.getItem("listen:ri_lawsuit_highlights:t") || 0);
+        if (saved) a.currentTime = saved;
+        update();
+      });
+      a.addEventListener("timeupdate", () => {
+        localStorage.setItem("listen:ri_lawsuit_highlights:t", a.currentTime);
+        update();
+      });
+      const skip = (d) => (a.currentTime = Math.max(0, Math.min(TOTAL, a.currentTime + d)));
+      document.getElementById("back").onclick = () => skip(-30);
+      document.getElementById("fwd").onclick = () => skip(30);
+      const rates = [1, 1.25, 1.5, 1.75, 2],
+        rb = document.getElementById("rate");
+      rb.onclick = () => {
+        const r = rates[(rates.indexOf(a.playbackRate) + 1) % rates.length] || 1;
+        a.playbackRate = r;
+        a.defaultPlaybackRate = r;
+        rb.textContent = r.toFixed(2).replace(/0$/, "") + "\u00d7";
+      };
+      if ("mediaSession" in navigator) {
+        const ms = navigator.mediaSession;
+        ms.setActionHandler("play", () => a.play());
+        ms.setActionHandler("pause", () => a.pause());
+        ms.setActionHandler("seekbackward", () => skip(-30));
+        ms.setActionHandler("seekforward", () => skip(30));
+        ms.setActionHandler("seekto", (e) => (a.currentTime = e.seekTime));
+      }
+    </script>
+  </body>
+</html>
