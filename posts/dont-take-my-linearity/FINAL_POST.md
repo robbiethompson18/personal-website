@@ -32,8 +32,7 @@ varies with its fidelity.
 
 [How Smart Is Too Smart](/blog/how-smart-is-too-smart/) is another case in which I question
 linearity. Imagining an IQ 500 child is distressing. If I wouldn't prefer an IQ 500 child, then how
-can I argue against those who wouldn't prefer Herasight's five free IQ
-points?
+can I argue against those who wouldn't prefer Herasight's five free IQ points?
 
 I make a plausible<!-- @claude hedge --> case in the article for IQ points not being good
 indefinitely. I'm not certain about

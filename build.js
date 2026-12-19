@@ -278,10 +278,11 @@ const LIKE_ROW = `<p class="like-row">${likeButton("<span>Like</span>")}</p>\n`;
 // one per voice. Clicking one swaps the buttons for the browser's own player playing that voice;
 // nothing loads before.
 const LISTEN = JSON.parse(readFileSync("listen/manifest.json", "utf8"));
-const VOICE_LABELS = { robbie: "Robbie's AI voice", daniel: "British narrator" }; // keys of VOICES in listen.js
+// openai is listen.js's fallback voice: only on posts with no Daniel narration.
+const VOICE_LABELS = { robbie: "Robbie's AI voice", daniel: "British narrator", openai: "British narrator" }; // keys of VOICES in listen.js
 function listenButton(slug) {
   const buttons = Object.entries(VOICE_LABELS)
-    .filter(([voice]) => LISTEN[slug]?.[voice])
+    .filter(([voice]) => LISTEN[slug]?.[voice] && !(voice === "openai" && LISTEN[slug].daniel))
     .map(([voice, label]) => {
       const audio = LISTEN[slug][voice];
       const minutes = Math.max(1, Math.round(audio.seconds / 60));

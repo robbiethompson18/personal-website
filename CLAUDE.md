@@ -166,8 +166,14 @@ the text, voice or model changed, or ok), its rating and its length; `-- --all` 
 missing and stale ones, best-rated first; `--voice <name>` limits either to one voice;
 `-- --text <slug>` prints what would be read. The key is `ELEVENLABS_API_KEY` in `.env` (gitignored;
 Robbie's personal ElevenLabs account, Creator plan since Dec 10, 2026: 121,000 credits a month,
-pay-as-you-go past that). Voices and models are constants at the top of `listen.js`. After
-generating, run `npm run build` and commit the manifest.
+resetting on the 9th; overage billing is off, so once they're spent ElevenLabs refuses until the
+reset). A third voice, `openai` (OpenAI `gpt-4o-mini-tts`, voice `fable`, asked for a British
+accent), is a stopgap for posts the credits didn't reach: `--all` skips it unless named with
+`--voice openai`, the build shows its button only on posts with no Daniel narration, and it needs
+`OPENAI_API_KEY` (`agent-secret run OPENAI_API_KEY -- npm run listen -- --voice openai <slug>`).
+OpenAI now and then skips or repeats a sentence, so transcribe new ones back and compare. Voices and
+models are constants at the top of `listen.js`. After generating, run `npm run build` and commit the
+manifest.
 
 **Listen pages for other people's documents** (a lab report, a court filing, an agent-written digest
 Robbie wants on his phone) are a different pipeline: OpenAI narration, a `noindex` page at

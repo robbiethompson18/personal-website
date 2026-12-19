@@ -181,6 +181,13 @@
       "commit": "93239f3"
     }
   },
+  "dont-take-my-linearity": {
+    "openai": {
+      "hash": "cbdb94ed4386427ba84b3016ecaa60a88a280e4953b222819f9ad202a812ffef",
+      "seconds": 135,
+      "commit": "bdbb2e7"
+    }
+  },
   "doom": {
     "robbie": {
       "hash": "357f9db2ed0435143441334063577b3fb643465d7fd2ded70ade1ba03147badc",
@@ -301,6 +308,20 @@
       "commit": "72e596a"
     }
   },
+  "how-transhumanist-I": {
+    "openai": {
+      "hash": "d8e9210d9518a1ae128393767902223753a3b91db785b4313155d58f3ef99bbb",
+      "seconds": 188,
+      "commit": "8b4facf"
+    }
+  },
+  "how-transhumanist-II": {
+    "openai": {
+      "hash": "2bc4ce0ea2abaf0a2ad618a509e45baf3de6a68e870cc0ce7dcec8991bd1b468",
+      "seconds": 201,
+      "commit": "8b4facf"
+    }
+  },
   "i-hate-central-heating": {
     "robbie": {
       "hash": "32a6345a64f03ca1d400c994c867bac8d13833236398e30f21d54ebef8f25e67",
@@ -356,6 +377,13 @@
       "commit": "3dadbfd"
     }
   },
+  "magic-rocks": {
+    "openai": {
+      "hash": "8913e7a99bc516c9c0acd7396d8a725e0a29d42f1d89af143a7d3b57fbbeea77",
+      "seconds": 179,
+      "commit": "4d51121"
+    }
+  },
   "miasma": {
     "daniel": {
       "hash": "36a5b3ebf63b0c9dea7609aaa84a26a84a9709b56f64b80b392f5b539d81d9d1",
@@ -402,6 +430,13 @@
       "hash": "1a857ed6d68a1e05b43aa7a0a49654576aaa6e75f756acd001fffe2cbca0c564",
       "seconds": 199,
       "commit": "2ee2e43"
+    }
+  },
+  "oct-11": {
+    "openai": {
+      "hash": "c2f4f45d53d42555b7e522816fdc4a6c19a12d66733f36860411aac2e2eb0ad5",
+      "seconds": 172,
+      "commit": "329e4df"
     }
   },
   "oct-18": {
@@ -582,6 +617,13 @@
       "hash": "36b541e1a23e412d6f02325761b92eb7b17949bdd94bc7af2545af479929a38b",
       "seconds": 183,
       "commit": "8bfcdaa"
+    }
+  },
+  "what-problems-are-important-in-ai": {
+    "openai": {
+      "hash": "ac820350dd6da97139b1dfc51832eddd818a700610a25845b4b0afd2f56e8656",
+      "seconds": 348,
+      "commit": "ae35500"
     }
   },
   "why-it-didnt-work-browser-agents": {
