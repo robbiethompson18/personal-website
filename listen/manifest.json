@@ -148,6 +148,11 @@
       "hash": "e3f1dab2a58e51a726f0d2f5604bda9bbc8e3de19012190fd5b89945e8452918",
       "seconds": 2392,
       "commit": "329e4df"
+    },
+    "robbie": {
+      "hash": "6cbccf049d09733e350bcbf4ac3d9573611096870c1eda701a8ec09d8b8bc3c5",
+      "seconds": 1861,
+      "commit": "329e4df"
     }
   },
   "cot-codenames": {
@@ -166,6 +171,11 @@
     "daniel": {
       "hash": "380e95a82ebe52d7aa5932d283b511cfd4ef8c2bf38fa5db120df1124034839b",
       "seconds": 311,
+      "commit": "8663eaa"
+    },
+    "robbie": {
+      "hash": "85169da9390619c191d8da905d855f023ddce644febd855a95f1924c3983ac04",
+      "seconds": 244,
       "commit": "8663eaa"
     }
   },
@@ -186,6 +196,11 @@
       "hash": "cbdb94ed4386427ba84b3016ecaa60a88a280e4953b222819f9ad202a812ffef",
       "seconds": 135,
       "commit": "bdbb2e7"
+    },
+    "robbie": {
+      "hash": "76b9f81de52f08940a52241a62d6a36e01e2065701b03b1a20d2c9657ece69df",
+      "seconds": 120,
+      "commit": "d1d991d"
     }
   },
   "doom": {
@@ -313,12 +328,22 @@
       "hash": "d8e9210d9518a1ae128393767902223753a3b91db785b4313155d58f3ef99bbb",
       "seconds": 188,
       "commit": "8b4facf"
+    },
+    "robbie": {
+      "hash": "258834df1cba0d8b86612320930872ec84da3399bb7e51b5c06d966d51585228",
+      "seconds": 162,
+      "commit": "8b4facf"
     }
   },
   "how-transhumanist-II": {
     "openai": {
       "hash": "2bc4ce0ea2abaf0a2ad618a509e45baf3de6a68e870cc0ce7dcec8991bd1b468",
       "seconds": 201,
+      "commit": "8b4facf"
+    },
+    "robbie": {
+      "hash": "7e8cfd2cfc1cdf0bfc8799b6cc4335186261ca84a4593a28b01f05843bb192fa",
+      "seconds": 187,
       "commit": "8b4facf"
     }
   },
@@ -382,6 +407,11 @@
       "hash": "8913e7a99bc516c9c0acd7396d8a725e0a29d42f1d89af143a7d3b57fbbeea77",
       "seconds": 179,
       "commit": "4d51121"
+    },
+    "robbie": {
+      "hash": "230939894fcb5648de3453e51f32ace9e27b18cef8f96f2a98d2557589559572",
+      "seconds": 156,
+      "commit": "4d51121"
     }
   },
   "miasma": {
@@ -436,6 +466,11 @@
     "openai": {
       "hash": "c2f4f45d53d42555b7e522816fdc4a6c19a12d66733f36860411aac2e2eb0ad5",
       "seconds": 172,
+      "commit": "329e4df"
+    },
+    "robbie": {
+      "hash": "164bb428893e8283a0c0b097da1f37d6d44025e3b7d5c1ab18c9424965f15fa1",
+      "seconds": 159,
       "commit": "329e4df"
     }
   },
@@ -623,6 +658,11 @@
     "openai": {
       "hash": "ac820350dd6da97139b1dfc51832eddd818a700610a25845b4b0afd2f56e8656",
       "seconds": 348,
+      "commit": "ae35500"
+    },
+    "robbie": {
+      "hash": "7456564f26566b1fa9846725b64ed81a980c8779665393107fe64390fb018423",
+      "seconds": 310,
       "commit": "ae35500"
     }
   },
