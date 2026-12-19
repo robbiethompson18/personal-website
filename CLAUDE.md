@@ -169,13 +169,10 @@ Robbie's personal ElevenLabs account, Creator plan since Dec 10, 2026: 121,000 c
 resetting on the 9th. Past those, pay-as-you-go is prepaid top-ups (Billing → Add credits, $1.82 per
 10,000 credits on Creator, kept 12 months); Robbie buys them by hand and wants Auto Top Up left off.
 With none left ElevenLabs refuses until the reset). Measured cost: `eleven_v4` bills 0.44 credits a
-character, about $0.48 for 1,000 words. A third voice, `openai` (OpenAI `gpt-4o-mini-tts`, voice
-`fable`, asked for a British accent), is a stopgap for posts the credits didn't reach: `--all` skips
-it unless named with `--voice openai`, the build shows its button only on posts with no Daniel
-narration, and it needs `OPENAI_API_KEY`
-(`agent-secret run OPENAI_API_KEY -- npm run listen -- --voice openai <slug>`). OpenAI now and then
-skips or repeats a sentence, so transcribe new ones back and compare. Voices and models are
-constants at the top of `listen.js`. After generating, run `npm run build` and commit the manifest.
+character, about $0.48 for 1,000 words. Posts are narrated with ElevenLabs only: an OpenAI stopgap
+voice was tried and removed on Dec 19, 2026 (Robbie's call; OpenAI's speech models also shut down
+Jan 6, 2027). Voices and models are constants at the top of `listen.js`. After generating, run
+`npm run build` and commit the manifest.
 
 **Listen pages for other people's documents** (a lab report, a court filing, an agent-written digest
 Robbie wants on his phone) are a different pipeline: OpenAI narration, a `noindex` page at

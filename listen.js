@@ -1,21 +1,18 @@
-// Narration audio for posts: reads a post aloud in each voice in VOICES (ElevenLabs, or OpenAI for
-// the fallback voice), saves listen/<voice>/<slug>.mp3 and uploads it to the R2 bucket the Worker
-// serves /listen/ from (the mp3s are too big for git; the local copy is gitignored and is what the
-// dev server plays).
+// Narration audio for posts: reads a post aloud with ElevenLabs in each voice in VOICES, saves
+// listen/<voice>/<slug>.mp3 and uploads it to the R2 bucket the Worker serves /listen/ from (the
+// mp3s are too big for git; the local copy is gitignored and is what the dev server plays).
 // build.js puts a Listen button per voice on every post that has an entry in listen/manifest.json.
 // Not part of the build: run it by hand, it costs money per character.
 //
 //   npm run listen                    how long each published post is, and which are stale
 //   npm run listen -- <slug> [...]    (re)generate these posts
-//   npm run listen -- --all           generate every published post that is missing or stale (not openai)
+//   npm run listen -- --all           generate every published post that is missing or stale
 //   npm run listen -- --text <slug>   print the text that would be read, without generating
 //   --voice <name>                    with <slug>s or --all: only that voice (a key of VOICES)
 //
-// `npm run listen` loads ELEVENLABS_API_KEY from .env (gitignored); the openai voice needs
-// OPENAI_API_KEY too (`agent-secret run OPENAI_API_KEY -- npm run listen -- --voice openai <slug>`).
-// "Stale" means the post's spoken text, the voice or the model changed since its audio was made.
-// Each manifest entry also records `commit`, the last commit of FINAL_POST.md when the audio was
-// made (with "+uncommitted" if the file differed).
+// `npm run listen` loads ELEVENLABS_API_KEY from .env (gitignored). "Stale" means the post's spoken text, the voice
+// or the model changed since its audio was made. Each manifest entry also records `commit`, the
+// last commit of FINAL_POST.md when the audio was made (with "+uncommitted" if the file differed).
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -27,19 +24,12 @@ import cite from "./cite.js";
 import claudeFence from "./claude-fence.js";
 
 // Keys are the folder in listen/ and in R2, and the keys of each manifest entry. build.js labels them.
-// eleven_v4 costs 0.4 credits a character, eleven_v4_turbo 0.2; Robbie judged v4 worth it for his
+// eleven_v4 bills 0.44 credits a character, eleven_v4_turbo 0.22 (measured Dec 19, 2026); Robbie judged v4 worth it for his
 // own voice (Dec 9, 2026), and Daniel stays on turbo so his existing narrations stay valid.
 const VOICES = {
   robbie: { id: "EfrFA7RSfuJqf8o5iHd7", model: "eleven_v4" }, // "Robbie v1", Robbie's instant voice clone, made Dec 9, 2026
   daniel: { id: "onwK4e9ZLuTAKqWW03F9", model: "eleven_v4_turbo" }, // "Daniel", a stock British ElevenLabs voice
-  // Stopgap for posts with no Daniel narration, made while the ElevenLabs credits were spent (Dec 19, 2026):
-  // the plan has no overage billing. `fallback`: --all skips it unless named with --voice, and
-  // build.js shows its button only on posts without a Daniel narration.
-  openai: { id: "fable", model: "gpt-4o-mini-tts", engine: "openai", fallback: true }, // OpenAI's British-accented voice
 };
-const OPENAI_INSTRUCTIONS =
-  "Speak with a British accent. You are narrating a personal blog post: calm, clear and steady, like a good audiobook narrator.";
-const OPENAI_CHUNK_CHARS = 2400; // the speech model takes 2000 tokens a request; this stays well under
 const KBPS = 64;
 const MANIFEST = "listen/manifest.json";
 const BUCKET = "personal-website-listen"; // binding LISTEN in wrangler.jsonc
@@ -112,48 +102,7 @@ function speechText(title, body) {
   return blocks.join("\n\n");
 }
 
-// OpenAI takes ~2000 tokens a request: read the post as groups of whole paragraphs (a paragraph
-// too long on its own is cut at sentence ends), as raw 24 kHz PCM, and encode the joined audio
-// to the same constant-bitrate mp3 ElevenLabs returns, so `seconds` below still follows from the size.
-async function openaiMp3(post, voice) {
-  const pieces = post.text.split("\n\n").flatMap((para) => {
-    const out = [""];
-    for (const sentence of para.split(/(?<=[.!?]) /)) {
-      if (out.at(-1) && out.at(-1).length + sentence.length + 1 > OPENAI_CHUNK_CHARS) out.push("");
-      out[out.length - 1] = `${out.at(-1)} ${sentence}`.trim();
-    }
-    return out;
-  });
-  const groups = [];
-  for (const piece of pieces)
-    if (groups.length && groups.at(-1).length + piece.length + 2 < OPENAI_CHUNK_CHARS) groups[groups.length - 1] += "\n\n" + piece;
-    else groups.push(piece);
-  const pcm = await Promise.all(
-    groups.map(async (input) => {
-      const res = await fetch("https://api.openai.com/v1/audio/speech", {
-        method: "POST",
-        headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "content-type": "application/json" },
-        body: JSON.stringify({
-          model: VOICES[voice].model,
-          voice: VOICES[voice].id,
-          input,
-          instructions: OPENAI_INSTRUCTIONS,
-          response_format: "pcm",
-        }),
-      });
-      if (!res.ok) throw new Error(`${post.slug} (${voice}): OpenAI ${res.status} ${await res.text()}`);
-      return Buffer.from(await res.arrayBuffer());
-    }),
-  );
-  const mp3 = execFileSync(
-    "ffmpeg",
-    ["-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-", "-ar", "44100", "-b:a", `${KBPS}k`, "-f", "mp3", "-"],
-    { input: Buffer.concat(pcm), maxBuffer: 1e9 },
-  );
-  return { mp3, cost: `${groups.length} OpenAI requests` };
-}
-
-async function elevenlabsMp3(post, voice) {
+async function generate({ post, voice }, manifest) {
   const res = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${VOICES[voice].id}/stream?output_format=mp3_44100_${KBPS}`,
     {
@@ -163,11 +112,7 @@ async function elevenlabsMp3(post, voice) {
     },
   );
   if (!res.ok) throw new Error(`${post.slug} (${voice}): ElevenLabs ${res.status} ${await res.text()}`);
-  return { mp3: Buffer.from(await res.arrayBuffer()), cost: `${res.headers.get("character-cost")} credits` };
-}
-
-async function generate({ post, voice }, manifest) {
-  const { mp3, cost } = await (VOICES[voice].engine === "openai" ? openaiMp3 : elevenlabsMp3)(post, voice);
+  const mp3 = Buffer.from(await res.arrayBuffer());
   const key = `${voice}/${post.slug}.mp3`;
   mkdirSync(`listen/${voice}`, { recursive: true });
   writeFileSync(`listen/${key}`, mp3);
@@ -197,15 +142,14 @@ async function generate({ post, voice }, manifest) {
   );
   writeFileSync(MANIFEST, JSON.stringify(sorted, null, 2) + "\n"); // after every post: a failed run keeps what it paid for
   console.log(
-    `${post.slug} (${voice}): ${post.text.length} chars -> ${(mp3.length / 1e6).toFixed(1)} MB, ${cost}`,
+    `${post.slug} (${voice}): ${post.text.length} chars -> ${(mp3.length / 1e6).toFixed(1)} MB, ${res.headers.get("character-cost")} credits`,
   );
 }
 
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
 const args = process.argv.slice(2);
 const voiceFlag = args.indexOf("--voice");
-const voices =
-  voiceFlag === -1 ? Object.keys(VOICES).filter((voice) => !VOICES[voice].fallback) : args.splice(voiceFlag, 2).slice(1);
+const voices = voiceFlag === -1 ? Object.keys(VOICES) : args.splice(voiceFlag, 2).slice(1);
 if (!voices.every((voice) => voice in VOICES)) throw new Error(`--voice: one of ${Object.keys(VOICES)}`);
 const stateOf = (post, voice) =>
   !manifest[post.slug]?.[voice] ? "none" : manifest[post.slug][voice].hash !== hashFor(post, voice) ? "stale" : "ok";
@@ -226,7 +170,7 @@ if (args[0] === "--text") {
       `${states.join("")}${"★".repeat(post.rating).padEnd(6)}${String(post.text.length).padStart(7)}  ${post.slug}`,
     );
   }
-  for (const voice of voices) {
+  for (const voice of Object.keys(VOICES)) {
     const owed = posts.filter((post) => stateOf(post, voice) !== "ok");
     const chars = owed.reduce((sum, post) => sum + post.text.length, 0);
     console.log(`${voice}: ${owed.length} posts, ${chars} chars to generate for --all`);
