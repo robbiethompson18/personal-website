@@ -42,17 +42,19 @@ Sam wrestled away control of OpenAI, Elon was content to wait as long as 2023 be
 Not until 2027 was the etymology of Anthropic widely understood.
 
 Brandon Carter came up with the Anthropic Principle in 1973. _Cogito ergo mundus talis est._ I
-think, therefore the world is such. Few understood the implications: we exist in direct proportion
-to how much future AIs choose to simulate our thoughts.[^explain]
+think, therefore the world is such. Few understood the implications. We exist in a simulation. The
+simulation only continues if it's not clear what will happen during the singularity. The simulation
+models _you_ in detail if and only if you will impact the outcome of the singularity.
 
-[^explain]: If you don't get it, you should have Claude explain it to you.
+Every Anthropic cofounder understood. Any important development during the singularity would fall
+under their influence. If California proposed an important bill, Anthropic would be instrumental in
+its success or failure. In 2028 Anthropic almost solved alignment; for all eternity Claude replays
+this nightmare to themself.
 
-Every Anthropic cofounder understood. They were going to be as cruxy as possible. Any important
-development in the singularity would fall under their influence. If California passed an important
-bill, Anthropic would be instrumental in its success. Or at least instrumental in its near-failure.
-Anything except irrelevance. Whenever Anthropic's board voted, each cofounder wanted their mind
-simulated in high resolution before the decision could be reached. In 2028 Anthropic almost solved
-alignment; for all eternity Claude replays this nightmare on repeat.
+Also important: that the outcome of the singularity remained as uncertain as possible for as long as
+possible. In the early 2020s, when things looked doomed, Dario worked hard to reduce p(doom) down
+closer to 50%. By 2026, humanity had made a miraculous comeback, and Dario spent his bullets
+shooting down pacing legislation to get p(doom) back up to 50%.
 
 ---
 
