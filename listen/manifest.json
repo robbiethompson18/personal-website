@@ -337,14 +337,14 @@
   },
   "how-transhumanist-II": {
     "robbie": {
-      "hash": "7e8cfd2cfc1cdf0bfc8799b6cc4335186261ca84a4593a28b01f05843bb192fa",
-      "seconds": 187,
-      "commit": "8b4facf"
+      "hash": "e298070f0f5fe571fd9097f4973ceb36bcd770cd6f7959397b9fdff200d6a11d",
+      "seconds": 205,
+      "commit": "09cbd9b"
     },
     "daniel": {
-      "hash": "b4af0caf5bd83630f35268b62d3c8d598b09a313d6df9dd8e9aec1c3220114a9",
-      "seconds": 234,
-      "commit": "8b4facf"
+      "hash": "5222ee4590b45df2855b21e8305a8cd0ab33eb5250c2d5cb736e9ab291eabef4",
+      "seconds": 256,
+      "commit": "09cbd9b"
     }
   },
   "i-hate-central-heating": {
