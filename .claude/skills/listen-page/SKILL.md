@@ -15,7 +15,7 @@ A listen page is one mp3 of the whole document plus a tappable chapter list, ±3
 lock-screen controls, at `https://rwmt.me/tmp/<name>/`. Every page is listed at
 `https://rwmt.me/audio/`. Both are `noindex` and linked from nowhere else. It's for other people's
 documents and for agent-written digests. Robbie's own posts get the Listen button instead
-(`npm run listen`, see `CLAUDE.md`).
+(`npm run listen`, see `AGENTS.md`).
 
 Three rules, each learned from a mess on Dec 16-17, 2026:
 

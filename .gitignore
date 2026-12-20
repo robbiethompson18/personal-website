@@ -18,3 +18,6 @@ export/
 
 # Listen pages: the audio is in R2 (tmp-<name>/full.mp3), never in git. See the listen-page skill.
 /tmp/**/*.mp3
+
+# Machine-local agent instructions, imported by the root AGENTS.md
+AGENTS.local.md

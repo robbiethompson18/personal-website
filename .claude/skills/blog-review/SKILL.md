@@ -58,7 +58,7 @@ inline comments. No summary verdict.
 
 1. **Typos** — real misspellings, doubled words, wrong homophones, broken markdown/links. Obvious
    only; never flag style or US/UK spelling.
-2. **Casing** - Title Case on the post title, headings and graphs (rule in `CLAUDE.md`, "Title
+2. **Casing** - Title Case on the post title, headings and graphs (rule in `AGENTS.md`, "Title
    Case").
 3. Any @claudereview comment: those are specifically left for the reviewer to handle.
 4. A footnote before closing punctuation, eg (BAD:) `...end of sentence[^EPGY].` instead of (GOOD:)

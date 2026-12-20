@@ -52,7 +52,7 @@ month and Email Sending; everything else (DNS, the zone) is free tier.
 - Static files are answered by Cloudflare's asset store without running any code. Those requests are
   free and unmetered.
 - Only the paths in `assets.run_worker_first` (`/*.mp4`, `/*.mp3`, `/api/*`) run `worker/index.js`.
-  See `worker/CLAUDE.md` for what they do. These count against Workers Paid's 10 million included
+  See `worker/AGENTS.md` for what they do. These count against Workers Paid's 10 million included
   requests a month. Paid also lifts the per-request CPU limit from the free plan's 10 ms, which a
   password hash (PBKDF2, 100,000 iterations, on signup and login) would blow through.
 - `rwmt.me` and `robbiewmthompson.com` are attached to the Worker as custom domains (the `routes`
@@ -85,7 +85,7 @@ Database migrations are not part of a deploy. Apply them first:
 ## Email
 
 The Worker emails Robbie about each new comment and emails commenters their login links
-(`worker/CLAUDE.md`). Three things outside the repo make that work:
+(`worker/AGENTS.md`). Three things outside the repo make that work:
 
 - **The domain is onboarded for Email Sending** (dashboard: Compute → Email Service → Email Sending;
   it was done on Nov 16, 2026 with

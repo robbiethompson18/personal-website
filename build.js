@@ -212,8 +212,8 @@ function versioned(file) {
 }
 const BLOG_CSS = versioned("blog.css");
 const FOOTNOTES_JS = versioned("footnotes.js");
-const HIT_JS = versioned("hit.js"); // page-view counter + like button; see worker/CLAUDE.md
-const COMMENTS_JS = versioned("comments.js"); // posts only; see worker/CLAUDE.md
+const HIT_JS = versioned("hit.js"); // page-view counter + like button; see worker/AGENTS.md
+const COMMENTS_JS = versioned("comments.js"); // posts only; see worker/AGENTS.md
 
 // DEV only: poll this page's Last-Modified and reload when the watcher rebuilds it. Every
 // posts/ change (prose or a re-rendered chart) rewrites every page, so this catches both.

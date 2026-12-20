@@ -1,10 +1,10 @@
-# CLAUDE.md
+# AGENTS.md
 
 @~/.claude/personal-repo-rules.md
 
 ## Linting
 
-Run `./lint.sh` after editing HTML **or any Markdown** (posts, skills, `CLAUDE.md`, notes) —
+Run `./lint.sh` after editing HTML **or any Markdown** (posts, skills, `AGENTS.md`, notes) —
 Prettier reflows markdown prose + lists to 100 cols, so **don't hand-wrap markdown** (write long
 lines; lint rewraps them).
 
@@ -218,3 +218,11 @@ authoring or editing a chart.
 - [Small probe models vs the frontier roster on eval awareness — read before claiming Qwen3.8-27B / Gemma 4 31B / GPT-OSS-20B are or aren't representative](docs/eval-awareness-small-vs-frontier.md)
   — where each half's numbers live, the config-intersection and system-prompt gotchas, the
   apples-to-apples table, why the "different regime" caveat was dropped
+
+## Local instructions
+
+Machine-local, uncommitted instructions go in `AGENTS.local.md` beside this file (gitignored).
+Claude Code loads it through the import on the last line. Codex and other agents don't expand
+imports: read that file yourself if it exists.
+
+@AGENTS.local.md

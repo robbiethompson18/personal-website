@@ -1,5 +1,5 @@
 -- Accounts, nested replies and votes. Anonymous comments stay (user_id NULL); see
--- worker/CLAUDE.md for the rules around them.
+-- worker/AGENTS.md for the rules around them.
 
 CREATE TABLE users (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
